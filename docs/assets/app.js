@@ -1,0 +1,56 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+const unknown=v=>v===null||v===undefined||v===''?'Not verified':String(v);
+const price=p=>p.price_min==null||p.price_max==null?'Price not verified':p.price_max===0?'Free':money(p.price_min)+'–'+money(p.price_max);
+function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function storageGet(key){try{return localStorage.getItem(key)}catch{return null}}
+function storageSet(key,value){try{localStorage.setItem(key,value)}catch{}}
+function theme(mode){document.documentElement.dataset.theme=mode;$('theme').setAttribute('aria-label',`Switch to ${mode==='dark'?'light':'dark'} theme`);document.querySelector('meta[name="theme-color"]').content=mode==='dark'?'#18231f':'#f6f5ef';storageSet('studyspot-theme',mode)}
+theme(storageGet('studyspot-theme')==='dark'?'dark':'light');
+$('theme').addEventListener('click',()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+let request=null,detailRequest=null,allPlaces=[],current=[],ranking=false,view='list',filtered=[],mapSelected=null,mapUrl='',appliedQuery='',appliedArea='';
+async function json(url,options={}){return StudySpotPreview.json(url,options)}
+function readPrefs(){return {budget:Number($('budget').value),radius:Number($('radius').value),mode:$('mode').value,seating:$('seating').value,facilities:[...document.querySelectorAll('[name="facility"]:checked')].map(x=>x.value)}}
+function restorePrefs(){try{const p=JSON.parse(storageGet('studyspot-preferences-v2'));if(!p)return;if(Number.isInteger(p.budget)&&p.budget>=0&&p.budget<=2000000)$('budget').value=p.budget;for(const k of ['radius','mode','seating']){if([...$(k).options].some(x=>x.value===String(p[k])))$(k).value=p[k]}if(Array.isArray(p.facilities))for(const cb of document.querySelectorAll('[name="facility"]'))cb.checked=p.facilities.includes(cb.value)}catch{}}
+restorePrefs();
+function scoreBar(p){const row=node('span','score-row');row.append(node('span','score',`${p.score}% match`),node('span','coverage',`${p.coverage}% data coverage`));const track=node('span','score-track'),fill=node('span','score-fill');fill.style.width=`${Math.max(0,Math.min(100,p.score))}%`;track.setAttribute('aria-hidden','true');track.append(fill);row.append(track);return row}
+function render(places){filtered=places;const root=$('places');root.replaceChildren();$('count').textContent=`${places.length} ${places.length===1?'place':'places'}`;$('discover-title').textContent=ranking?'Recommended study spaces':'Study spaces';if(!places.length){root.append(node('p','empty','No matching places. Try another search or area.'));syncMap();return}for(const p of places){const card=node('button','place-card');card.type='button';const top=node('span','card-top');top.append(node('span','area-label',p.area),node('span','arrow','↗'));top.lastChild.setAttribute('aria-hidden','true');const bottom=node('span','card-bottom');bottom.append(node('span','tag',price(p)),node('span','tag unknown',p.verification));card.append(top,node('span','place-name',p.name),node('span','place-address',p.address));if(ranking&&Number.isFinite(p.score))card.append(scoreBar(p));card.append(bottom);card.addEventListener('click',()=>openPlace(p.id));root.append(card)}syncMap()}
+function filter(){const q=appliedQuery,area=appliedArea;render(current.filter(p=>(!area||p.area===area)&&[p.name,p.address,p.area].some(s=>s.toLocaleLowerCase().includes(q))))}
+async function load(){if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');try{const d=await json('/api/places',{signal:ctrl.signal});if(ctrl!==request)return;allPlaces=d.places;current=allPlaces;ranking=false;$('area').replaceChildren(new Option('All areas',''));for(const area of [...new Set(allPlaces.map(p=>p.area))].sort())$('area').append(new Option(area,area));filter()}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('error').textContent='Unable to load the database. Check the connection and reload.';$('error').hidden=false;$('count').textContent='Unavailable'}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
+async function recommend(e){e.preventDefault();if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');const p=readPrefs(),q=$('search').value.trim().toLocaleLowerCase(),area=$('area').value;try{const d=await json('/api/recommendations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:ctrl.signal});if(ctrl!==request)return;current=d.places;ranking=true;appliedQuery=q;appliedArea=area;storageSet('studyspot-preferences-v2',JSON.stringify(p));filter();$('result-note').scrollIntoView({block:'nearest'})}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('error').textContent='Could not calculate recommendations. Please try again.';$('error').hidden=false}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
+$('preferences').addEventListener('submit',recommend);
+$('browse').addEventListener('click',()=>{if(request)request.abort();$('preferences').reset();$('search').value='';$('area').value='';appliedQuery='';appliedArea='';storageSet('studyspot-preferences-v2',JSON.stringify(readPrefs()));$('error').hidden=true;if(!allPlaces.length){load();return}current=allPlaces;ranking=false;$('places').setAttribute('aria-busy','false');filter()});
+function showView(next){view=next;$('list-view').setAttribute('aria-pressed',String(next==='list'));$('map-view').setAttribute('aria-pressed',String(next==='map'));$('places').hidden=next!=='list';$('map-panel').hidden=next!=='map';if(next==='map')syncMap()}
+$('list-view').addEventListener('click',()=>showView('list'));
+$('map-view').addEventListener('click',()=>showView('map'));
+function syncMap(){
+  if(view!=='map')return;
+  const select=$('map-place');
+  $('map-content').hidden=filtered.length===0;$('map-empty').hidden=filtered.length!==0;
+  if(!filtered.length){mapSelected=null;mapUrl='';$('map-frame').removeAttribute('src');select.replaceChildren();return}
+  if(!filtered.some(p=>p.id===mapSelected))mapSelected=filtered[0].id;
+  select.replaceChildren(...filtered.map(p=>new Option(p.name,String(p.id))));
+  select.value=String(mapSelected);
+  updateMap();
+}
+function updateMap(){
+  const p=filtered.find(p=>p.id===mapSelected);if(!p)return;
+  $('map-name').textContent=p.name;$('map-address').textContent=p.address;
+  const anchor=safeLink(p.maps_url,'Open in Google Maps ↗');
+  const link=$('map-external');
+  if(anchor.hasAttribute('href'))link.href=anchor.href;else link.removeAttribute('href');
+  const url='https://maps.google.com/maps?'+new URLSearchParams({q:p.name.replace(/ • /g,' ')+', '+p.address,output:'embed',hl:'en'});
+  if(url!==mapUrl){mapUrl=url;$('map-frame').src=url;$('map-frame').title='Google Maps preview: '+p.name}
+}
+$('map-place').addEventListener('change',()=>{mapSelected=Number($('map-place').value);updateMap()});
+$('map-details').addEventListener('click',()=>{if(mapSelected!==null)openPlace(mapSelected)});
+function safeLink(url,label,cls='external-link'){const a=node('a',cls,label);try{const u=new URL(url);if(u.protocol!=='https:')throw Error();a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}catch{a.removeAttribute('href');a.textContent='Link unavailable'}return a}
+async function openPlace(id){if(detailRequest)detailRequest.abort();const ctrl=new AbortController();detailRequest=ctrl;const dialog=$('detail'),root=$('detail-content');const loading=node('h2','detail-title','Loading…');loading.id='detail-title';root.replaceChildren(loading);if(!dialog.open)dialog.showModal();try{const p=await json('/api/places/'+id,{signal:ctrl.signal});if(ctrl!==detailRequest||!dialog.open)return;const heading=node('h2','detail-title',p.name);heading.id='detail-title';const dl=node('dl','details');const ranked=ranking?current.find(x=>x.id===id):null;for(const [label,value] of [['Estimated price',price(p)],['Cooling',unknown(p.cooling)],['Wi-Fi',unknown(p.wifi)],['Power outlets',unknown(p.outlets)],['Seating',unknown(p.seating)],['Cleanliness',unknown(p.cleanliness)],['Opening hours (WIB)',unknown(p.hours)],['Distance / radius',ranked?.distance_km!=null?`${ranked.distance_km} km`:'Not verified'],['Category',unknown(p.category)],['Public contact',unknown(p.public_contact)]]){const wrap=node('div');wrap.append(node('dt','',label),node('dd','',value));dl.append(wrap)}root.replaceChildren(heading,node('p','detail-address',p.address),node('span','tag unknown',p.verification),dl);
+root.append(node('h3','score-title','Research notes'),node('p','source-note',p.source_note));if(p.raw_observations?.wifi&&!p.wifi)root.append(node('p','source-note',`Original Wi-Fi note (Indonesian): ${p.raw_observations.wifi}`));
+root.append(node('p','detail-meta',`Source: group research sheet · row ${p.source_row} · 17 December 2026. Recheck before visiting.`));
+root.append(node('h3','score-title','Popular Times'),node('p','source-note',p.popularity_research_present?'Historical observations were recorded in the research sheet. Open the original Google profile to check availability and current conditions. No copied hourly chart is embedded.':'No historical chart was recorded for this branch. Google may show more information on the live profile.'));
+const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'Check Google profile / Popular Times ↗'),safeLink(p.source_url,'Open comparison source ↗'));root.append(external)
+}catch(e){if(e.name!=='AbortError'&&ctrl===detailRequest){loading.textContent='Place unavailable';root.append(node('p','source-note','Could not load details. Close and try again.'))}}}
+$('close').addEventListener('click',()=>$('detail').close());$('detail').addEventListener('close',()=>detailRequest?.abort());$('detail').addEventListener('click',e=>{if(e.target===$('detail')){const r=$('detail').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('detail').close()}});
+load();if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
