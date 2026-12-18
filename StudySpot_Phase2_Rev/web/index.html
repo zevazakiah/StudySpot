@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5ef"><meta name="description" content="Find and compare study spaces near BINUS Anggrek.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/assets/icons/icon-192.png"><link rel="apple-touch-icon" href="/assets/icons/icon-192.png"><link rel="stylesheet" href="/assets/styles.css"><title>StudySpot</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="header-inner"><a class="brand" href="#home" aria-label="StudySpot home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 8c4-1 7 0 10 2 3-2 6-3 10-2v15c-4-1-7 0-10 2-3-2-6-3-10-2V8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 10v15M10 13l3 1M19 14l3-1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>study<span class="brand-accent">spot.</span></span></a><button id="theme" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Change theme">◐</button></div></header>
+<main id="main" class="shell" tabindex="-1">
+<section class="hero" aria-labelledby="hero-title"><div class="eyebrow"><span class="dot"></span> BINUS ANGGREK <span class="divider-dot">·</span> WEST JAKARTA</div><h1 id="hero-title">Find your<br><em>focus.</em></h1><p>A little less searching. A little more studying. Explore nearby study spaces and find the right place for your next session.</p><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 260 210" fill="none"><circle cx="142" cy="102" r="88" fill="#e6e5cb"/><path d="M47 158h171M78 158v25m107-25v25" stroke="#426454" stroke-width="5" stroke-linecap="round"/><rect x="90" y="62" width="100" height="66" rx="7" fill="#fcfcf6" stroke="#426454" stroke-width="3"/><path d="M101 116h78M112 128l-4 22m61-22 4 22m-77 0h89" stroke="#426454" stroke-width="3" stroke-linecap="round"/><path d="M109 79h48m-48 11h30m-30 11h40" stroke="#8da491" stroke-width="4" stroke-linecap="round"/><rect x="56" y="122" width="24" height="32" rx="5" fill="#e9ab77" stroke="#426454" stroke-width="2"/><path d="M80 130c12-5 13 15 0 12m-18-27c-6-8 5-11 0-18" stroke="#426454" stroke-width="2" stroke-linecap="round"/><path d="M201 151v-35m0 13c-18-1-19-16-19-16 15 0 19 16 19 16Zm0-9c14 0 18-15 18-15-15-1-18 15-18 15Z" stroke="#426454" stroke-width="2"/><path d="M191 143h21l-4 15h-13l-4-15Z" fill="#e9ab77" stroke="#426454" stroke-width="2"/><path d="M57 48v14m-7-7h14M213 38v18m-9-9h18" stroke="#b1a166" stroke-width="2" stroke-linecap="round"/></svg></div></section>
+<section class="discovery" aria-labelledby="discover-title">
+<div class="section-heading"><div><div class="eyebrow">EXPLORE THE NEIGHBORHOOD</div><h2 id="discover-title">Study spaces</h2></div><span class="count" id="count" aria-live="polite">Loading…</span></div>
+<form id="preferences" class="pref-panel filter-panel" aria-label="Search and filters">
+<div class="filter-heading"><h3>Search &amp; filters</h3><button type="button" id="browse" class="reset-filters">Reset all</button></div>
+<div class="search-row"><label class="sr-only" for="search">Search places</label><div class="search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="Search a place or area" autocomplete="off" maxlength="100"></div><label class="sr-only" for="area">Filter by area</label><select id="area"><option value="">All areas</option></select></div>
+<div class="pref-grid">
+<label>Budget per person (IDR)<input id="budget" type="number" min="0" max="2000000" step="1000" value="50000" required></label>
+<label>Maximum radius from campus<select id="radius"><option value="1">1 km</option><option value="2">2 km</option><option value="3">3 km</option><option value="5" selected>5 km</option></select></label>
+<label>Study mode<select id="mode"><option value="any">Any</option><option value="individual">Individual focus</option><option value="group">Group study</option></select></label>
+<label>Seating<select id="seating"><option value="any">Any</option><option value="indoor">Indoor</option><option value="outdoor">Outdoor / rooftop</option></select></label>
+</div>
+<fieldset class="facilities"><legend>Preferred facilities</legend><label><input type="checkbox" name="facility" value="wifi" checked> Wi-Fi</label><label><input type="checkbox" name="facility" value="outlets" checked> Power outlets</label><label><input type="checkbox" name="facility" value="ac"> Air conditioning</label></fieldset>
+<div class="pref-actions"><button class="primary" type="submit">Apply &amp; find matches</button></div>
+<p class="research-note">Search and area narrow the results; other preferences rank matches. Radius is not enforced until coordinates are verified.</p>
+</form>
+<div class="results-toolbar"><span id="result-note" class="research-note">Research candidates · Recheck reported details before visiting.</span><div class="view-switch" role="group" aria-label="Result view"><button id="list-view" type="button" aria-pressed="true">List</button><button id="map-view" type="button" aria-pressed="false">Map</button></div></div>
+<div id="error" role="alert" hidden></div>
+<div id="places" class="places" aria-busy="true"></div>
+<section id="map-panel" class="map-panel" aria-label="Map of selected place" hidden>
+<div id="map-empty" class="empty" hidden>No matching places to show on the map.</div>
+<div id="map-content">
+<div class="map-controls"><label for="map-place">Show a place on the map</label><select id="map-place"></select></div>
+<div class="map-frame"><iframe id="map-frame" title="Google Maps preview for selected place" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+<div class="map-caption"><div><h3 id="map-name"></h3><p id="map-address"></p></div><div class="map-actions"><button id="map-details" type="button" class="secondary">Place details</button><a id="map-external" class="primary" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a></div></div>
+<p class="source-note">Map preview searches the selected branch address. If Google does not display the embedded preview, open the original listing. An internet connection is required.</p>
+</div></section></section>
+</main>
+<footer class="footer"><span>studyspot.</span><span>Study space discovery · AoL development build</span></footer>
+<dialog id="detail" aria-labelledby="detail-title"><div class="dialog-top"><span class="eyebrow">PLACE DETAILS</span><button id="close" type="button" aria-label="Close place details">×</button></div><div id="detail-content"></div></dialog>
+<script src="/assets/app.js" defer></script>
+</body></html>
