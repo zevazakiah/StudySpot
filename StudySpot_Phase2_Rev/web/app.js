@@ -17,7 +17,10 @@ restorePrefs();
 function scoreBar(p){const row=node('span','score-row');row.append(node('span','score',`${p.score}% match`),node('span','coverage',`${p.coverage}% data coverage`));const track=node('span','score-track'),fill=node('span','score-fill');fill.style.width=`${Math.max(0,Math.min(100,p.score))}%`;track.setAttribute('aria-hidden','true');track.append(fill);row.append(track);return row}
 function render(places){filtered=places;const root=$('places');root.replaceChildren();$('count').textContent=`${places.length} ${places.length===1?'place':'places'}`;$('discover-title').textContent=ranking?'Recommended study spaces':'Study spaces';if(!places.length){root.append(node('p','empty','No matching places. Try another search or area.'));syncMap();return}for(const p of places){const card=node('button','place-card');card.type='button';const top=node('span','card-top');top.append(node('span','area-label',p.area),node('span','arrow','↗'));top.lastChild.setAttribute('aria-hidden','true');const bottom=node('span','card-bottom');bottom.append(node('span','tag',price(p)),node('span','tag unknown',p.verification));card.append(top,node('span','place-name',p.name),node('span','place-address',p.address));if(ranking&&Number.isFinite(p.score))card.append(scoreBar(p));if(ranking&&Number.isInteger(p.ml_cluster_id))card.append(node('span','tag',`ML segment ${p.ml_cluster_id}`));card.append(bottom);card.addEventListener('click',()=>openPlace(p.id));root.append(card)}syncMap()}
 function filter(){const q=appliedQuery,area=appliedArea;render(current.filter(p=>(!area||p.area===area)&&[p.name,p.address,p.area].some(s=>s.toLocaleLowerCase().includes(q))))}
-async function load(){if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');try{const d=await json('/api/places',{signal:ctrl.signal});if(ctrl!==request)return;allPlaces=d.places;current=allPlaces;ranking=false;$('area').replaceChildren(new Option('All areas',''));for(const area of [...new Set(allPlaces.map(p=>p.area))].sort())$('area').append(new Option(area,area));filter()}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('error').textContent='Unable to load the database. Check the connection and reload.';$('error').hidden=false;$('count').textContent='Unavailable'}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
+async function load(){if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');try{const d=await json('/api/places',{signal:ctrl.signal});if(ctrl!==request)return;allPlaces=d.places;current=allPlaces;ranking=false;$('area').replaceChildren(new Option('All areas',''));for(const area of [...new Set(allPlaces.map(p=>p.area))].sort())$('area').append(new Option(area,area));filter();
+const direct=Number(new URLSearchParams(window.location.search).get('place'));
+if(Number.isSafeInteger(direct)&&direct>0&&allPlaces.some(p=>p.id===direct))openPlace(direct);
+}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('error').textContent='Unable to load the database. Check the connection and reload.';$('error').hidden=false;$('count').textContent='Unavailable'}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
 async function recommend(e){e.preventDefault();if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');const p=readPrefs(),q=$('search').value.trim().toLocaleLowerCase(),area=$('area').value;try{const d=await json('/api/recommendations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:ctrl.signal});if(ctrl!==request)return;current=d.places;ranking=true;
  $('result-note').textContent='Ranked using sourced straight-line distances from BINUS Anggrek (not road distance).'+(p.mode!=='any'?' Study-mode suitability is not yet measured.':'');
  appliedQuery=q;appliedArea=area;storageSet('studyspot-preferences-v2',JSON.stringify(p));filter();$('result-note').scrollIntoView({block:'nearest'})}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('error').textContent='Could not calculate recommendations. Please try again.';$('error').hidden=false}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
@@ -84,7 +87,20 @@ function appendFeedback(placeId, root, signal){
         (data.average_comfort==null?'':' · '+data.average_comfort+' / 5 average comfort')+'.'
       : 'No feedback yet for this place.';
   };
-  section.append(title,info,summary,form);
+  const invitation=new URL(window.location.href);
+  invitation.searchParams.set('place',String(placeId));
+  const share=node('button','secondary','Copy feedback invitation link');
+  share.type='button';
+  share.addEventListener('click',async ()=>{
+    try{
+      if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(invitation.href);
+      status.textContent='Link copied. It works only while this StudySpot server is reachable.';
+    }catch{
+      status.textContent='Invitation link: '+invitation.href;
+    }
+  });
+  section.append(title,info,summary,form,share);
   root.append(section);
   json('/api/places/'+placeId+'/feedback',{signal})
     .then(renderSummary)
