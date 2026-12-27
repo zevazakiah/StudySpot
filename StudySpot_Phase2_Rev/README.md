@@ -1,4 +1,4 @@
-# StudySpot — Phase 3 research-data sync and recommendation hardening
+# StudySpot — Phase 4 unsupervised ML discovery + sourced ranking
 
 BINUS AI AoL development build. This is a research-based recommendation prototype, not a trained or evaluated ML model. The group must review, test, and honestly document AI-assisted work.
 
@@ -49,6 +49,18 @@ Open http://127.0.0.1:8000/ . API docs: http://127.0.0.1:8000/docs .
     node --check ..\docs\assets\local-data.js
 
 The new test suite covers 60 data records, source-distance consistency, area/search, preference sensitivity, radius, fallback behavior, error handling and restart persistence. GitHub Actions runs tests when the PR is opened. Browser smoke tests and device compatibility still require real-environment testing.
+
+## Phase 4: unsupervised Machine Learning (experimental)
+
+The Python/FastAPI application now fits scikit-learn K-Means on the 60 venue feature vectors (reported price midpoint, sourced campus distance, Wi-Fi, outlets, cooling, and seating). Missing observations use median imputation plus missingness indicators; features are standardized. Noise and group suitability are not invented or used. K is selected among 2–6 using **internal silhouette**, requiring at least three venues per cluster. Fitting is seeded with random_state=42 and automatically re-evaluates if the input feature snapshot changes.
+
+The fitted nearest-neighbor model returns venues similar to an existing location based on this feature representation. These are **unsupervised, descriptive similarities**, not learned predictions of satisfaction or occupancy. Reported silhouette is not accuracy or external validation. No labels are available; proper predictive ranking requires volunteer feedback or another defensible ground-truth source and evaluation protocol.
+
+- GET /api/ml/summary — feature missingness, chosen K, group statistics, internal silhouette and limitations.
+- GET /api/ml/similar/{place_id}?limit=5 — similar venues and feature-space distances.
+- POST /api/recommendations — remains deterministic weighted ranking, but includes cluster IDs and explicitly preserves ml_trained=false for the scoring model.
+- The local FastAPI browser now displays an ML summary and similar-venue suggestions from these APIs. The separate static GitHub Pages preview does **not** run scikit-learn or expose these endpoints.
+- Evaluation tests cover training determinism, cluster sizes, missingness, model invalidation on data changes, neighbor ordering, and API responses.
 
 ## Not yet delivered
 
