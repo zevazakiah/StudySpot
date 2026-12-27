@@ -62,6 +62,12 @@ The fitted nearest-neighbor model returns venues similar to an existing location
 - The local FastAPI browser now displays an ML summary and similar-venue suggestions from these APIs. The separate static GitHub Pages preview does **not** run scikit-learn or expose these endpoints.
 - Evaluation tests cover training determinism, cluster sizes, missingness, model invalidation on data changes, neighbor ordering, and API responses.
 
+### Reproducible evaluation artifact
+
+After installing the development dependencies, run `python scripts/evaluate_ml.py` from the `StudySpot_Phase2_Rev` directory. This writes `reports/unsupervised_evaluation.json` with the K selected by silhouette, raw feature coverage, feature preprocessing, per-cluster group sizes and internal score. GitHub Actions runs the same script and uploads the JSON as the `studyspot-ml-evaluation` artifact. Generated report contents are excluded from Git so they cannot silently replace the source dataset.
+
+This is **internal unsupervised cluster validation only**. There are no labeled suitability targets or independently measured personalization metrics. Do not report accuracy, precision or recall as if they were measured.
+
 ## Not yet delivered
 
 Trained and evaluated ML, YOLO occupancy detection, independently observed noise/group suitability, real-time space availability, authenticated admin dashboard, accessibility/device acceptance testing, production deployment, final group report and evaluation.
