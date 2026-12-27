@@ -27,3 +27,9 @@
 .map-actions a{text-decoration:none;text-align:center}
 .map-panel .source-note{margin-bottom:0}
 @media(max-width:580px){.filter-panel{padding:14px}.filter-panel .pref-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.results-toolbar{align-items:center}.map-panel{padding:12px}.map-actions>*{flex:1 1 100%}.map-frame{height:330px}}
+
+/* Experimental unsupervised model readout; does not affect weighted ranking. */
+.ml-discovery{margin:1rem 0 1.5rem;padding:1rem 1.25rem;border:1px solid var(--line, #c4cec4);border-radius:1rem}
+.ml-discovery summary{font-weight:700;cursor:pointer}
+.ml-discovery .ml-note{font-size:.82rem;font-weight:400;opacity:.75}
+#ml-summary{padding-top:.65rem}
