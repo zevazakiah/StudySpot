@@ -19,6 +19,7 @@ class VenueFeedback(BaseModel):
     # Random browser-side UUID. Hashed per venue before storage.
     visitor_id: UUID
     visited: Literal[True]
+    consent: Literal[True]
     rating: int = Field(ge=1, le=5, strict=True)
     comfort: int | None = Field(default=None, ge=1, le=5, strict=True)
     study_mode: Literal["individual", "group"]
@@ -40,6 +41,7 @@ def _token_hash(place_id: int, visitor_id: UUID):
 def save_feedback(place_id: int, feedback: VenueFeedback):
     digest = _token_hash(place_id, feedback.visitor_id)
     with closing(connect()) as conn, conn:
+        conn.execute("DELETE FROM venue_feedback WHERE updated_at < datetime('now', '-90 days')")
         existing = conn.execute(
             "SELECT id FROM venue_feedback WHERE place_id=? AND visitor_hash=?",
             (place_id, digest),
@@ -65,6 +67,7 @@ def save_feedback(place_id: int, feedback: VenueFeedback):
 
 def get_feedback_summary(place_id: int):
     with closing(connect()) as conn, conn:
+        conn.execute("DELETE FROM venue_feedback WHERE updated_at < datetime('now', '-90 days')")
         row = conn.execute(
             """
             SELECT COUNT(*) AS feedback_count,
@@ -98,4 +101,90 @@ def get_feedback_summary(place_id: int):
             "ranking_uses_feedback": False,
             "note": "Voluntary anonymous pilot responses. Visits are not verified; "
                     "one response per browser-generated identifier per venue, not per person.",
+        }
+
+
+class FeedbackWithdrawal(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    visitor_id: UUID
+
+    @field_validator("visitor_id")
+    @classmethod
+    def require_v4(cls, value):
+        if value.version != 4:
+            raise ValueError("A random UUIDv4 visitor identifier is required.")
+        return value
+
+
+def delete_feedback(place_id: int, visitor_id: UUID):
+    """Withdraw the feedback associated with one venue and browser identifier."""
+    digest = _token_hash(place_id, visitor_id)
+    with closing(connect()) as conn, conn:
+        result = conn.execute(
+            "DELETE FROM venue_feedback WHERE place_id=? AND visitor_hash=?",
+            (place_id, digest),
+        )
+        return {"deleted": bool(result.rowcount)}
+
+
+def pilot_evaluation():
+    """Privacy-preserving descriptive summary. Never call this accuracy."""
+    with closing(connect()) as conn, conn:
+        conn.execute("DELETE FROM venue_feedback WHERE updated_at < datetime('now', '-90 days')")
+        overall = conn.execute(
+            """
+            SELECT COUNT(*) AS n, COUNT(DISTINCT place_id) AS venues,
+                   ROUND(AVG(rating),3) AS rating_mean,
+                   SUM(CASE WHEN rating>=4 THEN 1 ELSE 0 END) AS positive_count,
+                   COUNT(comfort) AS comfort_n
+            FROM venue_feedback
+            """
+        ).fetchone()
+        coverage = conn.execute(
+            "SELECT COUNT(*) AS total FROM places"
+        ).fetchone()["total"]
+        per_venue = conn.execute(
+            """
+            SELECT p.id AS place_id, p.name, COUNT(f.id) AS n,
+                   ROUND(AVG(f.rating),3) AS rating_mean,
+                   SUM(CASE WHEN f.rating>=4 THEN 1 ELSE 0 END) AS positive_count
+            FROM places p LEFT JOIN venue_feedback f ON p.id=f.place_id
+            GROUP BY p.id,p.name ORDER BY p.id
+            """
+        ).fetchall()
+        n = int(overall["n"])
+        return {
+            "evaluation_type": "descriptive_self_reported_feedback_pilot",
+            "observations": n,
+            "rated_venues": int(overall["venues"]),
+            "catalog_venues": int(coverage),
+            "average_rating": overall["rating_mean"],
+            "positive_threshold": "self-reported rating >=4/5",
+            "positive_feedback_fraction": (
+                round(int(overall["positive_count"]) / n, 4) if n else None
+            ),
+            "comfort_observations": int(overall["comfort_n"] or 0),
+            "venue_results": [
+                {
+                    "place_id": int(row["place_id"]),
+                    "name": row["name"],
+                    "responses": int(row["n"]),
+                    "mean_suitability": row["rating_mean"],
+                    "positive_fraction": (
+                        round(int(row["positive_count"]) / row["n"], 4)
+                        if row["n"] else None
+                    ),
+                }
+                for row in per_venue if row["n"] > 0
+            ],
+            "recommendation_precision_at_k": None,
+            "recommendation_accuracy": None,
+            "user_satisfaction_prediction_trained": False,
+            "limitations": [
+                "Ratings are self-selected and visits are self-reported, not verified.",
+                "Unique browsers do not imply unique people; the data may be manipulated.",
+                "Feedback is not linked to a recorded recommendation exposure or preference snapshot.",
+                "Consequently no unbiased recommendation precision, recall or accuracy can be calculated.",
+                "No unobserved place should be assigned a fabricated rating.",
+            ],
         }

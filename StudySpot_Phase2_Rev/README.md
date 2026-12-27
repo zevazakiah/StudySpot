@@ -1,4 +1,4 @@
-# StudySpot — Phase 4 unsupervised ML discovery + sourced ranking
+# StudySpot — Phase 6: consent-based feedback pilot and evaluation
 
 BINUS AI AoL development build. This is a research-based recommendation prototype, not a trained or evaluated ML model. The group must review, test, and honestly document AI-assisted work.
 
@@ -76,10 +76,23 @@ The FastAPI app now includes a "Rate this place" form within every venue detail.
 - PUT /api/places/{id}/feedback — validated, anonymous pilot rating; repeating a submission from the same browser updates its previous venue response rather than inflating counts.
 - The browser generates a random UUIDv4 stored in its local storage. The backend saves **only a per-venue SHA-256 hash of that ID**; it does not ask for a name, email, precise user location, or open-text review. This is pseudonymous, not a guarantee of perfect anonymity.
 - Data are saved in the same SQLite database in a new venue_feedback table and persist across server restarts. Adding the table is compatible with existing v3 database files.
-- The endpoint is **unauthenticated and not abuse-proof**. A respondent can clear their browser identifier or automate requests; counts are not guaranteed unique people. Before public deployment, add anti-spam/rate limiting, consent/retention policy, moderation and abuse monitoring.
+- The endpoint is **unauthenticated and not abuse-proof**. A respondent can clear their browser identifier or automate requests; counts are not guaranteed unique people. A best-effort in-memory throttle limits writes to 5/min per browser identifier and 90/hour per source peer, without saving IP addresses. This is not distributed bot prevention or reliable individual identification. Public deployment still needs an edge rate limiter, abuse monitoring and consent-policy review.
 - A rating is not a measured fact about all visitors, and does not overwrite the catalog's research-source observations. Feedback is **not yet used to train a personalized recommendation model** or alter weighted scores.
 - GitHub Pages is a static UI and cannot persist shared feedback into the SQLite database. To test and collect pilot feedback use the local FastAPI instance or deploy the backend with persistent storage.
 - Do not represent sample feedback, synthetic ratings or internal tests as genuine student reviews.
+
+## Phase 6 — consent, withdrawal, local pilot evaluation
+
+- A required **research-use consent** checkbox is shown before rating submission, separately from the self-reported visit confirmation. The API refuses submissions without both.
+- Responses have a **90-day retention limit after their most recent update**, enforced on startup, on submission and on summary/evaluation reads. The browser can withdraw its current rating using **Withdraw my feedback**; the server deletes that venue/browser response.
+- A browser can copy a direct invitation URL such as `https://your-deployed-host/?place=19`. Opening it reveals that venue's details and feedback form. On `localhost` this link is *not publicly accessible*. No production URL or server is configured here.
+- The browser ID is a pseudonymous UUID, not a login or proof of one unique human. Clearing browser storage loses the ability to withdraw by that identifier. Operational web-server access logs, if configured, may still include visitor IPs.
+- Only visitors who have actually visited a venue should rate it; participation is optional. Do not seed pilot rows with dummy data or pass automated tests off as field study results.
+- Generate a **factual, local evaluation report** using `python scripts/evaluate_feedback.py` from `StudySpot_Phase2_Rev` after gathering authentic ratings. Output is stored at `reports/feedback_pilot_evaluation.json` (gitignored), containing observed response count, venue coverage, mean suitability, self-reported positive fraction (rating >= 4), and per-venue descriptive results.
+- **If no one has submitted feedback, counts are 0 and measured averages are null.** No fake accuracy, precision@k, or learner evaluation is produced. Feedback is not associated with the exact user preference snapshot and exposure position, so recommendation-ranking accuracy cannot yet be scientifically estimated.
+- The report should be reviewed for selection bias, duplicate-browser limitations, uneven responses across venues, and tiny sample sizes. **Do not claim independent respondents or causal improvements** from anonymous browser submissions.
+- GitHub Pages is an unchanged static preview; it has no server-side SQLite storage. Pilot invitations require the FastAPI app hosted on a reachable server with durable SQLite storage, HTTPS and proper operational privacy controls.
+- The system does **not** automatically message or recruit volunteers; real study participation must be obtained through voluntary outreach by the research team. Do not upload the private SQLite database to a public repository.
 
 ## Not yet delivered
 

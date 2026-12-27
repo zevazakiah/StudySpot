@@ -19,6 +19,7 @@ def payload(visitor_id=None, **changes):
     result = {
         "visitor_id": str(visitor_id or uuid4()),
         "visited": True,
+        "consent": True,
         "rating": 5,
         "comfort": 4,
         "study_mode": "individual",
@@ -100,6 +101,8 @@ def test_different_browsers_and_venues_have_separate_aggregates(client):
     {"rating": 3.5},
     {"rating": "5"},
     {"visited": False},
+    {"consent": False},
+    {"consent": "yes"},
     {"visited": "yes"},
     {"wifi": "excellent"},
     {"noise": "loud"},
@@ -147,3 +150,75 @@ def test_feedback_does_not_modify_places_catalog_or_recommender(client):
     assert after == before
     assert [p["id"] for p in ranking_before["places"]] == [p["id"] for p in ranking_after["places"]]
     assert ranking_after["ml_trained"] is False
+
+
+def test_feedback_requires_explicit_consent(client):
+    missing = payload()
+    del missing["consent"]
+    assert client.put("/api/places/1/feedback", json=missing).status_code == 422
+    assert client.get("/api/places/1/feedback").json()["count"] == 0
+
+
+def test_withdrawal_is_idempotent_and_does_not_expose_ids(client):
+    visitor = uuid4()
+    client.put("/api/places/1/feedback", json=payload(visitor))
+    assert client.get("/api/places/1/feedback").json()["count"] == 1
+    response = client.request("DELETE", "/api/places/1/feedback", json={"visitor_id": str(visitor)})
+    assert response.status_code == 200
+    assert response.json()["deleted"] is True
+    assert response.json()["summary"]["count"] == 0
+    assert str(visitor) not in response.text
+    repeated = client.request("DELETE", "/api/places/1/feedback", json={"visitor_id": str(visitor)})
+    assert repeated.status_code == 200
+    assert repeated.json()["deleted"] is False
+
+
+def test_withdrawal_rejects_wrong_id_and_invalid_uuid(client):
+    first, second = uuid4(), uuid4()
+    client.put("/api/places/2/feedback", json=payload(first))
+    unknown = client.request("DELETE", "/api/places/2/feedback", json={"visitor_id": str(second)})
+    assert unknown.status_code == 200 and unknown.json()["deleted"] is False
+    assert client.get("/api/places/2/feedback").json()["count"] == 1
+    wrong = client.request("DELETE", "/api/places/2/feedback", json={"visitor_id": "not-a-uuid"})
+    assert wrong.status_code == 422
+    assert client.request("DELETE", "/api/places/99999/feedback", json={"visitor_id": str(first)}).status_code == 404
+
+
+def test_pilot_report_is_descriptive_without_fabricated_scores(client):
+    from app.feedback import pilot_evaluation
+    initial = pilot_evaluation()
+    assert initial["observations"] == 0
+    assert initial["average_rating"] is None
+    assert initial["positive_feedback_fraction"] is None
+    assert initial["recommendation_accuracy"] is None
+    assert initial["recommendation_precision_at_k"] is None
+    assert initial["rated_venues"] == 0
+    client.put("/api/places/1/feedback", json=payload(rating=5))
+    client.put("/api/places/1/feedback", json=payload(rating=3))
+    result = pilot_evaluation()
+    assert result["observations"] == 2
+    assert result["rated_venues"] == 1
+    assert result["average_rating"] == 4.0
+    assert result["positive_feedback_fraction"] == 0.5
+    assert result["venue_results"][0]["responses"] == 2
+
+
+def test_expired_feedback_removed_during_initialization(client):
+    from app.db import initialize
+    client.put("/api/places/1/feedback", json=payload())
+    with connect() as conn:
+        conn.execute(
+            "UPDATE venue_feedback SET updated_at=datetime('now', '-91 days')"
+        )
+    initialize()
+    assert client.get("/api/places/1/feedback").json()["count"] == 0
+
+
+def test_volatile_write_rate_limiter_rejects_bursts():
+    from app.ratelimit import allow_feedback_request
+    from uuid import uuid4
+    peer = "test-peer-" + str(uuid4())
+    visitor = str(uuid4())
+    assert all(allow_feedback_request(peer, visitor, now=5000) for _ in range(5))
+    assert allow_feedback_request(peer, visitor, now=5000) is False
+    assert allow_feedback_request(peer, visitor, now=5061) is True

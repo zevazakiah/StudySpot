@@ -17,7 +17,10 @@ restorePrefs();
 function scoreBar(p){const row=node('span','score-row');row.append(node('span','score',`${p.score}% match`),node('span','coverage',`${p.coverage}% data coverage`));const track=node('span','score-track'),fill=node('span','score-fill');fill.style.width=`${Math.max(0,Math.min(100,p.score))}%`;track.setAttribute('aria-hidden','true');track.append(fill);row.append(track);return row}
 function render(places){filtered=places;const root=$('places');root.replaceChildren();$('count').textContent=`${places.length} ${places.length===1?'place':'places'}`;$('discover-title').textContent=ranking?'Recommended study spaces':'Study spaces';if(!places.length){root.append(node('p','empty','No matching places. Try another search or area.'));syncMap();return}for(const p of places){const card=node('button','place-card');card.type='button';const top=node('span','card-top');top.append(node('span','area-label',p.area),node('span','arrow','↗'));top.lastChild.setAttribute('aria-hidden','true');const bottom=node('span','card-bottom');bottom.append(node('span','tag',price(p)),node('span','tag unknown',p.verification));card.append(top,node('span','place-name',p.name),node('span','place-address',p.address));if(ranking&&Number.isFinite(p.score))card.append(scoreBar(p));if(ranking&&Number.isInteger(p.ml_cluster_id))card.append(node('span','tag',`ML segment ${p.ml_cluster_id}`));card.append(bottom);card.addEventListener('click',()=>openPlace(p.id));root.append(card)}syncMap()}
 function filter(){const q=appliedQuery,area=appliedArea;render(current.filter(p=>(!area||p.area===area)&&[p.name,p.address,p.area].some(s=>s.toLocaleLowerCase().includes(q))))}
-async function load(){if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');try{const d=await json('/api/places',{signal:ctrl.signal});if(ctrl!==request)return;allPlaces=d.places;current=allPlaces;ranking=false;$('area').replaceChildren(new Option('All areas',''));for(const area of [...new Set(allPlaces.map(p=>p.area))].sort())$('area').append(new Option(area,area));filter()}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('error').textContent='Unable to load the database. Check the connection and reload.';$('error').hidden=false;$('count').textContent='Unavailable'}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
+async function load(){if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');try{const d=await json('/api/places',{signal:ctrl.signal});if(ctrl!==request)return;allPlaces=d.places;current=allPlaces;ranking=false;$('area').replaceChildren(new Option('All areas',''));for(const area of [...new Set(allPlaces.map(p=>p.area))].sort())$('area').append(new Option(area,area));filter();
+const direct=Number(new URLSearchParams(window.location.search).get('place'));
+if(Number.isSafeInteger(direct)&&direct>0&&allPlaces.some(p=>p.id===direct))openPlace(direct);
+}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('error').textContent='Unable to load the database. Check the connection and reload.';$('error').hidden=false;$('count').textContent='Unavailable'}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
 async function recommend(e){e.preventDefault();if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');const p=readPrefs(),q=$('search').value.trim().toLocaleLowerCase(),area=$('area').value;try{const d=await json('/api/recommendations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:ctrl.signal});if(ctrl!==request)return;current=d.places;ranking=true;
  $('result-note').textContent='Ranked using sourced straight-line distances from BINUS Anggrek (not road distance).'+(p.mode!=='any'?' Study-mode suitability is not yet measured.':'');
  appliedQuery=q;appliedArea=area;storageSet('studyspot-preferences-v2',JSON.stringify(p));filter();$('result-note').scrollIntoView({block:'nearest'})}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('error').textContent='Could not calculate recommendations. Please try again.';$('error').hidden=false}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
@@ -69,9 +72,11 @@ function appendFeedback(placeId, root, signal){
     ...[1,2,3,4,5].map(n=>'<option value="'+n+'">'+n+' / 5</option>'),
     '</select></label></div>',
     '<label class="feedback-confirm"><input type="checkbox" name="visited" required> I have personally visited this place.</label>',
+    '<label class="feedback-confirm"><input type="checkbox" name="consent" required> I voluntarily agree to use this rating in StudySpot student research. It is stored on this server for up to 90 days after the last update, and I can withdraw it from this browser.</label>',
     '<button class="primary feedback-submit" type="submit">Save my feedback</button>',
+    '<button class="secondary feedback-withdraw" type="button">Withdraw my feedback</button>',
     '<p class="feedback-status" role="status" aria-live="polite"></p>',
-    '<p class="source-note">One rating per browser and venue; submitting again updates it. Data stays on this application server. Ratings are not yet used to rank places.</p>'
+    '<p class="source-note">One rating per browser and venue; submitting again updates it. Feedback is stored on this app server for up to 90 days and can be withdrawn from this browser. Ratings are not yet used to rank places.</p>'
   ].join('');
   const status=form.querySelector('.feedback-status');
   const button=form.querySelector('button[type=submit]');
@@ -82,11 +87,49 @@ function appendFeedback(placeId, root, signal){
         (data.average_comfort==null?'':' · '+data.average_comfort+' / 5 average comfort')+'.'
       : 'No feedback yet for this place.';
   };
-  section.append(title,info,summary,form);
+  const invitation=new URL(window.location.href);
+  invitation.searchParams.set('place',String(placeId));
+  const share=node('button','secondary','Copy feedback invitation link');
+  share.type='button';
+  share.addEventListener('click',async ()=>{
+    try{
+      if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(invitation.href);
+      status.textContent='Link copied. It works only while this StudySpot server is reachable.';
+    }catch{
+      status.textContent='Invitation link: '+invitation.href;
+    }
+  });
+  section.append(title,info,summary,form,share);
   root.append(section);
   json('/api/places/'+placeId+'/feedback',{signal})
     .then(renderSummary)
     .catch(e=>{if(e.name!=='AbortError'&&section.isConnected)summary.textContent='Feedback summary unavailable.';});
+  const withdrawButton=form.querySelector('.feedback-withdraw');
+  withdrawButton.addEventListener('click',async ()=>{
+    const visitorId=storageGet('studyspot-feedback-visitor-v1');
+    if(!visitorId){
+      status.textContent='No feedback identifier exists in this browser.';
+      return;
+    }
+    if(signal.aborted)return;
+    withdrawButton.disabled=true;
+    status.textContent='Removing feedback…';
+    try{
+      const response=await json('/api/places/'+placeId+'/feedback',{
+        method:'DELETE',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({visitor_id:visitorId}),signal
+      });
+      if(signal.aborted||!section.isConnected)return;
+      status.textContent=response.deleted?'Your feedback has been removed.':'No existing feedback was found for this browser.';
+      renderSummary(response.summary);
+      if(response.deleted)form.reset();
+    }catch(err){
+      if(err.name!=='AbortError'&&section.isConnected)status.textContent='Unable to remove feedback right now. Try again.';
+    }finally{
+      if(!signal.aborted&&section.isConnected)withdrawButton.disabled=false;
+    }
+  });
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     if(!form.reportValidity()||signal.aborted)return;
@@ -104,6 +147,7 @@ function appendFeedback(placeId, root, signal){
     const payload={
       visitor_id:visitorId,
       visited:true,
+      consent:fields.get('consent')==='on',
       rating:Number(fields.get('rating')),
       comfort:fields.get('comfort')===''?null:Number(fields.get('comfort')),
       study_mode:String(fields.get('study_mode')),

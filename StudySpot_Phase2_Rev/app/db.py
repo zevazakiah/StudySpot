@@ -48,6 +48,8 @@ def initialize():
     records = json.loads((ROOT/'data'/'places.json').read_text(encoding='utf-8'))
     with closing(connect()) as conn, conn:
         conn.executescript(SCHEMA)
+        # Retain anonymous pilot feedback for at most 90 days after last update.
+        conn.execute("DELETE FROM venue_feedback WHERE updated_at < datetime('now', '-90 days')")
         if not conn.execute('SELECT COUNT(*) FROM places').fetchone()[0]:
             conn.executemany(f"INSERT INTO places ({','.join(FIELDS)}) VALUES ({','.join('?' for _ in FIELDS)})", [tuple(json.dumps(r.get(k),ensure_ascii=False) if k=='raw_observations' else r.get(k) for k in FIELDS) for r in records])
 

@@ -1,12 +1,13 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from .db import initialize, list_places, get_place
 from .recommend import Preferences, rank
 from .ml import summary as ml_summary, similar_places, cluster_by_place
-from .feedback import VenueFeedback, save_feedback, get_feedback_summary
+from .feedback import VenueFeedback, FeedbackWithdrawal, save_feedback, get_feedback_summary, delete_feedback
+from .ratelimit import allow_feedback_request
 
 WEB = Path(__file__).resolve().parents[1] / 'web'
 
@@ -15,11 +16,11 @@ async def lifespan(app):
     initialize()
     yield
 
-app = FastAPI(title='StudySpot API', version='0.5.0', lifespan=lifespan)
+app = FastAPI(title='StudySpot API', version='0.6.0', lifespan=lifespan)
 
 @app.get('/api/health')
 def health():
-    return {'status':'ok','version':'0.5.0'}
+    return {'status':'ok','version':'0.6.0'}
 
 @app.get('/api/places')
 def places(q: str = Query('',max_length=100), area: str = Query('',max_length=50)):
@@ -64,11 +65,24 @@ def feedback_summary(place_id: int):
     return get_feedback_summary(place_id)
 
 @app.put('/api/places/{place_id}/feedback')
-def submit_feedback(place_id: int, feedback: VenueFeedback):
+def submit_feedback(place_id: int, feedback: VenueFeedback, request: Request):
     if get_place(place_id) is None:
         raise HTTPException(status_code=404, detail='Place not found')
+    peer = request.client.host if request.client else "unknown"
+    if not allow_feedback_request(peer, str(feedback.visitor_id)):
+        raise HTTPException(status_code=429, detail="Feedback rate limit reached. Try again later.", headers={"Retry-After":"60"})
     saved = save_feedback(place_id, feedback)
     return {**saved, 'summary': get_feedback_summary(place_id)}
+
+@app.delete('/api/places/{place_id}/feedback')
+def withdraw_feedback(place_id: int, withdrawal: FeedbackWithdrawal, request: Request):
+    if get_place(place_id) is None:
+        raise HTTPException(status_code=404, detail='Place not found')
+    peer = request.client.host if request.client else "unknown"
+    if not allow_feedback_request(peer, str(withdrawal.visitor_id)):
+        raise HTTPException(status_code=429, detail="Feedback rate limit reached. Try again later.", headers={"Retry-After":"60"})
+    deleted = delete_feedback(place_id, withdrawal.visitor_id)
+    return {**deleted, 'summary': get_feedback_summary(place_id)}
 
 @app.get('/api/places/{place_id}')
 def place(place_id: int):
