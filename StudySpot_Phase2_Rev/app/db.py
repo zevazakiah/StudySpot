@@ -13,17 +13,17 @@ CREATE TABLE IF NOT EXISTS places (
  cooling TEXT, cleanliness TEXT, wifi TEXT, outlets TEXT, seating TEXT,
  price_min INTEGER CHECK(price_min >= 0), price_max INTEGER CHECK(price_max >= price_min),
  category TEXT, latitude REAL CHECK(latitude BETWEEN -90 AND 90),
- longitude REAL CHECK(longitude BETWEEN -180 AND 180), hours TEXT,
+ longitude REAL CHECK(longitude BETWEEN -180 AND 180), campus_distance_km REAL CHECK(campus_distance_km BETWEEN 0 AND 5), hours TEXT,
  noise TEXT, group_friendly INTEGER CHECK(group_friendly IN (0,1)),
  verification TEXT NOT NULL, source_note TEXT NOT NULL,
  source_note_original TEXT, public_contact TEXT, source_url TEXT, profile_url TEXT,
  source_row INTEGER, source_status TEXT, raw_observations TEXT, popularity_research_present INTEGER CHECK(popularity_research_present IN (0,1))
 );
 """
-FIELDS = ('id','name','area','address','maps_url','cooling','cleanliness','wifi','outlets','seating','price_min','price_max','category','latitude','longitude','hours','noise','group_friendly','verification','source_note','source_note_original','public_contact','source_url','profile_url','source_row','source_status','raw_observations','popularity_research_present')
+FIELDS = ('id','name','area','address','maps_url','cooling','cleanliness','wifi','outlets','seating','price_min','price_max','category','latitude','longitude','campus_distance_km','hours','noise','group_friendly','verification','source_note','source_note_original','public_contact','source_url','profile_url','source_row','source_status','raw_observations','popularity_research_present')
 
 def connect():
-    path = Path(os.environ.get('STUDYSPOT_DB', str(ROOT/'data'/'studyspot_v2.sqlite3')))
+    path = Path(os.environ.get('STUDYSPOT_DB', str(ROOT/'data'/'studyspot_v3.sqlite3')))
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path, timeout=10)
     conn.row_factory = sqlite3.Row
