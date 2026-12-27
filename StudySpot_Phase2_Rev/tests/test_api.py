@@ -75,7 +75,7 @@ def test_static_assets_and_health(client):
     ):
         assert client.get(url).status_code == 200
     assert client.get("/manifest.webmanifest").json()["display"] == "standalone"
-    assert client.get("/api/health").json()["version"] == "0.4.0"
+    assert client.get("/api/health").json()["version"] == "0.5.0"
 
 
 def test_restart_preserves_local_database_edits(tmp_path, monkeypatch):
