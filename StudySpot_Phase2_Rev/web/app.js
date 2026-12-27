@@ -69,9 +69,11 @@ function appendFeedback(placeId, root, signal){
     ...[1,2,3,4,5].map(n=>'<option value="'+n+'">'+n+' / 5</option>'),
     '</select></label></div>',
     '<label class="feedback-confirm"><input type="checkbox" name="visited" required> I have personally visited this place.</label>',
+    '<label class="feedback-confirm"><input type="checkbox" name="consent" required> I voluntarily agree to use this rating in StudySpot student research. It is stored on this server for up to 90 days after the last update, and I can withdraw it from this browser.</label>',
     '<button class="primary feedback-submit" type="submit">Save my feedback</button>',
+    '<button class="secondary feedback-withdraw" type="button">Withdraw my feedback</button>',
     '<p class="feedback-status" role="status" aria-live="polite"></p>',
-    '<p class="source-note">One rating per browser and venue; submitting again updates it. Data stays on this application server. Ratings are not yet used to rank places.</p>'
+    '<p class="source-note">One rating per browser and venue; submitting again updates it. Feedback is stored on this app server for up to 90 days and can be withdrawn from this browser. Ratings are not yet used to rank places.</p>'
   ].join('');
   const status=form.querySelector('.feedback-status');
   const button=form.querySelector('button[type=submit]');
@@ -87,6 +89,31 @@ function appendFeedback(placeId, root, signal){
   json('/api/places/'+placeId+'/feedback',{signal})
     .then(renderSummary)
     .catch(e=>{if(e.name!=='AbortError'&&section.isConnected)summary.textContent='Feedback summary unavailable.';});
+  const withdrawButton=form.querySelector('.feedback-withdraw');
+  withdrawButton.addEventListener('click',async ()=>{
+    const visitorId=storageGet('studyspot-feedback-visitor-v1');
+    if(!visitorId){
+      status.textContent='No feedback identifier exists in this browser.';
+      return;
+    }
+    if(signal.aborted)return;
+    withdrawButton.disabled=true;
+    status.textContent='Removing feedback…';
+    try{
+      const response=await json('/api/places/'+placeId+'/feedback',{
+        method:'DELETE',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({visitor_id:visitorId}),signal
+      });
+      if(signal.aborted||!section.isConnected)return;
+      status.textContent=response.deleted?'Your feedback has been removed.':'No existing feedback was found for this browser.';
+      renderSummary(response.summary);
+      if(response.deleted)form.reset();
+    }catch(err){
+      if(err.name!=='AbortError'&&section.isConnected)status.textContent='Unable to remove feedback right now. Try again.';
+    }finally{
+      if(!signal.aborted&&section.isConnected)withdrawButton.disabled=false;
+    }
+  });
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     if(!form.reportValidity()||signal.aborted)return;
@@ -104,6 +131,7 @@ function appendFeedback(placeId, root, signal){
     const payload={
       visitor_id:visitorId,
       visited:true,
+      consent:fields.get('consent')==='on',
       rating:Number(fields.get('rating')),
       comfort:fields.get('comfort')===''?null:Number(fields.get('comfort')),
       study_mode:String(fields.get('study_mode')),
