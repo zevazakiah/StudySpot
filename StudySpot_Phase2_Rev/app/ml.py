@@ -158,7 +158,7 @@ def similar_places(places, place_id, limit=5):
     if place_id not in model["ids"]:
         raise KeyError(place_id)
     index = model["ids"].index(place_id)
-    n = min(len(model["ids"]), max(1, limit) + 1)
+    n = len(model["ids"])  # include every tied neighbor before removing self
     distances, indices = model["neighbors"].kneighbors(
         model["matrix"][index].reshape(1, -1), n_neighbors=n
     )
