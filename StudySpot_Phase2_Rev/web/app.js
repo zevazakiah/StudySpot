@@ -48,11 +48,91 @@ function updateMap(){
 $('map-place').addEventListener('change',()=>{mapSelected=Number($('map-place').value);updateMap()});
 $('map-details').addEventListener('click',()=>{if(mapSelected!==null)openPlace(mapSelected)});
 function safeLink(url,label,cls='external-link'){const a=node('a',cls,label);try{const u=new URL(url);if(u.protocol!=='https:')throw Error();a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}catch{a.removeAttribute('href');a.textContent='Link unavailable'}return a}
+function appendFeedback(placeId, root, signal){
+  const section=node('section','feedback-panel');
+  const title=node('h3','score-title','Rate this place');
+  const info=node('p','source-note','Only rate places you have visited. Voluntary pilot feedback; visits are not verified. No name, email or location is requested.');
+  const summary=node('p','feedback-summary','Loading visitor rating summary…');
+  const form=document.createElement('form');
+  form.className='feedback-form';
+  // Static markup only; no source data is inserted as HTML.
+  form.innerHTML=[
+    '<fieldset class="feedback-stars"><legend>Overall suitability for studying (required)</legend>',
+    '<div class="feedback-rating">',
+    ...[1,2,3,4,5].map(n=>'<label><input type="radio" name="rating" value="'+n+'" required> '+n+' ★</label>'),
+    '</div></fieldset>',
+    '<div class="feedback-fields">',
+    '<label>Study mode<select name="study_mode" required><option value="individual">Studying alone</option><option value="group">Group study</option></select></label>',
+    '<label>Wi-Fi experience<select name="wifi" required><option value="not_used">Not used / not checked</option><option value="good">Good</option><option value="fair">Fair</option><option value="poor">Poor</option></select></label>',
+    '<label>Noise level<select name="noise" required><option value="unsure">Not sure</option><option value="quiet">Quiet</option><option value="moderate">Moderate</option><option value="noisy">Noisy</option></select></label>',
+    '<label>Comfort (optional)<select name="comfort"><option value="">Not rated</option>',
+    ...[1,2,3,4,5].map(n=>'<option value="'+n+'">'+n+' / 5</option>'),
+    '</select></label></div>',
+    '<label class="feedback-confirm"><input type="checkbox" name="visited" required> I have personally visited this place.</label>',
+    '<button class="primary feedback-submit" type="submit">Save my feedback</button>',
+    '<p class="feedback-status" role="status" aria-live="polite"></p>',
+    '<p class="source-note">One rating per browser and venue; submitting again updates it. Data stays on this application server. Ratings are not yet used to rank places.</p>'
+  ].join('');
+  const status=form.querySelector('.feedback-status');
+  const button=form.querySelector('button[type=submit]');
+  const renderSummary=data=>{
+    if(!section.isConnected||signal.aborted)return;
+    summary.textContent=data.count
+      ? data.count+' browser rating(s) · '+data.average_rating+' / 5 average suitability'+
+        (data.average_comfort==null?'':' · '+data.average_comfort+' / 5 average comfort')+'.'
+      : 'No feedback yet for this place.';
+  };
+  section.append(title,info,summary,form);
+  root.append(section);
+  json('/api/places/'+placeId+'/feedback',{signal})
+    .then(renderSummary)
+    .catch(e=>{if(e.name!=='AbortError'&&section.isConnected)summary.textContent='Feedback summary unavailable.';});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!form.reportValidity()||signal.aborted)return;
+    if(!window.crypto?.randomUUID){
+      status.textContent='A secure browser context is required to save feedback (HTTPS or localhost).';
+      return;
+    }
+    const key='studyspot-feedback-visitor-v1';
+    let visitorId=storageGet(key);
+    if(!visitorId||!/^[0-9a-f-]{36}$/i.test(visitorId)){
+      visitorId=window.crypto.randomUUID();
+      storageSet(key,visitorId);
+    }
+    const fields=new FormData(form);
+    const payload={
+      visitor_id:visitorId,
+      visited:true,
+      rating:Number(fields.get('rating')),
+      comfort:fields.get('comfort')===''?null:Number(fields.get('comfort')),
+      study_mode:String(fields.get('study_mode')),
+      wifi:String(fields.get('wifi')),
+      noise:String(fields.get('noise'))
+    };
+    button.disabled=true;status.textContent='Saving feedback…';
+    try{
+      const saved=await json('/api/places/'+placeId+'/feedback',{
+        method:'PUT',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(payload),signal
+      });
+      if(signal.aborted||!section.isConnected)return;
+      status.textContent=saved.updated_previous?'Your previous feedback was updated.':'Feedback saved. Thank you!';
+      renderSummary(saved.summary);
+    }catch(err){
+      if(err.name!=='AbortError'&&section.isConnected)status.textContent='Could not save feedback. Check the connection and try again.';
+    }finally{
+      if(!signal.aborted&&section.isConnected)button.disabled=false;
+    }
+  });
+}
+
 async function openPlace(id){if(detailRequest)detailRequest.abort();const ctrl=new AbortController();detailRequest=ctrl;const dialog=$('detail'),root=$('detail-content');const loading=node('h2','detail-title','Loading…');loading.id='detail-title';root.replaceChildren(loading);if(!dialog.open)dialog.showModal();try{const p=await json('/api/places/'+id,{signal:ctrl.signal});if(ctrl!==detailRequest||!dialog.open)return;const heading=node('h2','detail-title',p.name);heading.id='detail-title';const dl=node('dl','details');const ranked=ranking?current.find(x=>x.id===id):null;for(const [label,value] of [['Estimated price',price(p)],['Cooling',unknown(p.cooling)],['Wi-Fi',unknown(p.wifi)],['Power outlets',unknown(p.outlets)],['Seating',unknown(p.seating)],['Cleanliness',unknown(p.cleanliness)],['Opening hours (WIB)',unknown(p.hours)],['Distance from BINUS (straight-line)',p.campus_distance_km!=null?`${p.campus_distance_km} km (research sheet)`:'Not verified'],['Category',unknown(p.category)],['Public contact',unknown(p.public_contact)]]){const wrap=node('div');wrap.append(node('dt','',label),node('dd','',value));dl.append(wrap)}root.replaceChildren(heading,node('p','detail-address',p.address),node('span','tag unknown',p.verification),dl);
 root.append(node('h3','score-title','Research notes'),node('p','source-note',p.source_note));if(p.raw_observations?.wifi&&!p.wifi)root.append(node('p','source-note',`Original Wi-Fi note (Indonesian): ${p.raw_observations.wifi}`));
-root.append(node('p','detail-meta',`Source: group research sheet · row ${p.source_row} · 17 December 2026. Recheck before visiting.`));
+root.append(node('p','detail-meta',`Source: group research sheet · row ${p.source_row} · 21 December 2026. Recheck before visiting.`));
 root.append(node('h3','score-title','Popular Times'),node('p','source-note',p.popularity_research_present?'Historical observations were recorded in the research sheet. Open the original Google profile to check availability and current conditions. No copied hourly chart is embedded.':'No historical chart was recorded for this branch. Google may show more information on the live profile.'));
 const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'Check Google profile / Popular Times ↗'),safeLink(p.source_url,'Open comparison source ↗'));root.append(external);
+appendFeedback(id,root,ctrl.signal);
 try{
   const ml=await json('/api/ml/similar/'+id+'?limit=3',{signal:ctrl.signal});
   if(ctrl!==detailRequest||!dialog.open)return;
