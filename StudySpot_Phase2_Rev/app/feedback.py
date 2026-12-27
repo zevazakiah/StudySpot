@@ -10,7 +10,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from .db import connect
+from .db import connect, list_places
+from . import feedback_postgres
 
 
 class VenueFeedback(BaseModel):
@@ -40,6 +41,8 @@ def _token_hash(place_id: int, visitor_id: UUID):
 
 def save_feedback(place_id: int, feedback: VenueFeedback):
     digest = _token_hash(place_id, feedback.visitor_id)
+    if feedback_postgres.configured():
+        return feedback_postgres.save(place_id, digest, feedback)
     with closing(connect()) as conn, conn:
         conn.execute("DELETE FROM venue_feedback WHERE updated_at < datetime('now', '-90 days')")
         existing = conn.execute(
@@ -66,6 +69,12 @@ def save_feedback(place_id: int, feedback: VenueFeedback):
 
 
 def get_feedback_summary(place_id: int):
+    if feedback_postgres.configured():
+        stats = feedback_postgres.summary(place_id)
+        return {"place_id": place_id, **stats,
+            "collection": "self_reported_post_visit_unverified",
+            "ranking_uses_feedback": False,
+            "note": "Voluntary anonymous pilot responses. Visits are not verified; one response per browser-generated identifier per venue, not per person."}
     with closing(connect()) as conn, conn:
         conn.execute("DELETE FROM venue_feedback WHERE updated_at < datetime('now', '-90 days')")
         row = conn.execute(
@@ -119,6 +128,8 @@ class FeedbackWithdrawal(BaseModel):
 def delete_feedback(place_id: int, visitor_id: UUID):
     """Withdraw the feedback associated with one venue and browser identifier."""
     digest = _token_hash(place_id, visitor_id)
+    if feedback_postgres.configured():
+        return feedback_postgres.delete(place_id, digest)
     with closing(connect()) as conn, conn:
         result = conn.execute(
             "DELETE FROM venue_feedback WHERE place_id=? AND visitor_hash=?",
@@ -129,6 +140,40 @@ def delete_feedback(place_id: int, visitor_id: UUID):
 
 def pilot_evaluation():
     """Privacy-preserving descriptive summary. Never call this accuracy."""
+    if feedback_postgres.configured():
+        data = feedback_postgres.evaluation()
+        names = {p["id"]: p["name"] for p in list_places()}
+        n = data["n"]
+        return {
+            "evaluation_type": "descriptive_self_reported_feedback_pilot",
+            "observations": n,
+            "rated_venues": data["venues"],
+            "catalog_venues": len(names),
+            "average_rating": data["rating_mean"],
+            "positive_threshold": "self-reported rating >=4/5",
+            "positive_feedback_fraction": round(data["positive_count"] / n, 4) if n else None,
+            "comfort_observations": data["comfort_n"],
+            "venue_results": [
+                {
+                    "place_id": r["place_id"],
+                    "name": names.get(r["place_id"], "Unknown venue"),
+                    "responses": r["n"],
+                    "mean_suitability": r["rating_mean"],
+                    "positive_fraction": round(r["positive_count"] / r["n"], 4),
+                }
+                for r in data["venue_results"]
+            ],
+            "recommendation_precision_at_k": None,
+            "recommendation_accuracy": None,
+            "user_satisfaction_prediction_trained": False,
+            "limitations": [
+                "Ratings are self-selected and visits are self-reported, not verified.",
+                "Unique browsers do not imply unique people; the data may be manipulated.",
+                "Feedback is not linked to a recorded recommendation exposure or preference snapshot.",
+                "Consequently no unbiased recommendation precision, recall or accuracy can be calculated.",
+                "No unobserved place should be assigned a fabricated rating.",
+            ],
+        }
     with closing(connect()) as conn, conn:
         conn.execute("DELETE FROM venue_feedback WHERE updated_at < datetime('now', '-90 days')")
         overall = conn.execute(

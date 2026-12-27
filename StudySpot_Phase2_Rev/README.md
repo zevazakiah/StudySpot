@@ -1,4 +1,4 @@
-# StudySpot — Phase 6: consent-based feedback pilot and evaluation
+# StudySpot — Phase 7: optional hosted feedback storage
 
 BINUS AI AoL development build. This is a research-based recommendation prototype, not a trained or evaluated ML model. The group must review, test, and honestly document AI-assisted work.
 
@@ -94,8 +94,19 @@ The FastAPI app now includes a "Rate this place" form within every venue detail.
 - GitHub Pages is an unchanged static preview; it has no server-side SQLite storage. Pilot invitations require the FastAPI app hosted on a reachable server with durable SQLite storage, HTTPS and proper operational privacy controls.
 - The system does **not** automatically message or recruit volunteers; real study participation must be obtained through voluntary outreach by the research team. Do not upload the private SQLite database to a public repository.
 
+## Phase 7 — short-term Render deployment
+
+**Free pilot hosting is deployment-ready but requires approval in Render.** The root-level `render.yaml` defines a free Singapore FastAPI web service and free Render Postgres. See [DEPLOYMENT.md](DEPLOYMENT.md) for exact steps, readiness tests, expiry and privacy limits.
+
+- Use `STUDYSPOT_FEEDBACK_DATABASE_URL` to store **only voluntary user feedback** in PostgreSQL. The place catalog and source features remain reconstructible in local SQLite.
+- The PostgreSQL feedback tables are initialized automatically on application startup; local SQLite remains the default if the variable is unset. Feedback never silently falls back to ephemeral SQLite when the PostgreSQL URL is present but unreachable.
+- `GET /api/ready` checks both the catalog and configured feedback storage. It reports whether the backend is `sqlite` or `postgresql`.
+- `python scripts/smoke_deployed.py https://ACTUAL-HOST` performs read-only checks without fabricating ratings.
+- GitHub Actions uses a disposable PostgreSQL 16 service to test real persistence, update, withdrawal, expiration, and no-data evaluation. No live participant record is involved.
+- **Render Free web storage is ephemeral; Render Free Postgres expires after 30 days and has no built-in backups.** This is not suitable for retaining valuable pilot responses beyond that window. Do not enable a paid service without reviewing costs.
+
 ## Not yet delivered
 
-Personalized feedback-trained ranking, YOLO occupancy detection, independently observed noise/group suitability, real-time space availability, authenticated admin dashboard, accessibility/device acceptance testing, production deployment, final group report and evaluation.
+Personalized feedback-trained ranking, YOLO occupancy detection, independently observed noise/group suitability, real-time space availability, authenticated admin dashboard, accessibility/device acceptance testing, permanent production hosting, final group report and evaluation.
 
 GitHub Pages in /docs is a separate static preview of the same research snapshot; it does not provide a deployed Python API or synced SQLite database.

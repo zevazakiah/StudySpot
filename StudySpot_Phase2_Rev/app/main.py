@@ -7,6 +7,7 @@ from .db import initialize, list_places, get_place
 from .recommend import Preferences, rank
 from .ml import summary as ml_summary, similar_places, cluster_by_place
 from .feedback import VenueFeedback, FeedbackWithdrawal, save_feedback, get_feedback_summary, delete_feedback
+from . import feedback_postgres
 from .ratelimit import allow_feedback_request
 
 WEB = Path(__file__).resolve().parents[1] / 'web'
@@ -14,13 +15,28 @@ WEB = Path(__file__).resolve().parents[1] / 'web'
 @asynccontextmanager
 async def lifespan(app):
     initialize()
+    if feedback_postgres.configured():
+        feedback_postgres.initialize()
     yield
 
-app = FastAPI(title='StudySpot API', version='0.6.0', lifespan=lifespan)
+app = FastAPI(title='StudySpot API', version='0.7.0', lifespan=lifespan)
 
 @app.get('/api/health')
 def health():
-    return {'status':'ok','version':'0.6.0'}
+    return {'status':'ok','version':'0.7.0'}
+
+@app.get('/api/ready')
+def ready():
+    # Unlike /api/health, check that required storage is actually usable.
+    if feedback_postgres.configured():
+        try:
+            if not feedback_postgres.healthy():
+                raise RuntimeError("Feedback storage unavailable")
+        except Exception:
+            raise HTTPException(status_code=503, detail="Feedback storage unavailable")
+    if len(list_places()) == 0:
+        raise HTTPException(status_code=503, detail="Places catalog unavailable")
+    return {'ready': True, 'feedback_storage': 'postgresql' if feedback_postgres.configured() else 'sqlite'}
 
 @app.get('/api/places')
 def places(q: str = Query('',max_length=100), area: str = Query('',max_length=50)):
