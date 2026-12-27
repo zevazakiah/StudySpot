@@ -1,7 +1,7 @@
 """Explainable knowledge-based ranking. This is NOT a trained ML model."""
 from typing import Literal
 from math import radians, sin, cos, asin, sqrt
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 class Preferences(BaseModel):
     budget: int = Field(50000, ge=0, le=2000000)
@@ -11,6 +11,12 @@ class Preferences(BaseModel):
     mode: Literal["individual", "group", "any"] = "any"
     seating: Literal["any", "indoor", "outdoor"] = "any"
     facilities: list[Literal["wifi","outlets","ac"]] = Field(default_factory=lambda: ["wifi","outlets"], max_length=3)
+
+    @model_validator(mode="after")
+    def origin_pair_is_complete(self):
+        if (self.origin_lat is None) != (self.origin_lon is None):
+            raise ValueError("Supply both origin_lat and origin_lon, or neither for BINUS Anggrek.")
+        return self
 
 def haversine(lat1, lon1, lat2, lon2):
     dlat, dlon = radians(lat2-lat1), radians(lon2-lon1)
@@ -43,15 +49,25 @@ def rank(records, prefs):
             components.append({"criterion":name,"weight":weight,"fit":value,"reason":reason})
         bf, br = budget_fit(p, prefs.budget)
         add("Budget",25,bf,br)
-        dist = None
-        if all(v is not None for v in (prefs.origin_lat,prefs.origin_lon,p["latitude"],p["longitude"])):
-            dist = haversine(prefs.origin_lat,prefs.origin_lon,p["latitude"],p["longitude"])
+        dist, distance_basis = None, None
+        if prefs.origin_lat is None:
+            # 60 campus distances are sourced from research-sheet AA, not independently surveyed.
+            if p.get("campus_distance_km") is not None:
+                dist = float(p["campus_distance_km"])
+                distance_basis = "reported_from_campus"
+        elif p.get("latitude") is not None and p.get("longitude") is not None:
+            # Coordinates copied from research-sheet notes / Google Maps links.
+            dist = haversine(prefs.origin_lat, prefs.origin_lon, p["latitude"], p["longitude"])
+            distance_basis = "calculated_from_reported_coordinates"
         if dist is None:
-            add("Distance",20,None,"No independently verified coordinates available; radius cannot be confirmed.")
+            add("Distance",20,None,"No sourced distance for selected origin; radius not applied to this location.")
         else:
             if dist > prefs.radius:
                 continue
-            add("Distance",20, max(0,1-dist/prefs.radius), f"{dist:.2f} km straight-line distance.")
+            description = ("Research-sheet straight-line distance from BINUS Anggrek; "
+                           "coordinates not independently verified." if distance_basis == "reported_from_campus"
+                           else "Straight-line distance from supplied origin, using map-reported coordinates.")
+            add("Distance",20,max(0,1-dist/prefs.radius),f"{dist:.2f} km. {description}")
         facilities = list(dict.fromkeys(prefs.facilities))
         for f in facilities:
             fv = facility_fit(p,f)
@@ -75,6 +91,6 @@ def rank(records, prefs):
         known = sum(c["weight"] for c in components if c["fit"] is not None)
         points = sum(c["weight"]*c["fit"] for c in components if c["fit"] is not None)
         results.append({**p,"score":round(100*points/total,1),"coverage":round(100*known/total,1),
-                        "distance_km":None if dist is None else round(dist,2),"criteria":components})
+                        "distance_km":None if dist is None else round(dist,2),"distance_basis":distance_basis,"criteria":components})
     # Unknown values earn no points and are separately flagged; not the same as verified failure.
     return sorted(results,key=lambda p:(-p["score"],-p["coverage"],p["name"].casefold()))

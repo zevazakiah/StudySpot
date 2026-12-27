@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
             page.route('**/*',respond)
             page.goto('http://studyspot.test/')
             page.wait_for_selector('.place-card')
-            assert page.locator('.place-card').count()==49
+            assert page.locator('.place-card').count()==60
             assert page.locator('form#preferences').count()==1
             assert page.locator('#preferences #search').count()==1
             assert page.locator('#preferences #area').count()==1
@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator('#browse').click()
             assert page.locator('#search').input_value()==''
             assert page.locator('#area').input_value()==''
-            assert page.locator('.place-card').count()==49
+            assert page.locator('.place-card').count()==60
             assert page.locator('.score').count()==0
             page.locator('#search').fill('nonexistent-venue-xyz')
             page.locator('#preferences button[type=submit]').click()
