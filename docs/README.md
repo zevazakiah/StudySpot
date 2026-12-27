@@ -1,5 +1,10 @@
-# StudySpot — GitHub Pages preview
+# StudySpot — GitHub Pages static preview
 
-This folder is a separately hosted browser preview of the existing Phase 2 revision. The original FastAPI and SQLite app is unchanged in `StudySpot_Phase2_Rev/`.
+This browser preview mirrors the Phase 3 research catalog and its deterministic weighted content-based scoring. It is not a trained ML recommender and does not deploy Python/SQLite.
 
-This preview uses the same catalog snapshot and equivalent weighted recommendation baseline in JavaScript. It does not provide a deployed Python backend, API endpoints, live data, persistent shared database, or trained AI model. The UI and map preview are retained. Publish from main /docs in Settings → Pages. Update this folder when the source project changes.
+- Dataset: 60 candidate venues from research sheet tab buat disini, rows 2–61, snapshot 21 December 2026.
+- Campus radius uses sourced Haversine km from BINUS Anggrek, not walking/driving route distance. Coordinate notes were checked for numerical agreement, but were not field-verified.
+- Venue features and hours may be outdated. Noise and group suitability are unknown; mode selection is disclosed as unsupported by evidence.
+- Static JavaScript and FastAPI ranking formulas are deliberately kept aligned. Both require separate verification after editing.
+- Map preview is address search and may be blocked; original Google Maps links remain available.
+- Data is not a live spreadsheet sync and does not include authorized real-time crowd data.
