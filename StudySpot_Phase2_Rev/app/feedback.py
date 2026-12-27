@@ -41,6 +41,7 @@ def _token_hash(place_id: int, visitor_id: UUID):
 def save_feedback(place_id: int, feedback: VenueFeedback):
     digest = _token_hash(place_id, feedback.visitor_id)
     with closing(connect()) as conn, conn:
+        conn.execute("DELETE FROM venue_feedback WHERE updated_at < datetime('now', '-90 days')")
         existing = conn.execute(
             "SELECT id FROM venue_feedback WHERE place_id=? AND visitor_hash=?",
             (place_id, digest),
@@ -66,6 +67,7 @@ def save_feedback(place_id: int, feedback: VenueFeedback):
 
 def get_feedback_summary(place_id: int):
     with closing(connect()) as conn, conn:
+        conn.execute("DELETE FROM venue_feedback WHERE updated_at < datetime('now', '-90 days')")
         row = conn.execute(
             """
             SELECT COUNT(*) AS feedback_count,
@@ -127,7 +129,8 @@ def delete_feedback(place_id: int, visitor_id: UUID):
 
 def pilot_evaluation():
     """Privacy-preserving descriptive summary. Never call this accuracy."""
-    with closing(connect()) as conn:
+    with closing(connect()) as conn, conn:
+        conn.execute("DELETE FROM venue_feedback WHERE updated_at < datetime('now', '-90 days')")
         overall = conn.execute(
             """
             SELECT COUNT(*) AS n, COUNT(DISTINCT place_id) AS venues,
