@@ -5,6 +5,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from .db import initialize, list_places, get_place
 from .recommend import Preferences, rank
+from .ml import summary as ml_summary, similar_places, cluster_by_place
 
 WEB = Path(__file__).resolve().parents[1] / 'web'
 
@@ -13,11 +14,11 @@ async def lifespan(app):
     initialize()
     yield
 
-app = FastAPI(title='StudySpot API', version='0.3.0', lifespan=lifespan)
+app = FastAPI(title='StudySpot API', version='0.4.0', lifespan=lifespan)
 
 @app.get('/api/health')
 def health():
-    return {'status':'ok','version':'0.3.0'}
+    return {'status':'ok','version':'0.4.0'}
 
 @app.get('/api/places')
 def places(q: str = Query('',max_length=100), area: str = Query('',max_length=50)):
@@ -26,18 +27,34 @@ def places(q: str = Query('',max_length=100), area: str = Query('',max_length=50
 
 @app.post('/api/recommendations')
 def recommendations(preferences: Preferences):
-    ranked = rank(list_places(), preferences)
+    all_places = list_places()
+    ranked = rank(all_places, preferences)
     sourced = sum(p['distance_basis'] is not None for p in ranked)
+    segments = cluster_by_place(all_places)
+    for place in ranked:
+        place['ml_cluster_id'] = segments.get(place['id'])
     warnings = []
     if preferences.mode in ('individual','group'):
         warnings.append('Noise and group-study suitability have not been independently observed; study-mode ranking is limited.')
     warnings.append('Distance is straight-line based on research-sheet coordinates, not travel time or independently verified access.')
     return {
         'method':'weighted_content_based_baseline','count':len(ranked),'places':ranked,
-        'ml_trained':False,'radius_checked':sourced,'radius_verified':0,
+        'ml_trained':False,'ml_discovery_available':True,'ml_discovery_method':'unsupervised_kmeans',
+        'radius_checked':sourced,'radius_verified':0,
         'radius_reported_from_sheet':sum(p['distance_basis']=='reported_from_campus' for p in ranked),
         'warnings':warnings
     }
+
+@app.get('/api/ml/summary')
+def ml_segments():
+    return ml_summary(list_places())
+
+@app.get('/api/ml/similar/{place_id}')
+def ml_similarity(place_id: int, limit: int = Query(5, ge=1, le=10)):
+    all_places = list_places()
+    if not any(p["id"] == place_id for p in all_places):
+        raise HTTPException(status_code=404, detail='Place not found')
+    return similar_places(all_places, place_id, limit)
 
 @app.get('/api/places/{place_id}')
 def place(place_id: int):
