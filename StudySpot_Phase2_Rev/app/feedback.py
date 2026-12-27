@@ -3,6 +3,7 @@
 This is a pilot data-collection interface, not verified visits, a public review
 service, or an evaluated recommendation model. Never expose stored visitor IDs.
 """
+from contextlib import closing
 from hashlib import sha256
 from typing import Literal
 from uuid import UUID
@@ -38,7 +39,7 @@ def _token_hash(place_id: int, visitor_id: UUID):
 
 def save_feedback(place_id: int, feedback: VenueFeedback):
     digest = _token_hash(place_id, feedback.visitor_id)
-    with connect() as conn:
+    with closing(connect()) as conn, conn:
         existing = conn.execute(
             "SELECT id FROM venue_feedback WHERE place_id=? AND visitor_hash=?",
             (place_id, digest),
@@ -63,7 +64,7 @@ def save_feedback(place_id: int, feedback: VenueFeedback):
 
 
 def get_feedback_summary(place_id: int):
-    with connect() as conn:
+    with closing(connect()) as conn, conn:
         row = conn.execute(
             """
             SELECT COUNT(*) AS feedback_count,
