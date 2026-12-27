@@ -26,6 +26,11 @@
 <p class="research-note">Search and area narrow the results; other preferences rank matches. Radius filters use research-sheet straight-line distances from BINUS Anggrek (not driving or walking routes). Coordinates and venue details are not independently verified.</p>
 </form>
 <div class="results-toolbar"><span id="result-note" class="research-note">Research candidates · Recheck reported details before visiting.</span><div class="view-switch" role="group" aria-label="Result view"><button id="list-view" type="button" aria-pressed="true">List</button><button id="map-view" type="button" aria-pressed="false">Map</button></div></div>
+<details id="ml-discovery" class="ml-discovery" aria-label="Explore machine learning segments">
+<summary>Explore AI-discovered study-space groups <span class="ml-note">(K-Means · experimental)</span></summary>
+<p class="research-note">Unsupervised learning groups places by reported price, distance, facilities and seating. The clusters are not satisfaction or occupancy predictions.</p>
+<div id="ml-summary" aria-live="polite">Open to inspect the trained model and its internal evaluation.</div>
+</details>
 <div id="error" role="alert" hidden></div>
 <div id="places" class="places" aria-busy="true"></div>
 <section id="map-panel" class="map-panel" aria-label="Map of selected place" hidden>

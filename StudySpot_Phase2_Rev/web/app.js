@@ -15,7 +15,7 @@ function readPrefs(){return {budget:Number($('budget').value),radius:Number($('r
 function restorePrefs(){try{const p=JSON.parse(storageGet('studyspot-preferences-v2'));if(!p)return;if(Number.isInteger(p.budget)&&p.budget>=0&&p.budget<=2000000)$('budget').value=p.budget;for(const k of ['radius','mode','seating']){if([...$(k).options].some(x=>x.value===String(p[k])))$(k).value=p[k]}if(Array.isArray(p.facilities))for(const cb of document.querySelectorAll('[name="facility"]'))cb.checked=p.facilities.includes(cb.value)}catch{}}
 restorePrefs();
 function scoreBar(p){const row=node('span','score-row');row.append(node('span','score',`${p.score}% match`),node('span','coverage',`${p.coverage}% data coverage`));const track=node('span','score-track'),fill=node('span','score-fill');fill.style.width=`${Math.max(0,Math.min(100,p.score))}%`;track.setAttribute('aria-hidden','true');track.append(fill);row.append(track);return row}
-function render(places){filtered=places;const root=$('places');root.replaceChildren();$('count').textContent=`${places.length} ${places.length===1?'place':'places'}`;$('discover-title').textContent=ranking?'Recommended study spaces':'Study spaces';if(!places.length){root.append(node('p','empty','No matching places. Try another search or area.'));syncMap();return}for(const p of places){const card=node('button','place-card');card.type='button';const top=node('span','card-top');top.append(node('span','area-label',p.area),node('span','arrow','↗'));top.lastChild.setAttribute('aria-hidden','true');const bottom=node('span','card-bottom');bottom.append(node('span','tag',price(p)),node('span','tag unknown',p.verification));card.append(top,node('span','place-name',p.name),node('span','place-address',p.address));if(ranking&&Number.isFinite(p.score))card.append(scoreBar(p));card.append(bottom);card.addEventListener('click',()=>openPlace(p.id));root.append(card)}syncMap()}
+function render(places){filtered=places;const root=$('places');root.replaceChildren();$('count').textContent=`${places.length} ${places.length===1?'place':'places'}`;$('discover-title').textContent=ranking?'Recommended study spaces':'Study spaces';if(!places.length){root.append(node('p','empty','No matching places. Try another search or area.'));syncMap();return}for(const p of places){const card=node('button','place-card');card.type='button';const top=node('span','card-top');top.append(node('span','area-label',p.area),node('span','arrow','↗'));top.lastChild.setAttribute('aria-hidden','true');const bottom=node('span','card-bottom');bottom.append(node('span','tag',price(p)),node('span','tag unknown',p.verification));card.append(top,node('span','place-name',p.name),node('span','place-address',p.address));if(ranking&&Number.isFinite(p.score))card.append(scoreBar(p));if(ranking&&Number.isInteger(p.ml_cluster_id))card.append(node('span','tag',`ML segment ${p.ml_cluster_id}`));card.append(bottom);card.addEventListener('click',()=>openPlace(p.id));root.append(card)}syncMap()}
 function filter(){const q=appliedQuery,area=appliedArea;render(current.filter(p=>(!area||p.area===area)&&[p.name,p.address,p.area].some(s=>s.toLocaleLowerCase().includes(q))))}
 async function load(){if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');try{const d=await json('/api/places',{signal:ctrl.signal});if(ctrl!==request)return;allPlaces=d.places;current=allPlaces;ranking=false;$('area').replaceChildren(new Option('All areas',''));for(const area of [...new Set(allPlaces.map(p=>p.area))].sort())$('area').append(new Option(area,area));filter()}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('error').textContent='Unable to load the database. Check the connection and reload.';$('error').hidden=false;$('count').textContent='Unavailable'}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
 async function recommend(e){e.preventDefault();if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');const p=readPrefs(),q=$('search').value.trim().toLocaleLowerCase(),area=$('area').value;try{const d=await json('/api/recommendations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:ctrl.signal});if(ctrl!==request)return;current=d.places;ranking=true;
@@ -52,7 +52,36 @@ async function openPlace(id){if(detailRequest)detailRequest.abort();const ctrl=n
 root.append(node('h3','score-title','Research notes'),node('p','source-note',p.source_note));if(p.raw_observations?.wifi&&!p.wifi)root.append(node('p','source-note',`Original Wi-Fi note (Indonesian): ${p.raw_observations.wifi}`));
 root.append(node('p','detail-meta',`Source: group research sheet · row ${p.source_row} · 17 December 2026. Recheck before visiting.`));
 root.append(node('h3','score-title','Popular Times'),node('p','source-note',p.popularity_research_present?'Historical observations were recorded in the research sheet. Open the original Google profile to check availability and current conditions. No copied hourly chart is embedded.':'No historical chart was recorded for this branch. Google may show more information on the live profile.'));
-const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'Check Google profile / Popular Times ↗'),safeLink(p.source_url,'Open comparison source ↗'));root.append(external)
+const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'Check Google profile / Popular Times ↗'),safeLink(p.source_url,'Open comparison source ↗'));root.append(external);
+try{
+  const ml=await json('/api/ml/similar/'+id+'?limit=3',{signal:ctrl.signal});
+  if(ctrl!==detailRequest||!dialog.open)return;
+  root.append(node('h3','score-title','Discover similar study spaces (unsupervised ML)'));
+  root.append(node('p','source-note',`Segment ${ml.cluster_id}. Similarity uses price, sourced campus distance, facilities and seating; not actual study satisfaction.`));
+  for(const neighbor of ml.similar){
+    const b=node('button','secondary',neighbor.name);
+    b.type='button';
+    b.style.display='block';b.style.margin='0.5rem 0';
+    b.addEventListener('click',()=>openPlace(neighbor.id));
+    root.append(b);
+  }
+}catch(mlError){if(mlError.name!=='AbortError'&&ctrl===detailRequest&&dialog.open)root.append(node('p','source-note','Similar places are unavailable in this preview.'))}
 }catch(e){if(e.name!=='AbortError'&&ctrl===detailRequest){loading.textContent='Place unavailable';root.append(node('p','source-note','Could not load details. Close and try again.'))}}}
 $('close').addEventListener('click',()=>$('detail').close());$('detail').addEventListener('close',()=>detailRequest?.abort());$('detail').addEventListener('click',e=>{if(e.target===$('detail')){const r=$('detail').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('detail').close()}});
+
+let mlSummaryLoaded=false;
+$('ml-discovery').addEventListener('toggle',async ()=>{
+  if(!$('ml-discovery').open||mlSummaryLoaded)return;
+  const target=$('ml-summary');target.textContent='Loading model evaluation…';
+  try{
+    const report=await json('/api/ml/summary');
+    target.replaceChildren(node('p','source-note',`Fitted on ${report.training_venues} venues · ${report.chosen_k} clusters · silhouette ${report.silhouette_score_internal} (internal-only; not recommendation accuracy).`));
+    for(const c of report.clusters){
+      const line=node('p','source-note',`Segment ${c.cluster_id}: ${c.count} places · median listed midpoint ${c.median_reported_price_rp==null?'unknown':money(c.median_reported_price_rp)} · mean straight-line campus distance ${c.mean_campus_distance_km??'unknown'} km.`);
+      target.append(line);
+    }
+    target.append(node('p','source-note','These are unsupervised similarities from reported features. Noise and group suitability are not measured. No user satisfaction accuracy is available.'));
+    mlSummaryLoaded=true;
+  }catch(e){target.textContent='Model summary unavailable. The weighted recommendation list still works.';}
+});
 load();if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('/service-worker.js').catch(()=>{});
