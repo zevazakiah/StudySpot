@@ -13,8 +13,8 @@
     "price_min": 15000,
     "price_max": 30000,
     "category": "Food stall",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1969844,
+    "longitude": 106.7823592,
     "campus_distance_km": 0.57,
     "hours": "Setiap hari 24 jam",
     "noise": null,
@@ -39,7 +39,9 @@
       "weekend_peak": "Sab 22.00",
       "typical_visit": "1–2,5 jam",
       "weekly_peak": "Sab 22.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -57,8 +59,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Restaurant",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1973668,
+    "longitude": 106.7823851,
     "campus_distance_km": 0.53,
     "hours": "Setiap hari 10.00–23.00",
     "noise": null,
@@ -83,7 +85,9 @@
       "weekend_peak": "Sab 20.00",
       "typical_visit": "25–60 menit",
       "weekly_peak": "Sab 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -101,8 +105,8 @@
     "price_min": 25000,
     "price_max": 100000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.2007302,
+    "longitude": 106.7836272,
     "campus_distance_km": 0.3,
     "hours": "Setiap hari 10.00–00.00",
     "noise": null,
@@ -127,7 +131,9 @@
       "weekend_peak": "Min 19.00",
       "typical_visit": "10–90 menit",
       "weekly_peak": "Min 19.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -145,8 +151,8 @@
     "price_min": 20000,
     "price_max": 40000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.202906,
+    "longitude": 106.7829455,
     "campus_distance_km": 0.22,
     "hours": "Setiap hari 08.00–23.00",
     "noise": null,
@@ -171,7 +177,9 @@
       "weekend_peak": "Sab 20.00",
       "typical_visit": "45 menit–4 jam",
       "weekly_peak": "Sab 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -189,8 +197,8 @@
     "price_min": 30000,
     "price_max": 50000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.2051476,
+    "longitude": 106.7831427,
     "campus_distance_km": 0.42,
     "hours": "Setiap hari 24 jam",
     "noise": null,
@@ -215,7 +223,9 @@
       "weekend_peak": "Sab 22.00",
       "typical_visit": "1–3,5 jam",
       "weekly_peak": "Sab 22.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -233,8 +243,8 @@
     "price_min": 50000,
     "price_max": 75000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1899932,
+    "longitude": 106.7913386,
     "campus_distance_km": 1.74,
     "hours": "Setiap hari 07.00–23.00",
     "noise": null,
@@ -259,7 +269,9 @@
       "weekend_peak": "Sab 19.00",
       "typical_visit": "2–4 jam",
       "weekly_peak": "Sab 19.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -277,8 +289,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1795611,
+    "longitude": 106.7834948,
     "campus_distance_km": 2.5,
     "hours": "Setiap hari 08.00–01.00",
     "noise": null,
@@ -303,7 +315,9 @@
       "weekend_peak": "Sab 21.00",
       "typical_visit": "1–4 jam",
       "weekly_peak": "Sab 21.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -321,8 +335,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1910612,
+    "longitude": 106.7955347,
     "campus_distance_km": 2,
     "hours": "Setiap hari 09.00–23.00",
     "noise": null,
@@ -347,7 +361,9 @@
       "weekend_peak": "Min 19.00",
       "typical_visit": "10 menit–1,5 jam",
       "weekly_peak": "Jum 19.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -365,8 +381,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1703197,
+    "longitude": 106.7828484,
     "campus_distance_km": 3.52,
     "hours": "Setiap hari 08.00–00.00",
     "noise": null,
@@ -391,7 +407,9 @@
       "weekend_peak": "Sab 21.00",
       "typical_visit": "1,5–4 jam",
       "weekly_peak": "Sab 21.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -409,8 +427,8 @@
     "price_min": 50000,
     "price_max": 75000,
     "category": "Restaurant",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.20459,
+    "longitude": 106.7832,
     "campus_distance_km": 0.37,
     "hours": "Setiap hari 07.00–22.00",
     "noise": null,
@@ -435,7 +453,9 @@
       "weekend_peak": "Sab 20.00",
       "typical_visit": "15 menit–2,5 jam",
       "weekly_peak": "Sab 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -453,8 +473,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.20031,
+    "longitude": 106.78259,
     "campus_distance_km": 0.24,
     "hours": "Setiap hari 24 jam",
     "noise": null,
@@ -479,7 +499,9 @@
       "weekend_peak": "Sab 22.00",
       "typical_visit": "1–3 jam",
       "weekly_peak": "Sab 22.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -497,8 +519,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.19897,
+    "longitude": 106.78761,
     "campus_distance_km": 0.79,
     "hours": "Sen–Kam 09.00–23.00\nJum–Min 09.00–00.00",
     "noise": null,
@@ -523,7 +545,9 @@
       "weekend_peak": "Sab 21.00",
       "typical_visit": "45 menit–3 jam",
       "weekly_peak": "Sab 21.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -541,8 +565,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Restaurant",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.2006613,
+    "longitude": 106.7865328,
     "campus_distance_km": 0.61,
     "hours": "Setiap hari 10.00–23.00",
     "noise": null,
@@ -567,7 +591,9 @@
       "weekend_peak": "Sab 20.00",
       "typical_visit": "20 menit–1 jam",
       "weekly_peak": "Sen 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -585,8 +611,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.19483,
+    "longitude": 106.78232,
     "campus_distance_km": 0.8,
     "hours": "Min–Kam 07.00–22.00\nJum–Sab 07.00–00.00",
     "noise": null,
@@ -611,7 +637,9 @@
       "weekend_peak": "Sab 20.00",
       "typical_visit": "10 menit–2 jam",
       "weekly_peak": "Sab 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -629,8 +657,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1950214,
+    "longitude": 106.7822549,
     "campus_distance_km": 0.78,
     "hours": "Setiap hari 07.00–22.00",
     "noise": null,
@@ -655,7 +683,9 @@
       "weekend_peak": "Sab 20.00",
       "typical_visit": "1–4 jam",
       "weekly_peak": "Sab 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -673,8 +703,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Convenience store",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.20729,
+    "longitude": 106.7827689,
     "campus_distance_km": 0.62,
     "hours": "Setiap hari 09.00–00.00",
     "noise": null,
@@ -699,7 +729,9 @@
       "weekend_peak": "Sab 21.00",
       "typical_visit": "45 menit–3,5 jam",
       "weekly_peak": "Sab 21.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -717,8 +749,8 @@
     "price_min": 25000,
     "price_max": 75000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.2073367,
+    "longitude": 106.7823042,
     "campus_distance_km": 0.61,
     "hours": "Setiap hari 07.00–00.00",
     "noise": null,
@@ -743,7 +775,9 @@
       "weekend_peak": "Sab 21.00",
       "typical_visit": "1,5–4 jam",
       "weekly_peak": "Sab 21.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -761,8 +795,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.19368,
+    "longitude": 106.78178,
     "campus_distance_km": 0.92,
     "hours": "Setiap hari 07.00–21.00\nJum jeda 11.35–12.50",
     "noise": null,
@@ -787,7 +821,9 @@
       "weekend_peak": "Min 19.00",
       "typical_visit": "10 menit",
       "weekly_peak": "Min 19.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -805,8 +841,8 @@
     "price_min": 0,
     "price_max": 0,
     "category": "Library",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.2019107,
+    "longitude": 106.7815206,
     "campus_distance_km": 0.04,
     "hours": "Sen–Jum 08.00–19.00\nSab 09.00–15.00",
     "noise": null,
@@ -831,7 +867,9 @@
       "weekend_peak": "Sab 14.00",
       "typical_visit": "30 menit–4 jam",
       "weekly_peak": "Kam 16.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -849,8 +887,8 @@
     "price_min": 50000,
     "price_max": 75000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.20481,
+    "longitude": 106.78313,
     "campus_distance_km": 0.39,
     "hours": "Min–Kam 08.00–23.00\nJum–Sab 09.00–00.00",
     "noise": null,
@@ -875,7 +913,9 @@
       "weekend_peak": "Sab 21.00",
       "typical_visit": "45 menit–3 jam",
       "weekly_peak": "Sab 21.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -893,8 +933,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.2035,
+    "longitude": 106.78292,
     "campus_distance_km": 0.26,
     "hours": "Setiap hari 07.00–23.30",
     "noise": null,
@@ -919,7 +959,9 @@
       "weekend_peak": "Sab 21.00",
       "typical_visit": "15 menit–2 jam",
       "weekly_peak": "Sab 21.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -937,8 +979,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1924612,
+    "longitude": 106.7848711,
     "campus_distance_km": 1.13,
     "hours": "Setiap hari 07.00–21.00",
     "noise": null,
@@ -963,7 +1005,9 @@
       "weekend_peak": "Sab 09.00 / Min 18.00",
       "typical_visit": "2–4 jam",
       "weekly_peak": "Jum 13.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -981,8 +1025,8 @@
     "price_min": 50000,
     "price_max": 75000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1900046,
+    "longitude": 106.7859925,
     "campus_distance_km": 1.43,
     "hours": "Setiap hari 09.00–22.00\nJum jeda 11.00–13.00",
     "noise": null,
@@ -1007,7 +1051,9 @@
       "weekend_peak": "Sab 19.00",
       "typical_visit": "30 menit–3 jam",
       "weekly_peak": "Sab 19.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1025,8 +1071,8 @@
     "price_min": 50000,
     "price_max": 75000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.19339,
+    "longitude": 106.78235,
     "campus_distance_km": 0.96,
     "hours": "Setiap hari 15.00–01.00",
     "noise": null,
@@ -1051,7 +1097,9 @@
       "weekend_peak": "Sab 22.00",
       "typical_visit": "1,5–4 jam",
       "weekly_peak": "Sab 22.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1069,8 +1117,8 @@
     "price_min": 25000,
     "price_max": 100000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.2086,
+    "longitude": 106.76942,
     "campus_distance_km": 1.49,
     "hours": "Setiap hari 08.00–22.00",
     "noise": null,
@@ -1095,7 +1143,9 @@
       "weekend_peak": "Min 19.00",
       "typical_visit": "1–4 jam",
       "weekly_peak": "Kam 18.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1113,8 +1163,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.21638,
+    "longitude": 106.77176,
     "campus_distance_km": 1.91,
     "hours": "Min–Jum 08.00–03.00\nSab 14.00–03.00",
     "noise": null,
@@ -1139,7 +1189,9 @@
       "weekend_peak": "Sab 22.00",
       "typical_visit": "1,5–3 jam",
       "weekly_peak": "Sab 22.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1157,8 +1209,8 @@
     "price_min": 50000,
     "price_max": 75000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.18014,
+    "longitude": 106.78384,
     "campus_distance_km": 2.44,
     "hours": "Setiap hari 10.00–00.30",
     "noise": null,
@@ -1183,7 +1235,9 @@
       "weekend_peak": "Sab 19.00, 20.00",
       "typical_visit": "45 menit–4 jam",
       "weekly_peak": "Sab 19.00, 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1201,8 +1255,8 @@
     "price_min": 25000,
     "price_max": 150000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.19381,
+    "longitude": 106.74229,
     "campus_distance_km": 4.39,
     "hours": "Min–Kam 09.00–22.00\nJum–Sab 09.00–23.00",
     "noise": null,
@@ -1227,7 +1281,9 @@
       "weekend_peak": "Sab 20.00",
       "typical_visit": "1,5–3,5 jam",
       "weekly_peak": "Sab 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1245,8 +1301,8 @@
     "price_min": 75000,
     "price_max": 100000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.19733,
+    "longitude": 106.76445,
     "campus_distance_km": 1.92,
     "hours": "Setiap hari 07.00–21.00",
     "noise": null,
@@ -1271,7 +1327,9 @@
       "weekend_peak": "Min 17.00",
       "typical_visit": "45 menit–4 jam",
       "weekly_peak": "Min 17.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1289,8 +1347,8 @@
     "price_min": 50000,
     "price_max": 75000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.19366,
+    "longitude": 106.75589,
     "campus_distance_km": 2.94,
     "hours": "Sen–Kam 09.30–22.00\nJum–Sab 09.30–00.00\nMin 09.30–23.00",
     "noise": null,
@@ -1315,7 +1373,9 @@
       "weekend_peak": "Sab 20.00",
       "typical_visit": "2–4 jam",
       "weekly_peak": "Sab 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1333,8 +1393,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1731774,
+    "longitude": 106.7808642,
     "campus_distance_km": 3.2,
     "hours": "Setiap hari 07.00–21.00",
     "noise": null,
@@ -1359,7 +1419,9 @@
       "weekend_peak": "Min 18.00",
       "typical_visit": "1–3 jam",
       "weekly_peak": "Min 18.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1377,8 +1439,8 @@
     "price_min": 50000,
     "price_max": 75000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1740697,
+    "longitude": 106.780281,
     "campus_distance_km": 3.1,
     "hours": "Setiap hari 07.00–22.00",
     "noise": null,
@@ -1403,7 +1465,9 @@
       "weekend_peak": "Sab 20.00",
       "typical_visit": "30 menit–4 jam",
       "weekly_peak": "Jum 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1421,8 +1485,8 @@
     "price_min": 25000,
     "price_max": 125000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.17659,
+    "longitude": 106.78945,
     "campus_distance_km": 2.96,
     "hours": "Setiap hari 08.00–23.00",
     "noise": null,
@@ -1447,7 +1511,9 @@
       "weekend_peak": "Sab 14.00",
       "typical_visit": "30 menit–4 jam",
       "weekly_peak": "Sab 14.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1465,8 +1531,8 @@
     "price_min": 50000,
     "price_max": 75000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.198,
+    "longitude": 106.78207,
     "campus_distance_km": 0.45,
     "hours": "Setiap hari 07.00–21.00",
     "noise": null,
@@ -1491,7 +1557,9 @@
       "weekend_peak": "Sab 18.00",
       "typical_visit": "10 menit–2,5 jam",
       "weekly_peak": "Rab 18.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1509,8 +1577,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.17394,
+    "longitude": 106.78599,
     "campus_distance_km": 3.16,
     "hours": "Setiap hari 24 jam",
     "noise": null,
@@ -1535,7 +1603,9 @@
       "weekend_peak": "Sab 22.00",
       "typical_visit": "1–4 jam",
       "weekly_peak": "Sab 22.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1553,8 +1623,8 @@
     "price_min": 50000,
     "price_max": 75000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.17696,
+    "longitude": 106.79129,
     "campus_distance_km": 2.99,
     "hours": "Setiap hari 10.00–22.00",
     "noise": null,
@@ -1579,7 +1649,9 @@
       "weekend_peak": "Min 14.00",
       "typical_visit": "10 menit–2 jam",
       "weekly_peak": "Min 14.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1597,8 +1669,8 @@
     "price_min": 30000,
     "price_max": 120000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.17923,
+    "longitude": 106.80097,
     "campus_distance_km": 3.34,
     "hours": "Setiap hari 08.00–21.00",
     "noise": null,
@@ -1623,7 +1695,9 @@
       "weekend_peak": "Sab 18.00",
       "typical_visit": "30 menit–4 jam",
       "weekly_peak": "Sel 19.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1641,8 +1715,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.21463,
+    "longitude": 106.8147,
     "campus_distance_km": 3.97,
     "hours": "Setiap hari 24 jam",
     "noise": null,
@@ -1667,7 +1741,9 @@
       "weekend_peak": "Sab 22.00",
       "typical_visit": "45 menit–3,5 jam",
       "weekly_peak": "Sab 22.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1685,8 +1761,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.17358,
+    "longitude": 106.78442,
     "campus_distance_km": 3.17,
     "hours": "Setiap hari 07.00–22.00",
     "noise": null,
@@ -1711,7 +1787,9 @@
       "weekend_peak": "Min 17.00",
       "typical_visit": "30 menit–4 jam",
       "weekly_peak": "Min 17.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1729,8 +1807,8 @@
     "price_min": 50000,
     "price_max": 75000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.17412,
+    "longitude": 106.78006,
     "campus_distance_km": 3.1,
     "hours": "Sen–Kam 10.00–21.30\nJum 10.00–22.30\nSab 10.00–23.00\nMin 10.00–22.00",
     "noise": null,
@@ -1755,7 +1833,9 @@
       "weekend_peak": "Sab 20.00",
       "typical_visit": "1–3,5 jam",
       "weekly_peak": "Sab 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1773,8 +1853,8 @@
     "price_min": 50000,
     "price_max": 100000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.17022,
+    "longitude": 106.78285,
     "campus_distance_km": 3.53,
     "hours": "Setiap hari 10.00–22.00",
     "noise": null,
@@ -1799,7 +1879,9 @@
       "weekend_peak": "Min 19.00",
       "typical_visit": "1–3,5 jam",
       "weekly_peak": "Min 19.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1817,8 +1899,8 @@
     "price_min": 50000,
     "price_max": 125000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.16586,
+    "longitude": 106.79049,
     "campus_distance_km": 4.14,
     "hours": "Setiap hari 10.00–00.00",
     "noise": null,
@@ -1843,7 +1925,9 @@
       "weekend_peak": "Sab 21.00",
       "typical_visit": "1,5–3,5 jam",
       "weekly_peak": "Sab 21.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1861,8 +1945,8 @@
     "price_min": 45000,
     "price_max": 120000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1726,
+    "longitude": 106.80141,
     "campus_distance_km": 3.96,
     "hours": "Setiap hari 09.00–22.00",
     "noise": null,
@@ -1887,7 +1971,9 @@
       "weekend_peak": "Sab 19.00",
       "typical_visit": "25 menit–3 jam",
       "weekly_peak": "Sen 19.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1905,8 +1991,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.20412,
+    "longitude": 106.76782,
     "campus_distance_km": 1.5,
     "hours": "Kam–Sel 10.00–23.00\nRab tutup",
     "noise": null,
@@ -1931,7 +2017,9 @@
       "weekend_peak": "Sab 21.00",
       "typical_visit": "30 menit–4 jam",
       "weekly_peak": "Sel 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1949,8 +2037,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.19762,
+    "longitude": 106.80366,
     "campus_distance_km": 2.53,
     "hours": "Sen–Rab 12.00–22.30\nKam 11.00–22.30\nJum 12.00–23.00\nSab 13.00–23.00\nMin 13.00–22.30",
     "noise": null,
@@ -1975,7 +2063,9 @@
       "weekend_peak": "Sab 19.00",
       "typical_visit": "1–3,5 jam",
       "weekly_peak": "Jum 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -1993,8 +2083,8 @@
     "price_min": 25000,
     "price_max": 125000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.21323,
+    "longitude": 106.81203,
     "campus_distance_km": 3.64,
     "hours": "Setiap hari 07.00–22.00",
     "noise": null,
@@ -2019,7 +2109,9 @@
       "weekend_peak": "Sab 18.00",
       "typical_visit": "45 menit–4 jam",
       "weekly_peak": "Jum 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2037,8 +2129,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.16928,
+    "longitude": 106.77226,
     "campus_distance_km": 3.76,
     "hours": "Setiap hari 07.00–23.00",
     "noise": null,
@@ -2063,7 +2155,9 @@
       "weekend_peak": "Sab 20.00",
       "typical_visit": "20 menit–2 jam",
       "weekly_peak": "Sab 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2081,8 +2175,8 @@
     "price_min": 25000,
     "price_max": 125000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.17097,
+    "longitude": 106.7754,
     "campus_distance_km": 3.5,
     "hours": "Sen–Jum 08.00–21.00\nSab–Min 08.00–22.00",
     "noise": null,
@@ -2107,7 +2201,9 @@
       "weekend_peak": "Sab 18.00",
       "typical_visit": "1–3,5 jam",
       "weekly_peak": "Rab 20.00 / Jum 19.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2125,8 +2221,8 @@
     "price_min": 25000,
     "price_max": 75000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.20427,
+    "longitude": 106.80615,
     "campus_distance_km": 2.77,
     "hours": "Sen–Kam, Sab–Min 08.00–23.00\nJum 08.00–22.30",
     "noise": null,
@@ -2151,7 +2247,9 @@
       "weekend_peak": "Sab 19.00",
       "typical_visit": "45 menit–4 jam",
       "weekly_peak": "Jum 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2169,8 +2267,8 @@
     "price_min": 25000,
     "price_max": 125000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.17461,
+    "longitude": 106.79457,
     "campus_distance_km": 3.38,
     "hours": "Sen–Kam 10.00–23.00\nJum 10.00–00.00\nSab 11.00–00.00\nMin 11.00–23.00",
     "noise": null,
@@ -2195,7 +2293,9 @@
       "weekend_peak": "Sab 20.00, 21.00",
       "typical_visit": "1,5–4 jam",
       "weekly_peak": "Jum 19.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2213,8 +2313,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.19709,
+    "longitude": 106.7956,
     "campus_distance_km": 1.68,
     "hours": "Min–Kam 07.00–01.00\nJum–Sab 07.00–03.00",
     "noise": null,
@@ -2239,7 +2339,9 @@
       "weekend_peak": "Sab 22.00",
       "typical_visit": "1–4 jam",
       "weekly_peak": "Rab 22.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2257,8 +2359,8 @@
     "price_min": 100000,
     "price_max": 125000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.17738,
+    "longitude": 106.77143,
     "campus_distance_km": 2.94,
     "hours": "Sel–Min 09.00–20.00\nSen tutup",
     "noise": null,
@@ -2283,7 +2385,9 @@
       "weekend_peak": "Sab 14.00",
       "typical_visit": "45 menit–3 jam",
       "weekly_peak": "Sab 14.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2301,8 +2405,8 @@
     "price_min": 18000,
     "price_max": 45000,
     "category": "Cafe",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1873325,
+    "longitude": 106.787386,
     "campus_distance_km": 1.76,
     "hours": "Sen–Jum 08.00–21.00\nSab–Min 09.00–21.00",
     "noise": null,
@@ -2327,7 +2431,9 @@
       "weekend_peak": "Sab 14.00",
       "typical_visit": "4 jam",
       "weekly_peak": "Sab 14.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2345,8 +2451,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.16414,
+    "longitude": 106.79504,
     "campus_distance_km": 4.47,
     "hours": "Sen–Jum 07.30–21.00\nSab–Min 07.30–22.00",
     "noise": null,
@@ -2371,7 +2477,9 @@
       "weekend_peak": "Sab 12.00",
       "typical_visit": "30 menit–4 jam",
       "weekly_peak": "Kam 13.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2389,8 +2497,8 @@
     "price_min": 25000,
     "price_max": 75000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.18528,
+    "longitude": 106.79473,
     "campus_distance_km": 2.38,
     "hours": "Setiap hari 08.00–21.00",
     "noise": null,
@@ -2415,7 +2523,9 @@
       "weekend_peak": "Min 18.00",
       "typical_visit": "1,5–4 jam",
       "weekly_peak": "Sel 18.00, 19.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2433,8 +2543,8 @@
     "price_min": 25000,
     "price_max": 100000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.21654,
+    "longitude": 106.77298,
     "campus_distance_km": 1.86,
     "hours": "Setiap hari 11.00–22.00",
     "noise": null,
@@ -2459,7 +2569,9 @@
       "weekend_peak": "Sab 18.00",
       "typical_visit": "2–4 jam",
       "weekly_peak": "Jum 19.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2477,8 +2589,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.20748,
+    "longitude": 106.80538,
     "campus_distance_km": 2.75,
     "hours": "Sen–Jum 07.30–20.00\nSab–Min 07.30–19.00",
     "noise": null,
@@ -2503,7 +2615,9 @@
       "weekend_peak": "Sab 10.00",
       "typical_visit": "10 menit–2,5 jam",
       "weekly_peak": "Sen 17.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2521,8 +2635,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.1755,
+    "longitude": 106.79857,
     "campus_distance_km": 3.51,
     "hours": "Setiap hari 24 jam",
     "noise": null,
@@ -2547,7 +2661,9 @@
       "weekend_peak": "Sab 22.00",
       "typical_visit": "30 menit–3,5 jam",
       "weekly_peak": "Sab 22.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2565,8 +2681,8 @@
     "price_min": 50000,
     "price_max": 75000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.17095,
+    "longitude": 106.78904,
     "campus_distance_km": 3.55,
     "hours": "Min–Kam 07.00–23.00\nJum–Sab 07.00–00.00",
     "noise": null,
@@ -2591,7 +2707,9 @@
       "weekend_peak": "Sab 20.00",
       "typical_visit": "30 menit–2 jam",
       "weekly_peak": "Sab 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   },
@@ -2609,8 +2727,8 @@
     "price_min": 25000,
     "price_max": 50000,
     "category": "Research candidate",
-    "latitude": null,
-    "longitude": null,
+    "latitude": -6.16955,
+    "longitude": 106.77237,
     "campus_distance_km": 3.73,
     "hours": "Setiap hari 07.00–22.00",
     "noise": null,
@@ -2635,7 +2753,9 @@
       "weekend_peak": "Sab 20.00",
       "typical_visit": "1–4 jam",
       "weekly_peak": "Sab 20.00",
-      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source"
+      "campus_distance_source": "Reported Haversine km from BINUS Anggrek, sheet AA; map coordinate note available in source",
+      "coordinate_source": "Research sheet AA note, Google Maps coordinates; independently unverified",
+      "coordinate_validation": "Calculated campus Haversine distance agrees with reported AA value within 0.005 km"
     },
     "popularity_research_present": true
   }
