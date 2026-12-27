@@ -10,3 +10,5 @@ This browser preview mirrors the Phase 3 research catalog and its deterministic 
 - Data is not a live spreadsheet sync and does not include authorized real-time crowd data.
 
 **Phase 4 difference:** The FastAPI application now offers fitted K-Means venue segments and nearest-neighbor discovery via /api/ml routes. GitHub Pages is a static weighted-ranker preview and does not run Python/scikit-learn or expose these ML endpoints. Use the FastAPI app for the experimental ML demo.
+
+**Feedback pilot:** `Rate this place` is available only in the FastAPI app. The static GitHub Pages preview cannot write to a shared SQLite database and must not display a fake submission form.

@@ -6,6 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from .db import initialize, list_places, get_place
 from .recommend import Preferences, rank
 from .ml import summary as ml_summary, similar_places, cluster_by_place
+from .feedback import VenueFeedback, save_feedback, get_feedback_summary
 
 WEB = Path(__file__).resolve().parents[1] / 'web'
 
@@ -14,11 +15,11 @@ async def lifespan(app):
     initialize()
     yield
 
-app = FastAPI(title='StudySpot API', version='0.4.0', lifespan=lifespan)
+app = FastAPI(title='StudySpot API', version='0.5.0', lifespan=lifespan)
 
 @app.get('/api/health')
 def health():
-    return {'status':'ok','version':'0.4.0'}
+    return {'status':'ok','version':'0.5.0'}
 
 @app.get('/api/places')
 def places(q: str = Query('',max_length=100), area: str = Query('',max_length=50)):
@@ -55,6 +56,19 @@ def ml_similarity(place_id: int, limit: int = Query(5, ge=1, le=10)):
     if not any(p["id"] == place_id for p in all_places):
         raise HTTPException(status_code=404, detail='Place not found')
     return similar_places(all_places, place_id, limit)
+
+@app.get('/api/places/{place_id}/feedback')
+def feedback_summary(place_id: int):
+    if get_place(place_id) is None:
+        raise HTTPException(status_code=404, detail='Place not found')
+    return get_feedback_summary(place_id)
+
+@app.put('/api/places/{place_id}/feedback')
+def submit_feedback(place_id: int, feedback: VenueFeedback):
+    if get_place(place_id) is None:
+        raise HTTPException(status_code=404, detail='Place not found')
+    saved = save_feedback(place_id, feedback)
+    return {**saved, 'summary': get_feedback_summary(place_id)}
 
 @app.get('/api/places/{place_id}')
 def place(place_id: int):

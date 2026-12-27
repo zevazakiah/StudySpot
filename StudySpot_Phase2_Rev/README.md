@@ -68,8 +68,21 @@ After installing the development dependencies, run `python scripts/evaluate_ml.p
 
 This is **internal unsupervised cluster validation only**. There are no labeled suitability targets or independently measured personalization metrics. Do not report accuracy, precision or recall as if they were measured.
 
+## Phase 5 — voluntary post-visit rating pilot
+
+The FastAPI app now includes a "Rate this place" form within every venue detail. It collects a **1–5 overall suitability rating**, optional comfort score (1–5), study mode (alone/group), Wi-Fi experience, noise level, and explicit confirmation that the respondent personally visited. The confirmation is **self-reported, not independently verified**.
+
+- GET /api/places/{id}/feedback — aggregated rating count, average suitability/comfort and counts by category; never returns individual identifiers.
+- PUT /api/places/{id}/feedback — validated, anonymous pilot rating; repeating a submission from the same browser updates its previous venue response rather than inflating counts.
+- The browser generates a random UUIDv4 stored in its local storage. The backend saves **only a per-venue SHA-256 hash of that ID**; it does not ask for a name, email, precise user location, or open-text review. This is pseudonymous, not a guarantee of perfect anonymity.
+- Data are saved in the same SQLite database in a new venue_feedback table and persist across server restarts. Adding the table is compatible with existing v3 database files.
+- The endpoint is **unauthenticated and not abuse-proof**. A respondent can clear their browser identifier or automate requests; counts are not guaranteed unique people. Before public deployment, add anti-spam/rate limiting, consent/retention policy, moderation and abuse monitoring.
+- A rating is not a measured fact about all visitors, and does not overwrite the catalog's research-source observations. Feedback is **not yet used to train a personalized recommendation model** or alter weighted scores.
+- GitHub Pages is a static UI and cannot persist shared feedback into the SQLite database. To test and collect pilot feedback use the local FastAPI instance or deploy the backend with persistent storage.
+- Do not represent sample feedback, synthetic ratings or internal tests as genuine student reviews.
+
 ## Not yet delivered
 
-Trained and evaluated ML, YOLO occupancy detection, independently observed noise/group suitability, real-time space availability, authenticated admin dashboard, accessibility/device acceptance testing, production deployment, final group report and evaluation.
+Personalized feedback-trained ranking, YOLO occupancy detection, independently observed noise/group suitability, real-time space availability, authenticated admin dashboard, accessibility/device acceptance testing, production deployment, final group report and evaluation.
 
 GitHub Pages in /docs is a separate static preview of the same research snapshot; it does not provide a deployed Python API or synced SQLite database.

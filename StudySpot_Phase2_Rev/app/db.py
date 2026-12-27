@@ -19,6 +19,20 @@ CREATE TABLE IF NOT EXISTS places (
  source_note_original TEXT, public_contact TEXT, source_url TEXT, profile_url TEXT,
  source_row INTEGER, source_status TEXT, raw_observations TEXT, popularity_research_present INTEGER CHECK(popularity_research_present IN (0,1))
 );
+CREATE TABLE IF NOT EXISTS venue_feedback (
+ id INTEGER PRIMARY KEY,
+ place_id INTEGER NOT NULL REFERENCES places(id) ON DELETE CASCADE,
+ visitor_hash TEXT NOT NULL,
+ rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),
+ comfort INTEGER CHECK(comfort BETWEEN 1 AND 5),
+ study_mode TEXT NOT NULL CHECK(study_mode IN ('individual', 'group')),
+ wifi TEXT NOT NULL CHECK(wifi IN ('good','fair','poor','not_used')),
+ noise TEXT NOT NULL CHECK(noise IN ('quiet','moderate','noisy','unsure')),
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE (place_id, visitor_hash)
+);
+CREATE INDEX IF NOT EXISTS idx_venue_feedback_place ON venue_feedback(place_id);
 """
 FIELDS = ('id','name','area','address','maps_url','cooling','cleanliness','wifi','outlets','seating','price_min','price_max','category','latitude','longitude','campus_distance_km','hours','noise','group_friendly','verification','source_note','source_note_original','public_contact','source_url','profile_url','source_row','source_status','raw_observations','popularity_research_present')
 
