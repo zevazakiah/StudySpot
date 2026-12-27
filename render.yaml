@@ -1,0 +1,27 @@
+# Free, short-lived study pilot. NO paid services are created by this file.
+# Render free Postgres expires 30 days after creation; export before expiry.
+# Only feedback goes to Postgres; the 60 source places remain a JSON-seeded
+# SQLite catalog which may be recreated on free web-service restarts.
+services:
+  - type: web
+    name: studyspot-pilot
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: StudySpot_Phase2_Rev
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/ready
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: STUDYSPOT_FEEDBACK_DATABASE_URL
+        fromDatabase:
+          name: studyspot-pilot-feedback
+          property: connectionString
+databases:
+  - name: studyspot-pilot-feedback
+    plan: free
+    region: singapore
