@@ -1,58 +1,57 @@
-# StudySpot — Phase 2, UI revision 1 (v0.2.0)
+# StudySpot — Phase 3 research-data sync and recommendation hardening
 
-Development build for BINUS COMP6065001 Artificial Intelligence AoL. Continue the group development and verify the code before using it in the final submission.
+BINUS AI AoL development build. This is a research-based recommendation prototype, not a trained or evaluated ML model. The group must review, test, and honestly document AI-assisted work.
 
-## Run on Windows
+## Run on Windows (Python 3.11+)
 
-Extract the ZIP and open **StudySpot_Phase2_Rev** in VS Code. In a terminal:
+From the StudySpot_Phase2_Rev folder:
 
-```powershell
-py -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
+    py -m venv .venv
+    .venv\Scripts\python.exe -m pip install -r requirements.txt
+    .venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
-Visit http://127.0.0.1:8000/. API docs: http://127.0.0.1:8000/docs. Stop with Ctrl+C. Python 3.11+ is recommended. No paid APIs are required for this phase.
+Open http://127.0.0.1:8000/ . API docs: http://127.0.0.1:8000/docs .
 
-## Source data
+## Data and provenance
 
-- Google spreadsheet: https://docs.google.com/spreadsheets/d/1-EmgYhfDBJaNs2vZmNzU4DCf2h1IoJA93qxipbplK_s/edit#gid=2135822469
-- Exact source tab: `buat disini`, A2:Z50; snapshot 17 December 2026, WIB.
-- 49 candidate records, 49 Maps links, 49 profile links, 49 comparison links. Starbucks and Titik Koma branches remain separate. The source sheet was read/exported only, not edited.
-- `data/places.json` is a local seed, not a live sync. `data/studyspot_v2.sqlite3` is created on first run. Phase 1 uses a different database and is not overwritten.
-- Raw reported facility/price values, original verification notes and row identifiers are kept for audit. English UI labels are normalized where meaningful; ambiguous or missing values remain null. The derived area/category is a browsing classification, not independently verified. Prices are reported ranges, not guaranteed menus. No independently verified coordinates, noise levels or group suitability are available; all 49 are candidates, not confirmed within 5 km.
-- The source contains historical crowd observations for 39 locations. This build links to the Google profiles rather than copying hourly bars, derived peaks or visit durations into the app or training model. Official chart integration requires a separate permissions/API review. See https://developers.google.com/maps/documentation/places/web-service/policies and https://cloud.google.com/maps-platform/terms/maps-service-terms.
+- Source: https://docs.google.com/spreadsheets/d/1-EmgYhfDBJaNs2vZmNzU4DCf2h1IoJA93qxipbplK_s/edit#gid=2135822469
+- Exact tab: buat disini, rows 2–61. 60 distinct candidate venues as of the research snapshot dated 21 December 2026.
+- Includes Maps URLs, reported costs, Wi-Fi, power outlets, seating, other raw observations, and straight-line distances in column AA.
+- The AA cell notes contain sourced map coordinates. These were transcribed into latitude/longitude. Recalculated Haversine distances from BINUS Anggrek (-6.2019417, 106.78116849) differ from rounded AA values by at most 0.005 km.
+- Coordinates and attributes are source-reported, NOT independently surveyed. Distance is straight-line, not walking/driving distance, opening status, or real-time crowd occupancy.
+- Null means unknown, not confirmed unavailable. Noise and group-study suitability are not known for the current catalog and must not be invented.
+- Source crowd summaries are retained for research tracing but are not presented as real-time occupancy or automatically imported Google Popular Times charts.
+- JSON is a dated snapshot, NOT a live Google Sheets synchronization.
 
-## Implemented in Phase 2
+## Data persistence
 
-English preference form, anonymous local-device preference persistence, ranked recommendations, evidence coverage, per-criterion reasoning, updated database and dynamic area filters, venue/source links, existing detail UI, PWA shell and theme.
+- New default SQLite file: data/studyspot_v3.sqlite3. Previous v2 database is left untouched.
+- Existing v3 records are not overwritten when the application restarts. Database is initially seeded only when empty.
+- The STUDYSPOT_DB environment variable can override the database path. Do not point this new schema at an old v2 database without migration.
 
-The recommendation baseline is a deterministic weighted rule system, **not a trained machine learning model**. Weight allocation: budget 25, distance 20, selected facilities 30 (shared equally), explicit study-mode/seating preferences 25 (shared equally). Inactive preference groups are omitted and weights renormalized. Unknown values earn no points and count as missing evidence, not verified unavailability.
+## Ranking algorithm
 
-Score = 100 × sum(weight × fit for known criteria) / total active weight.
-Evidence coverage = 100 × sum(weights for known criteria) / total active weight.
-Budget scores: 1 if full reported range fits, 0.5 if part fits, 0 if minimum exceeds budget. Wi-Fi, outlets and AC use the reported categorical values. Individual/group suitability needs actual observations. Distance uses Haversine only with independently verified coordinate inputs and a confirmed origin. Unknown-distance candidates remain visible; the app cannot enforce the requested radius yet. All weights and fit mappings are proposed design decisions for the group to review and adjust. No accuracy score or model-training result is fabricated.
+- Deterministic, explainable weighted content-based baseline, NOT trained ML.
+- Active weights: budget 25, distance from selected origin 20, selected facilities 30 shared evenly, study-mode and seating 25 shared when selected; inactive groups are omitted.
+- Match percentage = 100 × sum(active weight × known criterion fit) / sum(active weights).
+- Evidence coverage = 100 × sum(active weights with known values) / sum(active weights).
+- Unknown data yields zero match points but is disclosed separately via lower evidence coverage; unknown is not assumed to mean absent.
+- Campus radius filters use research-sheet straight-line distance; API consumers supplying a custom coordinate pair use Haversine with the source-reported venue coordinates.
+- API explicitly exposes radius_checked, radius_verified=0 (not independently field-verified), radius_reported_from_sheet, ml_trained=false and warnings.
+- Choosing group or individual study is not supported by measured noise/group suitability; warnings disclose this limitation and corresponding criteria are unknown.
 
 ## Tests
 
-```powershell
-.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.venv\Scripts\python.exe -m pytest -q
-```
+    .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+    .venv\Scripts\python.exe -m pytest -q
+    node --check web/app.js
+    node --check ..\docs\assets\app.js
+    node --check ..\docs\assets\local-data.js
 
-11 backend tests passed again after the UI revision; both JavaScript files passed `node --check`. The revised optional browser test covers filter submission, shared list/map results, venue selection, details, reset and responsive overflow. Chromium launched but navigation was blocked by the environment (`ERR_BLOCKED_BY_ADMINISTRATOR`), so the browser assertions and live Google Maps preview were not executed. Run `python -m tests.browser_smoke` in a local environment with Playwright and Chromium. Real browser layout, PWA installation, and device behavior still require verification.
+The new test suite covers 60 data records, source-distance consistency, area/search, preference sensitivity, radius, fallback behavior, error handling and restart persistence. GitHub Actions runs tests when the PR is opened. Browser smoke tests and device compatibility still require real-environment testing.
 
-## Remaining approved scope
+## Not yet delivered
 
-Compare, favorites, directions refinement, community reports, authenticated admin dashboard, actual ML recommendation and evaluation, official Popular Times integration/best time when permitted, YOLO image and camera inference, AI evaluation dashboard, accessibility/device testing, deployment, and AoL documentation. Do not claim these are finished.
+Trained and evaluated ML, YOLO occupancy detection, independently observed noise/group suitability, real-time space availability, authenticated admin dashboard, accessibility/device acceptance testing, production deployment, final group report and evaluation.
 
-The AoL permits AI assistance up to 50% of the overall work process. The team must independently decide, implement/review, modify, evaluate, and honestly disclose AI-assisted work. This development scaffold is not a finished submission.
-
-## Requested UI revision
-
-- One Search & filters panel: search, area, budget, radius, study mode, seating, and facilities. Apply submits the entire form. Reset all clears the filters and returns to browsing the full catalog.
-- List and Map views share the applied result set. Map view previews one selected branch at a time; the venue picker is not a second filter. The original Google Maps link remains available if the preview is blocked.
-- Removed the user-facing "Why this recommendation?" section. The backend scoring logic is unchanged; the compact match score and data coverage remain visible on ranked list cards.
-- The Google Maps iframe uses a best-effort, keyless address search preview; this is not the documented Maps Embed API. Google may block it or resolve a different listing. Check the original branch link in that case. The documented Maps Embed API requires a Google Cloud API key: https://developers.google.com/maps/documentation/embed/get-started. No paid service, API key, new database field, or copied Google coordinates are required for this revision.
-- No coordinates were fabricated; no multi-pin map or verified distance calculation is claimed. No new feature outside this UI request was added.
-- The seed file is byte-for-byte unchanged (49 places). If you already have Phase 2 installed, stop the server and copy only `index.html`, `app.js`, `styles.css`, and `service-worker.js` from the revised `web/` directory into the existing project's `web/` directory. Your virtual environment and database remain intact. Restart the server on your working port and refresh with Ctrl+F5.
+GitHub Pages in /docs is a separate static preview of the same research snapshot; it does not provide a deployed Python API or synced SQLite database.
