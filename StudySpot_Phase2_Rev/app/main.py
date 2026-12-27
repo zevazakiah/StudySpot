@@ -13,11 +13,11 @@ async def lifespan(app):
     initialize()
     yield
 
-app = FastAPI(title='StudySpot API', version='0.2.0', lifespan=lifespan)
+app = FastAPI(title='StudySpot API', version='0.3.0', lifespan=lifespan)
 
 @app.get('/api/health')
 def health():
-    return {'status':'ok','version':'0.2.0'}
+    return {'status':'ok','version':'0.3.0'}
 
 @app.get('/api/places')
 def places(q: str = Query('',max_length=100), area: str = Query('',max_length=50)):
@@ -27,7 +27,17 @@ def places(q: str = Query('',max_length=100), area: str = Query('',max_length=50
 @app.post('/api/recommendations')
 def recommendations(preferences: Preferences):
     ranked = rank(list_places(), preferences)
-    return {'method':'weighted_content_based_baseline','count':len(ranked),'places':ranked,'ml_trained':False,'radius_verified':sum(p['distance_km'] is not None for p in ranked)}
+    sourced = sum(p['distance_basis'] is not None for p in ranked)
+    warnings = []
+    if preferences.mode in ('individual','group'):
+        warnings.append('Noise and group-study suitability have not been independently observed; study-mode ranking is limited.')
+    warnings.append('Distance is straight-line based on research-sheet coordinates, not travel time or independently verified access.')
+    return {
+        'method':'weighted_content_based_baseline','count':len(ranked),'places':ranked,
+        'ml_trained':False,'radius_checked':sourced,'radius_verified':0,
+        'radius_reported_from_sheet':sum(p['distance_basis']=='reported_from_campus' for p in ranked),
+        'warnings':warnings
+    }
 
 @app.get('/api/places/{place_id}')
 def place(place_id: int):
