@@ -5,6 +5,10 @@ Run from StudySpot_Phase2_Rev: python scripts/evaluate_ml.py
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+import sys
+
+# Support direct `python scripts/evaluate_ml.py` without installing the app as a package.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.db import ROOT
 from app.ml import summary
