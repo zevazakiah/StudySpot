@@ -102,6 +102,18 @@ def get_feedback_summary(place_id: int):
         }
 
 
+class FeedbackWithdrawal(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    visitor_id: UUID
+
+    @field_validator("visitor_id")
+    @classmethod
+    def require_v4(cls, value):
+        if value.version != 4:
+            raise ValueError("A random UUIDv4 visitor identifier is required.")
+        return value
+
+
 def delete_feedback(place_id: int, visitor_id: UUID):
     """Withdraw the feedback associated with one venue and browser identifier."""
     digest = _token_hash(place_id, visitor_id)
