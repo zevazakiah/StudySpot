@@ -110,3 +110,14 @@ The FastAPI app now includes a "Rate this place" form within every venue detail.
 Personalized feedback-trained ranking, YOLO occupancy detection, independently observed noise/group suitability, real-time space availability, authenticated admin dashboard, accessibility/device acceptance testing, permanent production hosting, final group report and evaluation.
 
 GitHub Pages in /docs is a separate static preview of the same research snapshot; it does not provide a deployed Python API or synced SQLite database.
+
+
+## Pre-AI UI completion — saved venues and comparison
+
+This Phase 2 browser now includes:
+
+- **Saved places**: click `♡ Save` on a place card, then use `♡ Saved places` to view only saved venues. Saved IDs live in the current browser's `localStorage`, not in the server database. Clearing site data removes them, and they do not synchronize across devices.
+- **Compare 2–3 places**: select venues using `＋ Compare`, then click `Compare selected`. The mobile-friendly comparison table shows reported price, distance, facilities, seating and opening hours with explicit `Not verified` placeholders. The comparison does not infer a winner or invent missing values.
+- **Live filtering**: search text and area immediately narrow the currently shown dataset, including a previously generated recommendation list. Changing budget, facilities, study mode or radius still requires **Apply & find matches**.
+- This update does not alter the 60-place data snapshot, SQL schema, Python ML discovery, or post-visit feedback APIs. The separate GitHub Pages static preview is unchanged.
+- Automatic HTML integration checks guard required control IDs and interactions; complete keyboard, touch and real-device testing must still be performed before final submission.
