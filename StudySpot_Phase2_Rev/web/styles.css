@@ -78,3 +78,10 @@
 .compare-table thead th{background:var(--soft);font-weight:800}
 .compare-table tbody tr:nth-child(even){background:var(--soft)}
 @media(max-width:600px){.utility-row{align-items:stretch;flex-direction:column}.compare-actions{justify-content:space-between}.utility-row>#saved-toggle{align-self:stretch}.compare-table{min-width:580px}#compare-dialog{padding:14px;width:97vw}}
+
+
+/* Occupancy handoff: clearly separate measured research data from future AI predictions. */
+.occupancy-panel{margin:22px 0;padding:18px;border:1px solid var(--line);background:var(--soft);border-radius:16px}
+.occupancy-panel .score-title{margin:0 0 7px}
+.occupancy-panel .occupancy-state{font-weight:750;font-size:15px;margin:0 0 6px}
+.occupancy-panel .source-note{margin:0;color:var(--muted);font-size:12px}

@@ -9,12 +9,14 @@ from .ml import summary as ml_summary, similar_places, cluster_by_place
 from .feedback import VenueFeedback, FeedbackWithdrawal, save_feedback, get_feedback_summary, delete_feedback
 from . import feedback_postgres
 from .ratelimit import allow_feedback_request
+from . import occupancy
 
 WEB = Path(__file__).resolve().parents[1] / 'web'
 
 @asynccontextmanager
 async def lifespan(app):
     initialize()
+    occupancy.initialize()
     if feedback_postgres.configured():
         feedback_postgres.initialize()
     yield
@@ -73,6 +75,12 @@ def ml_similarity(place_id: int, limit: int = Query(5, ge=1, le=10)):
     if not any(p["id"] == place_id for p in all_places):
         raise HTTPException(status_code=404, detail='Place not found')
     return similar_places(all_places, place_id, limit)
+
+@app.get('/api/places/{place_id}/occupancy')
+def occupancy_status(place_id: int):
+    if get_place(place_id) is None:
+        raise HTTPException(status_code=404, detail='Place not found')
+    return occupancy.get_status(place_id)
 
 @app.get('/api/places/{place_id}/feedback')
 def feedback_summary(place_id: int):

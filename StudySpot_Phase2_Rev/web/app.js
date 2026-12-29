@@ -118,6 +118,37 @@ function updateMap(){
 $('map-place').addEventListener('change',()=>{mapSelected=Number($('map-place').value);updateMap()});
 $('map-details').addEventListener('click',()=>{if(mapSelected!==null)openPlace(mapSelected)});
 function safeLink(url,label,cls='external-link'){const a=node('a',cls,label);try{const u=new URL(url);if(u.protocol!=='https:')throw Error();a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}catch{a.removeAttribute('href');a.textContent='Link unavailable'}return a}
+function appendOccupancy(placeId,root,signal){
+  const section=node('section','occupancy-panel');
+  section.setAttribute('aria-label','Experimental table occupancy status');
+  const heading=node('h3','score-title','Table occupancy · experimental');
+  const state=node('p','occupancy-state','Checking whether occupancy data is available…');
+  state.setAttribute('role','status');
+  const context=node('p','source-note','Table-based estimates are not proof that seats are available. No camera feed or photo is displayed.');
+  section.append(heading,state,context);root.append(section);
+  json('/api/places/'+placeId+'/occupancy',{signal}).then(d=>{
+    if(signal.aborted||!section.isConnected)return;
+    if(d.status==='estimate'){
+      state.textContent=d.empty_tables_estimate+' estimated empty table(s) · '+d.occupied_tables_estimate+
+        ' occupied · '+d.uncertain_tables_estimate+' uncertain.';
+      context.textContent='Captured '+new Date(d.captured_at).toLocaleString()+
+        '. Experimental model '+d.model_version+'. Not a reservation or seat guarantee.';
+    }else if(d.status==='stale'){
+      state.textContent='Occupancy estimate is outdated.';
+      context.textContent='Last capture '+new Date(d.captured_at).toLocaleString()+
+        '. There is no current availability estimate.';
+    }else{
+      state.textContent='Occupancy estimate unavailable.';
+      context.textContent='No trained occupancy model or venue camera is connected. StudySpot does not claim any free seats.';
+    }
+  }).catch(e=>{
+    if(e.name!=='AbortError'&&section.isConnected){
+      state.textContent='Occupancy service unavailable.';
+      context.textContent='No reliable table-availability estimate can be shown.';
+    }
+  });
+}
+
 function appendFeedback(placeId, root, signal){
   const section=node('section','feedback-panel');
   const title=node('h3','score-title','Rate this place');
@@ -243,6 +274,7 @@ root.append(node('h3','score-title','Research notes'),node('p','source-note',p.s
 root.append(node('p','detail-meta',`Source: group research sheet · row ${p.source_row} · 21 December 2026. Recheck before visiting.`));
 root.append(node('h3','score-title','Popular Times'),node('p','source-note',p.popularity_research_present?'Historical observations were recorded in the research sheet. Open the original Google profile to check availability and current conditions. No copied hourly chart is embedded.':'No historical chart was recorded for this branch. Google may show more information on the live profile.'));
 const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'Check Google profile / Popular Times ↗'),safeLink(p.source_url,'Open comparison source ↗'));root.append(external);
+appendOccupancy(id,root,ctrl.signal);
 appendFeedback(id,root,ctrl.signal);
 try{
   const ml=await json('/api/ml/similar/'+id+'?limit=3',{signal:ctrl.signal});

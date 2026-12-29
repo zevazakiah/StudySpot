@@ -121,3 +121,19 @@ This Phase 2 browser now includes:
 - **Live filtering**: search text and area immediately narrow the currently shown dataset, including a previously generated recommendation list. Changing budget, facilities, study mode or radius still requires **Apply & find matches**.
 - This update does not alter the 60-place data snapshot, SQL schema, Python ML discovery, or post-visit feedback APIs. The separate GitHub Pages static preview is unchanged.
 - Automatic HTML integration checks guard required control IDs and interactions; complete keyboard, touch and real-device testing must still be performed before final submission.
+
+
+## Pre-AI occupancy handoff (no model connected)
+
+A read-only `GET /api/places/{place_id}/occupancy` endpoint and a clearly labeled
+table-occupancy section now exist in venue details. Without an evaluated detector,
+the status is `not_available` and all counts are null. If future trusted
+local inference reports data, counts automatically become `stale` after
+5 minutes and are hidden rather than claimed as live. Only table estimates
+are supported; seats are not guaranteed. SQLite is reused; no camera, video
+storage, or public prediction-write endpoint has been added.
+
+See [OCCUPANCY_INTEGRATION.md](OCCUPANCY_INTEGRATION.md) for the exact
+Python handoff function, API schema, model-evaluation requirements, permissions,
+and privacy limitations. The GitHub Pages preview remains static and does
+not expose this FastAPI feature.
