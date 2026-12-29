@@ -54,3 +54,27 @@
 .feedback-submit:disabled{opacity:.65;cursor:wait}
 .feedback-status{min-height:1.2rem;margin:0;color:var(--accent);font-size:13px;font-weight:650}
 @media(max-width:520px){.feedback-fields{grid-template-columns:1fr}.feedback-rating label{padding:9px 7px}}
+
+
+/* Pre-AI usability enhancement: saved venues and side-by-side comparison. */
+.utility-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 14px}
+.compare-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#compare-count{font-size:12px;color:var(--muted);min-width:90px}
+.utility-row button,.place-actions button{min-height:44px;padding:8px 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:650}
+.utility-row button[aria-pressed=true],.place-actions button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--ink)}
+.utility-row button:disabled,.place-actions button:disabled{opacity:.48;cursor:not-allowed}
+.place-wrap{display:flex;min-width:0;flex-direction:column;gap:0}
+.place-wrap>.place-card{width:100%;flex:1}
+.place-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.place-actions button{text-align:center}
+#compare-dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;width:min(94vw,940px);max-height:88dvh;padding:20px;box-shadow:var(--shadow)}
+#compare-dialog::backdrop{background:#10241bc0}
+#compare-dialog .dialog-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
+#compare-dialog #compare-close{min-height:44px;min-width:44px;flex-shrink:0;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font-size:24px}
+.compare-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.compare-table{width:100%;border-collapse:collapse;min-width:620px;text-align:left;font-size:13px}
+.compare-table th,.compare-table td{border:1px solid var(--line);padding:12px;vertical-align:top;min-width:150px;max-width:250px;overflow-wrap:anywhere}
+.compare-table th:first-child{position:sticky;left:0;background:var(--panel);min-width:128px;max-width:148px;z-index:1}
+.compare-table thead th{background:var(--soft);font-weight:800}
+.compare-table tbody tr:nth-child(even){background:var(--soft)}
+@media(max-width:600px){.utility-row{align-items:stretch;flex-direction:column}.compare-actions{justify-content:space-between}.utility-row>#saved-toggle{align-self:stretch}.compare-table{min-width:580px}#compare-dialog{padding:14px;width:97vw}}
