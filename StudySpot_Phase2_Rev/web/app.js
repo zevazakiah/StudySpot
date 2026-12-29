@@ -10,13 +10,77 @@ function theme(mode){document.documentElement.dataset.theme=mode;$('theme').setA
 theme(storageGet('studyspot-theme')==='dark'?'dark':'light');
 $('theme').addEventListener('click',()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 let request=null,detailRequest=null,allPlaces=[],current=[],ranking=false,view='list',filtered=[],mapSelected=null,mapUrl='',appliedQuery='',appliedArea='';
+const savedKey='studyspot-favorites-v1';
+function readSaved(){try{const arr=JSON.parse(storageGet(savedKey)||'[]');return new Set(Array.isArray(arr)?arr.filter(x=>Number.isSafeInteger(x)&&x>0):[])}catch{return new Set()}}
+const savedPlaces=readSaved();
+const compareIds=new Set();
+let savedOnly=false;
+function refreshUtilities(){
+  $('saved-toggle').textContent=(savedOnly?'♥ Showing saved':'♡ Saved places')+' ('+savedPlaces.size+')';
+  $('saved-toggle').setAttribute('aria-pressed',String(savedOnly));
+  $('compare-count').textContent=compareIds.size+'/3 to compare';
+  $('compare-open').disabled=compareIds.size<2;
+  $('compare-clear').disabled=compareIds.size===0;
+}
+function toggleSaved(id){
+  if(savedPlaces.has(id))savedPlaces.delete(id);else savedPlaces.add(id);
+  storageSet(savedKey,JSON.stringify([...savedPlaces]));
+  refreshUtilities();filter();
+}
+function toggleCompare(id){
+  if(compareIds.has(id))compareIds.delete(id);
+  else if(compareIds.size<3)compareIds.add(id);
+  else { $('compare-count').textContent='Maximum 3 places. Clear a selection first.';return }
+  refreshUtilities();filter();
+}
+function compareDialog(){
+  const root=$('compare-content');
+  const places=[...compareIds].map(id=>allPlaces.find(p=>p.id===id)).filter(Boolean);
+  root.replaceChildren();
+  if(places.length<2)return;
+  const table=node('table','compare-table');
+  const head=node('thead'),hrow=node('tr');
+  hrow.append(node('th','', 'Feature'));
+  for(const p of places){const h=node('th','',p.name);h.scope='col';hrow.append(h)}
+  head.append(hrow);table.append(head);
+  const body=node('tbody');
+  const fields=[
+    ['Area',p=>p.area],['Reported price',p=>price(p)],['Campus distance',p=>p.campus_distance_km==null?'Not verified':p.campus_distance_km+' km (straight-line)'],
+    ['Wi-Fi',p=>unknown(p.wifi)],['Power outlets',p=>unknown(p.outlets)],
+    ['Cooling',p=>unknown(p.cooling)],['Seating',p=>unknown(p.seating)],
+    ['Opening hours',p=>unknown(p.hours)],['Source',p=>'Research sheet row '+p.source_row]
+  ];
+  for(const [label,fn] of fields){
+    const r=node('tr'),h=node('th','',label);h.scope='row';r.append(h);
+    for(const p of places)r.append(node('td','',fn(p)));body.append(r);
+  }
+  table.append(body);
+  const scroller=node('div','compare-scroll');scroller.tabIndex=0;scroller.setAttribute('aria-label','Scrollable comparison table');scroller.append(table);root.append(scroller);
+  $('compare-dialog').showModal();
+}
+$('saved-toggle').addEventListener('click',()=>{savedOnly=!savedOnly;refreshUtilities();filter()});
+$('compare-clear').addEventListener('click',()=>{compareIds.clear();refreshUtilities();filter()});
+$('compare-open').addEventListener('click',compareDialog);
+$('compare-close').addEventListener('click',()=>$('compare-dialog').close());
+refreshUtilities();
 async function json(url,options={}){const r=await fetch(url,{...options,cache:'no-store'});if(!r.ok)throw Error('Request failed');return r.json()}
 function readPrefs(){return {budget:Number($('budget').value),radius:Number($('radius').value),mode:$('mode').value,seating:$('seating').value,facilities:[...document.querySelectorAll('[name="facility"]:checked')].map(x=>x.value)}}
 function restorePrefs(){try{const p=JSON.parse(storageGet('studyspot-preferences-v2'));if(!p)return;if(Number.isInteger(p.budget)&&p.budget>=0&&p.budget<=2000000)$('budget').value=p.budget;for(const k of ['radius','mode','seating']){if([...$(k).options].some(x=>x.value===String(p[k])))$(k).value=p[k]}if(Array.isArray(p.facilities))for(const cb of document.querySelectorAll('[name="facility"]'))cb.checked=p.facilities.includes(cb.value)}catch{}}
 restorePrefs();
 function scoreBar(p){const row=node('span','score-row');row.append(node('span','score',`${p.score}% match`),node('span','coverage',`${p.coverage}% data coverage`));const track=node('span','score-track'),fill=node('span','score-fill');fill.style.width=`${Math.max(0,Math.min(100,p.score))}%`;track.setAttribute('aria-hidden','true');track.append(fill);row.append(track);return row}
-function render(places){filtered=places;const root=$('places');root.replaceChildren();$('count').textContent=`${places.length} ${places.length===1?'place':'places'}`;$('discover-title').textContent=ranking?'Recommended study spaces':'Study spaces';if(!places.length){root.append(node('p','empty','No matching places. Try another search or area.'));syncMap();return}for(const p of places){const card=node('button','place-card');card.type='button';const top=node('span','card-top');top.append(node('span','area-label',p.area),node('span','arrow','↗'));top.lastChild.setAttribute('aria-hidden','true');const bottom=node('span','card-bottom');bottom.append(node('span','tag',price(p)),node('span','tag unknown',p.verification));card.append(top,node('span','place-name',p.name),node('span','place-address',p.address));if(ranking&&Number.isFinite(p.score))card.append(scoreBar(p));if(ranking&&Number.isInteger(p.ml_cluster_id))card.append(node('span','tag',`ML segment ${p.ml_cluster_id}`));card.append(bottom);card.addEventListener('click',()=>openPlace(p.id));root.append(card)}syncMap()}
-function filter(){const q=appliedQuery,area=appliedArea;render(current.filter(p=>(!area||p.area===area)&&[p.name,p.address,p.area].some(s=>s.toLocaleLowerCase().includes(q))))}
+function render(places){filtered=places;const root=$('places');root.replaceChildren();$('count').textContent=`${places.length} ${places.length===1?'place':'places'}`;$('discover-title').textContent=ranking?'Recommended study spaces':'Study spaces';if(!places.length){root.append(node('p','empty','No matching places. Try another search or area.'));syncMap();return}for(const p of places){const card=node('button','place-card');card.type='button';const top=node('span','card-top');top.append(node('span','area-label',p.area),node('span','arrow','↗'));top.lastChild.setAttribute('aria-hidden','true');const bottom=node('span','card-bottom');bottom.append(node('span','tag',price(p)),node('span','tag unknown',p.verification));card.append(top,node('span','place-name',p.name),node('span','place-address',p.address));if(ranking&&Number.isFinite(p.score))card.append(scoreBar(p));if(ranking&&Number.isInteger(p.ml_cluster_id))card.append(node('span','tag',`ML segment ${p.ml_cluster_id}`));card.append(bottom);card.addEventListener('click',()=>openPlace(p.id));
+const wrap=node('div','place-wrap'),actions=node('div','place-actions');
+const savedBtn=node('button','action-save',savedPlaces.has(p.id)?'♥ Saved':'♡ Save');
+savedBtn.type='button';savedBtn.setAttribute('aria-pressed',String(savedPlaces.has(p.id)));
+savedBtn.setAttribute('aria-label',(savedPlaces.has(p.id)?'Remove saved place ':'Save place ')+p.name);
+savedBtn.addEventListener('click',()=>toggleSaved(p.id));
+const compareBtn=node('button','action-compare',compareIds.has(p.id)?'✓ Selected':'＋ Compare');
+compareBtn.type='button';compareBtn.setAttribute('aria-pressed',String(compareIds.has(p.id)));
+compareBtn.disabled=!compareIds.has(p.id)&&compareIds.size>=3;
+compareBtn.setAttribute('aria-label',(compareIds.has(p.id)?'Remove from comparison ':'Add to comparison ')+p.name);
+compareBtn.addEventListener('click',()=>toggleCompare(p.id));
+actions.append(savedBtn,compareBtn);wrap.append(card,actions);root.append(wrap)}syncMap()}
+function filter(){const q=appliedQuery,area=appliedArea;render(current.filter(p=>(!savedOnly||savedPlaces.has(p.id))&&(!area||p.area===area)&&[p.name,p.address,p.area].some(s=>s.toLocaleLowerCase().includes(q))))}
 async function load(){if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');try{const d=await json('/api/places',{signal:ctrl.signal});if(ctrl!==request)return;allPlaces=d.places;current=allPlaces;ranking=false;$('area').replaceChildren(new Option('All areas',''));for(const area of [...new Set(allPlaces.map(p=>p.area))].sort())$('area').append(new Option(area,area));filter();
 const direct=Number(new URLSearchParams(window.location.search).get('place'));
 if(Number.isSafeInteger(direct)&&direct>0&&allPlaces.some(p=>p.id===direct))openPlace(direct);
@@ -25,7 +89,10 @@ async function recommend(e){e.preventDefault();if(request)request.abort();const 
  $('result-note').textContent='Ranked using sourced straight-line distances from BINUS Anggrek (not road distance).'+(p.mode!=='any'?' Study-mode suitability is not yet measured.':'');
  appliedQuery=q;appliedArea=area;storageSet('studyspot-preferences-v2',JSON.stringify(p));filter();$('result-note').scrollIntoView({block:'nearest'})}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('error').textContent='Could not calculate recommendations. Please try again.';$('error').hidden=false}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
 $('preferences').addEventListener('submit',recommend);
-$('browse').addEventListener('click',()=>{if(request)request.abort();$('preferences').reset();$('search').value='';$('area').value='';appliedQuery='';appliedArea='';storageSet('studyspot-preferences-v2',JSON.stringify(readPrefs()));$('error').hidden=true;if(!allPlaces.length){load();return}current=allPlaces;ranking=false;$('result-note').textContent='Research candidates · Recheck reported details before visiting.';$('places').setAttribute('aria-busy','false');filter()});
+// Search and area are discovery filters; apply them immediately without retraining or resending recommendation requests.
+$('search').addEventListener('input',()=>{appliedQuery=$('search').value.trim().toLocaleLowerCase();filter()});
+$('area').addEventListener('change',()=>{appliedArea=$('area').value;filter()});
+$('browse').addEventListener('click',()=>{savedOnly=false;refreshUtilities();if(request)request.abort();$('preferences').reset();$('search').value='';$('area').value='';appliedQuery='';appliedArea='';storageSet('studyspot-preferences-v2',JSON.stringify(readPrefs()));$('error').hidden=true;if(!allPlaces.length){load();return}current=allPlaces;ranking=false;$('result-note').textContent='Research candidates · Recheck reported details before visiting.';$('places').setAttribute('aria-busy','false');filter()});
 function showView(next){view=next;$('list-view').setAttribute('aria-pressed',String(next==='list'));$('map-view').setAttribute('aria-pressed',String(next==='map'));$('places').hidden=next!=='list';$('map-panel').hidden=next!=='map';if(next==='map')syncMap()}
 $('list-view').addEventListener('click',()=>showView('list'));
 $('map-view').addEventListener('click',()=>showView('map'));
