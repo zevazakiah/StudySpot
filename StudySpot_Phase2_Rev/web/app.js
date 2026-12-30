@@ -149,6 +149,43 @@ function appendOccupancy(placeId,root,signal){
   });
 }
 
+function appendPretrainedAnalysis(root,signal){
+  const section=node('section','pretrained-panel');
+  section.setAttribute('aria-label','Analyze study-space photo or video');
+  section.append(node('h3','score-title','Try existing seat detection AI'));
+  section.append(node('p','source-note','Experimental public pretrained model: Empty Seat / Occupied Seat. This is not a live venue camera and is not validated for StudySpot locations.'));
+  const form=document.createElement('form');form.className='pretrained-form';
+  const label=node('label','media-label','Choose a photo or short MP4 video (max 16 MB)');
+  const file=document.createElement('input');file.type='file';file.name='file';file.accept='image/jpeg,image/png,image/webp,video/mp4';file.required=true;
+  label.append(file);
+  const consentLabel=node('label','media-consent');
+  const consent=document.createElement('input');consent.type='checkbox';consent.required=true;
+  consentLabel.append(consent,document.createTextNode(' I agree to send this media to Roboflow for analysis. I have permission to use the media and understand it may contain identifiable people.'));
+  const submit=node('button','primary','Analyze with pretrained AI');submit.type='submit';
+  const status=node('p','pretrained-result','No media analyzed.');status.setAttribute('role','status');
+  const sub=node('p','source-note','Only provide media you have permission to upload. StudySpot does not save the uploaded photo/video. External processing is subject to the provider\'s privacy terms. No retraining occurs.');
+  form.append(label,consentLabel,submit,status,sub);section.append(form);root.append(section);
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();if(signal.aborted||!form.reportValidity()||!file.files?.length)return;
+    const selected=file.files[0];
+    if(selected.size>16*1024*1024){status.textContent='File exceeds 16 MB. Choose a smaller file.';return}
+    const body=new FormData();body.append('file',selected);body.append('external_processing_consent','true');
+    submit.disabled=true;status.textContent='Analyzing externally. The result may be inaccurate…';
+    try{
+      const response=await fetch('/api/ai/seat-analysis',{method:'POST',body,signal,cache:'no-store'});
+      const payload=await response.json().catch(()=>({}));
+      if(signal.aborted||!section.isConnected)return;
+      if(!response.ok){
+        status.textContent=response.status===503?'Pretrained AI is not configured on this server yet.':(payload.detail||'AI inference unavailable.');
+        return;
+      }
+      status.textContent=payload.empty_seats_estimate+' detected empty seat(s) · '+payload.occupied_seats_estimate+
+        ' detected occupied seat(s) from '+payload.sampled_frames+' sampled frame(s). Experimental estimate only; not a guarantee seats are free.';
+    }catch(err){if(err.name!=='AbortError'&&section.isConnected)status.textContent='Could not analyze this media. Please retry.';}
+    finally{if(!signal.aborted&&section.isConnected)submit.disabled=false}
+  });
+}
+
 function appendFeedback(placeId, root, signal){
   const section=node('section','feedback-panel');
   const title=node('h3','score-title','Rate this place');
@@ -275,6 +312,7 @@ root.append(node('p','detail-meta',`Source: group research sheet · row ${p.sour
 root.append(node('h3','score-title','Popular Times'),node('p','source-note',p.popularity_research_present?'Historical observations were recorded in the research sheet. Open the original Google profile to check availability and current conditions. No copied hourly chart is embedded.':'No historical chart was recorded for this branch. Google may show more information on the live profile.'));
 const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'Check Google profile / Popular Times ↗'),safeLink(p.source_url,'Open comparison source ↗'));root.append(external);
 appendOccupancy(id,root,ctrl.signal);
+appendPretrainedAnalysis(root,ctrl.signal);
 appendFeedback(id,root,ctrl.signal);
 try{
   const ml=await json('/api/ml/similar/'+id+'?limit=3',{signal:ctrl.signal});
