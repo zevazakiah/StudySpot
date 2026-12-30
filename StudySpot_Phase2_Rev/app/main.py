@@ -3,6 +3,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Query, Request, UploadFile, File, Form
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from .db import initialize, list_places, get_place
 from .recommend import Preferences, rank
 from .ml import summary as ml_summary, similar_places, cluster_by_place
@@ -94,7 +95,7 @@ async def upload_seat_media(
         if len(content) > pretrained.MAX_BYTES:
             raise HTTPException(status_code=413, detail="Upload exceeds 16 MB")
         try:
-            return pretrained.analyze(content, file.content_type)
+            return await run_in_threadpool(pretrained.analyze, content, file.content_type)
         except pretrained.InvalidMedia as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         except pretrained.ProviderUnavailable as exc:
