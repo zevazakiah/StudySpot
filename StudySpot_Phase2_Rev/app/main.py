@@ -1,15 +1,16 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request, UploadFile, File, Form
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from .db import initialize, list_places, get_place
 from .recommend import Preferences, rank
 from .ml import summary as ml_summary, similar_places, cluster_by_place
 from .feedback import VenueFeedback, FeedbackWithdrawal, save_feedback, get_feedback_summary, delete_feedback
 from . import feedback_postgres
 from .ratelimit import allow_feedback_request
-from . import occupancy
+from . import occupancy, pretrained
 
 WEB = Path(__file__).resolve().parents[1] / 'web'
 
@@ -75,6 +76,36 @@ def ml_similarity(place_id: int, limit: int = Query(5, ge=1, le=10)):
     if not any(p["id"] == place_id for p in all_places):
         raise HTTPException(status_code=404, detail='Place not found')
     return similar_places(all_places, place_id, limit)
+
+@app.post('/api/ai/seat-analysis')
+async def upload_seat_media(
+    file: UploadFile = File(...),
+    external_processing_consent: bool = Form(False),
+):
+    # Uploaded bytes are processed in memory / temporary files and never
+    # inserted into the StudySpot venue database.
+    if not external_processing_consent:
+        raise HTTPException(status_code=403, detail="Explicit consent to external image processing is required")
+    if not pretrained.enabled():
+        raise HTTPException(status_code=503, detail="Pretrained model provider is not configured")
+    if file.content_type not in pretrained.VALID_TYPES:
+        raise HTTPException(status_code=415, detail="Only JPEG, PNG, WebP and MP4 are supported")
+    try:
+        content = await file.read(pretrained.MAX_BYTES + 1)
+        if len(content) > pretrained.MAX_BYTES:
+            raise HTTPException(status_code=413, detail="Upload exceeds 16 MB")
+        try:
+            return await run_in_threadpool(pretrained.analyze, content, file.content_type)
+        except pretrained.InvalidMedia as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except pretrained.ProviderUnavailable as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        except Exception as exc:
+            # Avoid exposing third-party API keys, URLs, or private media in error logs/responses.
+            raise HTTPException(status_code=502, detail="External inference failed; retry later") from exc
+    finally:
+        await file.close()
+
 
 @app.get('/api/places/{place_id}/occupancy')
 def occupancy_status(place_id: int):
