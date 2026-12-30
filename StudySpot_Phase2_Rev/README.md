@@ -137,3 +137,10 @@ See [OCCUPANCY_INTEGRATION.md](OCCUPANCY_INTEGRATION.md) for the exact
 Python handoff function, API schema, model-evaluation requirements, permissions,
 and privacy limitations. The GitHub Pages preview remains static and does
 not expose this FastAPI feature.
+
+
+## Optional existing pretrained AI (no training required)
+
+The venue-detail screen now includes a manually triggered **photo / MP4 seat detection experiment** using public Roboflow model `occupancy-detection-rzo4o/1`, which recognizes *Empty Seat* and *Occupied Seat*. It requires an explicit user consent checkbox, optional `requirements-ai.txt` dependencies, and a server-side `ROBOFLOW_API_KEY` environment variable. No uploaded media or inference output is persisted in the StudySpot database.
+
+**This is seat recognition, not live table-occupancy monitoring**. It is not connected to `/api/places/{id}/occupancy`, which remains an independent table-estimate interface. The app stays functional with the external provider disabled. Full instructions and model attribution are in [PRETRAINED_AI.md](PRETRAINED_AI.md).
