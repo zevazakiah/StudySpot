@@ -85,3 +85,15 @@
 .occupancy-panel .score-title{margin:0 0 7px}
 .occupancy-panel .occupancy-state{font-weight:750;font-size:15px;margin:0 0 6px}
 .occupancy-panel .source-note{margin:0;color:var(--muted);font-size:12px}
+
+
+/* Existing pretrained-model experiment: optional media with explicit user consent. */
+.pretrained-panel{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.pretrained-panel .score-title{margin:0 0 8px}
+.pretrained-form{display:grid;gap:12px;margin-top:14px}
+.pretrained-form .media-label,.pretrained-form .media-consent{display:block;font-weight:600;font-size:13px}
+.pretrained-form input[type=file]{display:block;margin-top:8px;max-width:100%;padding:9px;height:auto}
+.pretrained-form .media-consent{display:flex;align-items:flex-start;gap:10px;line-height:1.5;font-weight:500}
+.pretrained-form .media-consent input{margin:3px 0 0;min-width:20px;width:20px;height:20px}
+.pretrained-form button:disabled{opacity:.6;cursor:wait}
+.pretrained-result{font-weight:700;color:var(--ink);margin:0;overflow-wrap:anywhere}
