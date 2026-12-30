@@ -176,7 +176,7 @@ function appendPretrainedAnalysis(root,signal){
       const payload=await response.json().catch(()=>({}));
       if(signal.aborted||!section.isConnected)return;
       if(!response.ok){
-        status.textContent=response.status===503?'Pretrained AI is not configured on this server yet.':(payload.detail||'AI inference unavailable.');
+        status.textContent=String(payload.detail||'Pretrained AI is currently unavailable.');
         return;
       }
       status.textContent=payload.empty_seats_estimate+' detected empty seat(s) · '+payload.occupied_seats_estimate+
