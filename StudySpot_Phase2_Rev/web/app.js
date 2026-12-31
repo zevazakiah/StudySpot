@@ -78,6 +78,7 @@ function illustration(artName,extraClass){
 // Curated public-display assets are deliberately separate from the research and AI dataset.
 // Verify the branch name as well as the stable ID before showing an actual photo.
 const venuePhotos=Object.freeze({
+  15:Object.freeze({name:'Lokale Coffee • Kemanggisan',url:'https://i0.wp.com/lokale.coffee/wp-content/uploads/2026/11/lokale-Kemanggisan.jpg?resize=160%2C160&ssl=1',alt:'Outlet lokale coffee cabang Kemanggisan sebagaimana ditampilkan di direktori resmi',credit:'Foto outlet: lokale coffee, situs resmi',source:'https://lokale.coffee/outlet/'}),
   20:Object.freeze({"name": "Kopi Nako Palmerah", "url": "https://kanmagroup.id/media/thumb/outlet-images/WTZfnLFsh3WE8TdNeKreA4_size_500_webp.webp", "alt": "Eksterior Kopi Nako Palmerah dari direktori outlet resmi Kanma Group", "credit": "Foto eksterior: Kanma Group / Kopi Nako", "source": "https://kanmagroup.id/brands/kopi-nako/outlets"}),
   37:Object.freeze({"name": "Kopitagram • Tomang", "url": "https://kopitagram.com/wp-content/uploads/2021/07/pic-tomang.jpg", "alt": "Eksterior Kopitagram Tomang di Jalan Kasturi No. 22", "credit": "Foto eksterior: Kopitagram, situs resmi", "source": "https://kopitagram.com/"}),
   56:Object.freeze({name:'Temu Kamu • Kebon Jeruk',url:'https://ecatalogaset.bulog.co.id/storage/images/galleries/YyIXGqtJqWsufsfRoO1QI1NpstuRGVfiBAZ150Zg.jpg',alt:'Temu Kamu Coffee & Eatery cabang Kebon Jeruk, dari galeri Perum BULOG',credit:'Foto: galeri Perum BULOG',source:'https://ecatalogaset.bulog.co.id/galleries/temu-kamu-coffee-eatery-kebon-jeruk-pos-pengumben'}),
@@ -91,6 +92,10 @@ const venuePhotos=Object.freeze({
     license:'https://creativecommons.org/licenses/by-sa/3.0/',licenseLabel:'CC BY-SA 3.0',context:true})
 });
 const venuePhotoLinks=Object.freeze({
+  12:Object.freeze({name:'Kemala Coffee',url:'https://eatout.id/tempat/kemala-slipi-palmerah',label:'Galeri Kemala Palmerah di EatOut'}),
+  15:Object.freeze({name:'Lokale Coffee • Kemanggisan',url:'https://lokale.coffee/outlet/',label:'Foto cabang pada direktori resmi lokale'}),
+  16:Object.freeze({name:'K3MART • Palmerah',url:'https://hypelist.com/public/hypelist/grub-and-chug-55fb12a1?item=b3c820eb-f059-4b94-8dc0-e5e40407e4ee',label:'Foto dan listing K3MART Palmerah di Hypelist'}),
+  60:Object.freeze({name:'Flash Coffee • Greenville',url:'https://eatout.id/tempat/flash-coffee-greenville-tanjung-duren',label:'Galeri Flash Coffee Greenville di EatOut'}),
   1:Object.freeze({"name": "WARJON • Kemanggisan", "url": "https://restaurantguru.com/WARJON-Kemanggisan-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
   2:Object.freeze({"name": "Tsuka Ramen • Kemanggisan", "url": "https://restaurantguru.com/Tsuka-Ramen-Kemanggisan-by-Legit-Group-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
   3:Object.freeze({"name": "The Cortado", "url": "https://eatout.id/tempat/the-cortado-slipi-palmerah", "label": "Photo on EatOut"}),
