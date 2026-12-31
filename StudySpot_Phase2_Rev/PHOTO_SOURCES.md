@@ -76,3 +76,12 @@ The listed source pages show a photo or photo gallery associated with the named 
 ## Additional official remote image
 
 Venue 56, Temu Kamu Kebon Jeruk: the thumbnail is loaded from the branch-specific Perum BULOG gallery listed above, with a visible source link in details. It is externally hosted, not a locally licensed asset or an occupancy feed. A loading failure restores the illustration. No Google billing enabled.
+
+## Official branch photographs added 31 December 2026
+
+| ID | Branch | Source | Verification |
+|---|---|---|---|
+| 20 | Kopi Nako Palmerah | https://kanmagroup.id/brands/kopi-nako/outlets | Official outlet record names Palmerah and Jalan Rawa Belong; branch-specific image URL. Exterior photograph visually inspected. |
+| 37 | Kopitagram Tomang | https://kopitagram.com/ | Official page labels image pic-tomang and gives Jalan Kasturi No.22, matching the catalog. Exterior photograph visually inspected. |
+
+Both images are referenced from their original official hosts, with source credit in venue details. No open license or independent permission is asserted; attribution does not establish a license. They are not copied into repository assets, used as training data, or represented as live conditions. Remote images can disappear or be blocked; the existing image-error fallback remains. Fore Greenville social-feed images were excluded because the branch page contains posts about other outlets.
