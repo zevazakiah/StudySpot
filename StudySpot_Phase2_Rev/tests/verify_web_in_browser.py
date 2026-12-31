@@ -43,6 +43,9 @@ def run_checks(url: str, *, live: bool) -> None:
             assert page.title() == "StudySpot"
             assert page.locator(".place-card").count() == 60
             assert page.locator(".gallery-action").count() == 60
+            assert page.locator(".place-card .brand-tile").count() == 60
+            assert page.locator(".place-card img[src*=venue-photos]").count() == 0
+            assert page.locator(".place-card .venue-cover").count() == 0
             assert page.locator("#search").count() == 1
             assert page.locator("#area").count() == 1
             assert page.locator("#saved-toggle").is_visible()
@@ -53,15 +56,22 @@ def run_checks(url: str, *, live: bool) -> None:
             page.locator("#search").fill("Lokale")
             assert page.locator(".place-card").count() == 1
             assert page.locator(".gallery-action").count() == 1
-            assert page.locator(".gallery-action").first.get_attribute("href") == "https://lokale.coffee/outlet/"
-            page.locator(".place-card").first.click()
+            page.locator(".gallery-action").first.click()
             page.locator("#detail").wait_for(state="visible")
             assert "Lokale" in page.locator("#detail-title").inner_text()
             assert page.locator(".photo-source-link").count() >= 2
+            assert page.locator(".photo-source-link").first.get_attribute("href") == "https://lokale.coffee/outlet/"
+            assert page.locator(".brand-source-link").get_attribute("href") == "https://lokale.coffee/"
             assert page.locator(".photo-source-link").last.get_attribute("href",).startswith("https://www.google.com/maps")
             page.screenshot(path=str(REPORTS / f"{'published' if live else 'preview'}-{label}-detail.png"), full_page=False)
             page.locator("#close").click()
 
+            page.locator("#search").fill("WARJON")
+            assert page.locator(".brand-fallback").count() == 1
+            page.locator(".place-card").first.click()
+            page.locator(".venue-cover").wait_for()
+            assert page.locator(".venue-cover").evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
+            page.locator("#close").click()
             page.locator("#search").fill("")
             page.locator(".place-card").first.wait_for()
             assert page.locator(".place-card").count() == 60

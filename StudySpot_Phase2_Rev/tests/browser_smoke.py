@@ -32,12 +32,12 @@ with tempfile.TemporaryDirectory() as tmp:
             page.goto('http://studyspot.test/')
             page.wait_for_selector('.place-card')
             assert page.locator('.place-card').count()==60
-            assert page.locator('.hero-art').is_visible()
+            assert page.locator('.hero-art').is_visible() == (width>560)
             assert page.locator('.hero-art use').get_attribute('href')=='#art-desk'
             assert page.locator('.place-photo[aria-hidden=true]').count()==60
             page.locator('#search').fill('WARJON')
-            page.wait_for_selector('.venue-thumbnail')
-            assert page.locator('.venue-thumbnail').evaluate("(img)=>img.complete && img.naturalWidth>0") or page.locator('.venue-thumbnail').evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
+            assert page.locator('.brand-fallback').count()==1
+            assert page.locator('.place-card img[src*=venue-photos]').count()==0
             page.locator('.place-card').first.click()
             assert 'StudySpot research team' in page.locator('.venue-photo figcaption').inner_text()
             assert page.locator('.photo-source-link').count()==2
@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory() as tmp:
             assert page.locator('.venue-cover').evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
             page.locator('#close').click()
             page.locator('#search').fill('Library BINUS')
-            page.locator('.venue-thumbnail').wait_for()
+            page.locator('.brand-tile').wait_for()
             page.locator('.place-card').first.click()
             assert 'Not the library interior' in page.locator('.venue-photo figcaption').inner_text()
             assert page.locator('.venue-photo figcaption a').count()==2

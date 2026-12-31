@@ -78,7 +78,7 @@ function illustration(artName,extraClass){
 // Curated public-display assets are deliberately separate from the research and AI dataset.
 // Verify the branch name as well as the stable ID before showing an actual photo.
 const venuePhotos=Object.freeze({
-  15:Object.freeze({name:'Lokale Coffee • Kemanggisan',url:'https://i0.wp.com/lokale.coffee/wp-content/uploads/2026/11/lokale-Kemanggisan.jpg?resize=160%2C160&ssl=1',alt:'Outlet lokale coffee cabang Kemanggisan sebagaimana ditampilkan di direktori resmi',credit:'Foto outlet: lokale coffee, situs resmi',source:'https://lokale.coffee/outlet/'}),
+  15:Object.freeze({name:'Lokale Coffee • Kemanggisan',url:'https://lokale.coffee/wp-content/uploads/2026/11/lokale-Kemanggisan.jpg',alt:'Outlet lokale coffee cabang Kemanggisan sebagaimana ditampilkan di direktori resmi',credit:'Foto outlet: lokale coffee, situs resmi',source:'https://lokale.coffee/outlet/'}),
   20:Object.freeze({"name": "Kopi Nako Palmerah", "url": "https://kanmagroup.id/media/thumb/outlet-images/WTZfnLFsh3WE8TdNeKreA4_size_500_webp.webp", "alt": "Eksterior Kopi Nako Palmerah dari direktori outlet resmi Kanma Group", "credit": "Foto eksterior: Kanma Group / Kopi Nako", "source": "https://kanmagroup.id/brands/kopi-nako/outlets"}),
   37:Object.freeze({"name": "Kopitagram • Tomang", "url": "https://kopitagram.com/wp-content/uploads/2021/07/pic-tomang.jpg", "alt": "Eksterior Kopitagram Tomang di Jalan Kasturi No. 22", "credit": "Foto eksterior: Kopitagram, situs resmi", "source": "https://kopitagram.com/"}),
   56:Object.freeze({name:'Temu Kamu • Kebon Jeruk',url:'https://ecatalogaset.bulog.co.id/storage/images/galleries/YyIXGqtJqWsufsfRoO1QI1NpstuRGVfiBAZ150Zg.jpg',alt:'Temu Kamu Coffee & Eatery cabang Kebon Jeruk, dari galeri Perum BULOG',credit:'Foto: galeri Perum BULOG',source:'https://ecatalogaset.bulog.co.id/galleries/temu-kamu-coffee-eatery-kebon-jeruk-pos-pengumben'}),
@@ -154,12 +154,154 @@ const venuePhotoLinks=Object.freeze({
 });
 function mediaFor(place,collection){const entry=collection[place.id];return entry?.name===place.name?entry:null}
 function photoUrl(media){if(media.url)return media.url;return new URL('assets/venue-photos/'+media.file,document.baseURI).href}
+const brandLogos=Object.freeze({
+  "2": {
+    "name": "Tsuka Ramen \u2022 Kemanggisan",
+    "url": "https://ugc.production.linktr.ee/c4d822b5-e72b-4893-9341-524673cf6f64_Screenshot-2026-10-07-at-11.51.07.png",
+    "source": "https://linktr.ee/tsukaramenid"
+  },
+  "4": {
+    "name": "TOMORO Coffee \u2022 BINUS Anggrek",
+    "url": "https://www.tomoro-coffee.id/favicon.png",
+    "source": "https://www.tomoro-coffee.id/app/download"
+  },
+  "5": {
+    "name": "Kopi Kenangan \u2022 Rawa Belong",
+    "url": "https://id-kk-web.oss-ap-southeast-5.aliyuncs.com/public/website/v2/site/logo-kopi-kenangan.webp",
+    "source": "https://kenanganglobal.com/id/"
+  },
+  "8": {
+    "name": "Titik Koma \u2022 Kemanggisan",
+    "url": "https://ugc.production.linktr.ee/411001e5-8ea0-432b-a6ca-bbf1d60e3710_WhiteIcon.png",
+    "source": "https://linktr.ee/kopi_titikkoma",
+    "dark": true
+  },
+  "9": {
+    "name": "Aming Coffee \u2022 Tanjung Duren",
+    "url": "https://amingcoffee.com/images/logo.png",
+    "source": "https://amingcoffee.com/"
+  },
+  "15": {
+    "name": "Lokale Coffee \u2022 Kemanggisan",
+    "url": "https://lokale.coffee/wp-content/uploads/2024/05/cropped-Logotype-Lokale-biru-07779d-web.png",
+    "source": "https://lokale.coffee/"
+  },
+  "16": {
+    "name": "K3MART \u2022 Palmerah",
+    "url": "https://ugc.production.linktr.ee/7488948a-72fc-425b-a059-4fd9dba1dcda_LOGO-K3MART-TERBARU-2023-JUNI-SQUARE-LOGO-INSTAGRAM.jpeg",
+    "source": "https://linktr.ee/k3mart"
+  },
+  "17": {
+    "name": "Kopi Selamat Pagi \u2022 Bang Pitung",
+    "url": "https://ugc.production.linktr.ee/CwuqZ5zSK6ocIkCtkFlR_6wDKS9647r6MMf8j",
+    "source": "https://linktr.ee/kopiselamatpagi"
+  },
+  "18": {
+    "name": "Toko Kopi TUKU \u2022 Kemanggisan",
+    "url": "https://ugc.production.linktr.ee/4bRiarVRTODngTS7cMyg_y6wgpyAaZ1VYVdcP",
+    "source": "https://linktr.ee/tokokopituku"
+  },
+  "20": {
+    "name": "Kopi Nako Palmerah",
+    "url": "https://kanmagroup.id/media/thumb/brand-logo/KL5qy45g4VYuA924eSkAcV_size_200_webp.webp",
+    "source": "https://kanmagroup.id/brands/kopi-nako/outlets"
+  },
+  "21": {
+    "name": "Fore Coffee Kemanggisan",
+    "url": "https://fore.coffee/wp-content/uploads/2018/12/FORe-Pin-300x300.png",
+    "source": "https://fore.coffee/id/"
+  },
+  "31": {
+    "name": "Titik Koma \u2022 Tanjung Duren",
+    "url": "https://ugc.production.linktr.ee/411001e5-8ea0-432b-a6ca-bbf1d60e3710_WhiteIcon.png",
+    "source": "https://linktr.ee/kopi_titikkoma",
+    "dark": true
+  },
+  "32": {
+    "name": "Starbucks \u2022 Tanjung Duren Barat",
+    "url": "https://www.starbucks.co.id/cdn/shop/files/sbux-logo.png?v=1793599352&width=600",
+    "source": "https://www.starbucks.co.id/"
+  },
+  "34": {
+    "name": "Starbucks \u2022 Kemanggisan Raya",
+    "url": "https://www.starbucks.co.id/cdn/shop/files/sbux-logo.png?v=1793599352&width=600",
+    "source": "https://www.starbucks.co.id/"
+  },
+  "35": {
+    "name": "Kopi Kenangan \u2022 Tanjung Duren Raya",
+    "url": "https://id-kk-web.oss-ap-southeast-5.aliyuncs.com/public/website/v2/site/logo-kopi-kenangan.webp",
+    "source": "https://kenanganglobal.com/id/"
+  },
+  "36": {
+    "name": "Starbucks \u2022 Central Park L1",
+    "url": "https://www.starbucks.co.id/cdn/shop/files/sbux-logo.png?v=1793599352&width=600",
+    "source": "https://www.starbucks.co.id/"
+  },
+  "37": {
+    "name": "Kopitagram \u2022 Tomang",
+    "url": "https://kopitagram.com/wp-content/uploads/2020/01/cropped-Asset-04-192x192.png",
+    "source": "https://kopitagram.com/"
+  },
+  "38": {
+    "name": "Kopi Kenangan \u2022 Ruko Bendungan Hilir",
+    "url": "https://id-kk-web.oss-ap-southeast-5.aliyuncs.com/public/website/v2/site/logo-kopi-kenangan.webp",
+    "source": "https://kenanganglobal.com/id/"
+  },
+  "39": {
+    "name": "TOMORO Coffee \u2022 Tanjung Duren",
+    "url": "https://www.tomoro-coffee.id/favicon.png",
+    "source": "https://www.tomoro-coffee.id/app/download"
+  },
+  "47": {
+    "name": "Fore Coffee \u2022 Green Ville",
+    "url": "https://fore.coffee/wp-content/uploads/2018/12/FORe-Pin-300x300.png",
+    "source": "https://fore.coffee/id/"
+  },
+  "56": {
+    "name": "Temu Kamu \u2022 Kebon Jeruk",
+    "url": "https://temukamu.id/wp-content/uploads/2025/04/cropped-Logo-Temu-Kamu-1-02-1-192x192.png",
+    "source": "https://temukamu.id/"
+  },
+  "58": {
+    "name": "ARAH Coffee \u2022 Tomang",
+    "url": "https://arahcoffee.co.id/assets/images/logo_gray.png",
+    "source": "https://arahcoffee.co.id/?lang=id"
+  },
+  "59": {
+    "name": "Hang Tuah \u2022 S. Parman",
+    "url": "https://ugc.production.linktr.ee/7QKpSqDlQ6Gk2QTiBVIV_a0a18a864e725f6beaf61f2f69daaac4",
+    "source": "https://linktr.ee/Hangtuahid"
+  },
+  "60": {
+    "name": "Flash Coffee \u2022 Greenville",
+    "url": "https://ugc.production.linktr.ee/c6cc5aa5-1037-4537-bc60-f40a1b9df136_2024-PRIMARY-LOGO-YELLOW-ON-PINK.jpeg",
+    "source": "https://linktr.ee/flashcoffee_id"
+  }
+});
+function brandInitials(place){
+  const label=place.name.split(' • ')[0].trim();
+  const words=label.split(/\s+/).filter(Boolean);
+  if(words[0]==='+62')return '+62';
+  if(words.length===1)return label.slice(0,3).toUpperCase();
+  return words.slice(0,3).map(word=>word[0]).join('').toUpperCase();
+}
 function placeThumbnail(place){
-  const fallback=()=>illustration(['cup','books','note'][place.id%3],'place-photo');
-  const media=mediaFor(place,venuePhotos);if(!media)return fallback();
-  const img=node('img','place-photo venue-thumbnail');img.alt='';img.loading='lazy';img.decoding='async';
-  img.setAttribute('aria-hidden','true');img.addEventListener('error',()=>img.replaceWith(fallback()),{once:true});
-  img.src=photoUrl(media);return img;
+  const tile=node('span','place-photo brand-tile');
+  tile.setAttribute('aria-hidden','true');
+  const fallback=()=>{
+    tile.classList.remove('brand-dark');
+    tile.classList.add('brand-fallback');
+    tile.title='Initials only — verified brand logo unavailable';
+    tile.replaceChildren(node('span','brand-initials',brandInitials(place)));
+  };
+  const media=mediaFor(place,brandLogos);
+  if(!media){fallback();return tile}
+  if(media.dark)tile.classList.add('brand-dark');
+  tile.title='Brand logo';
+  const img=node('img','brand-logo');img.alt='';img.loading='lazy';img.decoding='async';
+  img.referrerPolicy='no-referrer';
+  img.addEventListener('error',fallback,{once:true});
+  img.src=media.url;tile.append(img);return tile;
 }
 function venuePhoto(place){
   const section=node('section','venue-media');
@@ -181,6 +323,8 @@ function venuePhoto(place){
   if(gallery)links.append(safeLink(gallery.url,gallery.label+' ↗','photo-source-link'));
   links.append(safeLink(place.profile_url||place.maps_url,'View photos on Google Maps ↗','photo-source-link'));
   sources.append(links);
+  const brand=mediaFor(place,brandLogos);
+  if(brand){const credit=node('p','source-note');credit.append(safeLink(brand.source,'Brand logo source ↗','brand-source-link'));sources.append(credit)}
   section.append(sources);return section;
 }
 function emptyState(root){
@@ -213,7 +357,6 @@ function render(places){
     const photoSlot=placeThumbnail(place);
     const main=node('span','place-main');
     main.append(node('span','place-name',place.name),node('span','area-label',place.area),node('span','place-facts',factText(place)));
-    if(mediaFor(place,venuePhotos)?.context)main.append(node('span','area-label','Campus exterior photo (2010)'));
     if(ranking&&Number.isFinite(place.score))main.append(scoreBar(place));
     const figures=node('span','place-figures');
     figures.append(node('span','place-price',price(place)),node('span','place-distance',place.campus_distance_km==null?'Distance not verified':place.campus_distance_km+' km from campus'));
@@ -225,8 +368,11 @@ function render(places){
     saveButton.dataset.key='s'+place.id;compareButton.dataset.key='c'+place.id;
     const wrap=node('article','place-wrap'),actions=node('div','place-actions');
     actions.append(saveButton,compareButton);
-    const gallery=mediaFor(place,venuePhotoLinks);
-    actions.append(safeLink(gallery?gallery.url:(place.profile_url||place.maps_url),'Lihat foto','gallery-action'));wrap.append(card,actions);root.append(wrap);
+    const galleryButton=node('button','gallery-action','Lihat foto');
+    galleryButton.type='button';galleryButton.setAttribute('aria-label','Lihat foto '+place.name);
+    galleryButton.dataset.key='p'+place.id;
+    galleryButton.addEventListener('click',()=>openPlace(place.id));
+    actions.append(galleryButton);wrap.append(card,actions);root.append(wrap);
   }
   if(focusKey)(root.querySelector(`[data-key="${focusKey}"]`)||$('saved-toggle')).focus();
   syncMap();

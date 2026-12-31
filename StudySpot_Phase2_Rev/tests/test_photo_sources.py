@@ -38,3 +38,17 @@ def test_branch_photo_links_are_exact_and_never_cross_assigned():
 
 def test_static_preview_photo_mapping_is_identical():
     assert (ROOT / "web" / "app.js").read_text(encoding="utf-8") == (ROOT.parent / "docs" / "assets" / "app.js").read_text(encoding="utf-8")
+
+
+def test_brand_logos_match_catalog_and_photos_stay_in_detail():
+    venues = {str(v["id"]): v["name"] for v in json.loads((ROOT / "data" / "places.json").read_text(encoding="utf-8"))}
+    content = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
+    mapping = json.loads(content.split("const brandLogos=Object.freeze(", 1)[1].split(");\nfunction brandInitials", 1)[0])
+    assert mapping
+    for ident, brand in mapping.items():
+        assert brand["name"] == venues[ident]
+        assert brand["url"].startswith("https://") and brand["source"].startswith("https://")
+    card = content.split("function placeThumbnail(place){", 1)[1].split("function venuePhoto", 1)[0]
+    assert "mediaFor(place,brandLogos)" in card
+    assert "venuePhotos" not in card and "photoUrl(" not in card
+    assert "brand-fallback" in card and "fallback,{once:true}" in card

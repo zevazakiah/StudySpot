@@ -100,3 +100,5 @@ The public gallery links now cover **59 of 60** venue records, and all **60 of 6
 | 60 | Flash Coffee Greenville | https://eatout.id/tempat/flash-coffee-greenville-tanjung-duren | Branch gallery source matches Jl. Green Ville Raya No.8; official brand outlet directory also confirms location: https://flash-coffee.com/locations/ . Source link only. |
 
 **Licensing caveat:** Attribution alone does not convey permission to copy, adapt, or hotlink arbitrary third-party images. The public website should comply with the terms of each linked image host; image request failures fall back to local illustrations. A truly photo-filled all-60 thumbnail grid requires permissions or a licensed photo/API integration, not just source URLs.
+
+List thumbnails now show brand identifiers only; the six venue photos are confined to place details. Lokale uses the original 400 × 400 image from the same official outlet photo rather than its 160 × 160 thumbnail. Brand marks and their source pages are documented separately in BRAND_LOGOS.md.
