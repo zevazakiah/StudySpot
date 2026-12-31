@@ -71,8 +71,13 @@ function readPrefs(){return {budget:Number($('budget').value),radius:Number($('r
 function restorePrefs(){try{const p=JSON.parse(storageGet('studyspot-preferences-v2'));if(!p)return;if(Number.isInteger(p.budget)&&p.budget>=0&&p.budget<=2000000)$('budget').value=p.budget;for(const k of ['radius','mode','seating']){if([...$(k).options].some(x=>x.value===String(p[k])))$(k).value=p[k]}if(Array.isArray(p.facilities))for(const cb of document.querySelectorAll('[name="facility"]'))cb.checked=p.facilities.includes(cb.value)}catch{}}
 restorePrefs();
 function scoreBar(p){const row=node('span','score-row');row.append(node('span','score',`${p.score}% match`),node('span','coverage',`${p.coverage}% data coverage`));const track=node('span','score-track'),fill=node('span','score-fill');fill.style.width=`${Math.max(0,Math.min(100,p.score))}%`;track.setAttribute('aria-hidden','true');track.append(fill);row.append(track);return row}
+function illustration(artName,extraClass){
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
+  svg.setAttribute('class','art '+extraClass);svg.setAttribute('aria-hidden','true');use.setAttribute('href','#art-'+artName);svg.append(use);return svg;
+}
 function emptyState(root){
   const box=node('div','empty');
+  box.append(illustration(savedOnly&&!savedPlaces.size?'saved':'search','empty-art'));
   box.append(node('p','',savedOnly?'No saved places match. Use Save on any place to keep it here.':'No places match this search and area.'));
   const resetButton=node('button','secondary','Reset all filters');
   resetButton.type='button';resetButton.addEventListener('click',()=>{$('browse').click();$('search').focus()});
@@ -97,7 +102,7 @@ function render(places){
   if(!places.length){emptyState(root);syncMap();return}
   for(const place of places){
     const card=node('button','place-card');card.type='button';
-    const photoSlot=node('span','place-photo','No photo');photoSlot.setAttribute('aria-hidden','true');
+    const photoSlot=illustration(['cup','books','note'][place.id%3],'place-photo');
     const main=node('span','place-main');
     main.append(node('span','place-name',place.name),node('span','area-label',place.area),node('span','place-facts',factText(place)));
     if(ranking&&Number.isFinite(place.score))main.append(scoreBar(place));
@@ -342,7 +347,7 @@ function appendFeedback(placeId, root, signal){
 }
 
 async function openPlace(id){if(detailRequest)detailRequest.abort();const ctrl=new AbortController();detailRequest=ctrl;const dialog=$('detail'),root=$('detail-content');const loading=node('h2','detail-title','Loading…');loading.id='detail-title';root.replaceChildren(loading);if(!dialog.open)dialog.showModal();try{const p=await json('/api/places/'+id,{signal:ctrl.signal});if(ctrl!==detailRequest||!dialog.open)return;const heading=node('h2','detail-title',p.name);heading.id='detail-title';const dl=node('dl','details');const ranked=ranking?current.find(x=>x.id===id):null;for(const [label,value] of [['Estimated price',price(p)],['Cooling',unknown(p.cooling)],['Wi-Fi',unknown(p.wifi)],['Power outlets',unknown(p.outlets)],['Seating',unknown(p.seating)],['Cleanliness',unknown(p.cleanliness)],['Opening hours (WIB)',unknown(p.hours)],['Distance from BINUS (straight-line)',p.campus_distance_km!=null?`${p.campus_distance_km} km (research sheet)`:'Not verified'],['Category',unknown(p.category)],['Public contact',unknown(p.public_contact)]]){const wrap=node('div');wrap.append(node('dt','',label),node('dd','',value));dl.append(wrap)}heading.tabIndex=-1;
-root.replaceChildren(heading,node('p','detail-address',p.address),node('span','tag unknown',p.verification),node('p','detail-photo','No venue photo yet. We only show photos that we have permission to use.'),dl);
+root.replaceChildren(heading,node('p','detail-address',p.address),node('span','tag unknown',p.verification),node('p','detail-photo','No authorized photo of this venue yet. Drawings in StudySpot are illustrations, not pictures of the place.'),dl);
 root.append(node('h3','score-title','Research notes'),node('p','source-note',p.source_note));if(p.raw_observations?.wifi&&!p.wifi)root.append(node('p','source-note',`Original Wi-Fi note (Indonesian): ${p.raw_observations.wifi}`));
 root.append(node('p','detail-meta',`Source: group research sheet · row ${p.source_row} · 21 December 2026. Recheck before visiting.`));
 root.append(node('h3','score-title','Popular Times'),node('p','source-note',p.popularity_research_present?'Historical observations were recorded in the research sheet. Open the original Google profile to check availability and current conditions. No copied hourly chart is embedded.':'No historical chart was recorded for this branch. Google may show more information on the live profile.'));

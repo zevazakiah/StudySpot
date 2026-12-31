@@ -32,6 +32,14 @@ with tempfile.TemporaryDirectory() as tmp:
             page.goto('http://studyspot.test/')
             page.wait_for_selector('.place-card')
             assert page.locator('.place-card').count()==60
+            assert page.locator('.hero-art').is_visible()
+            assert page.locator('.hero-art use').get_attribute('href')=='#art-desk'
+            assert page.locator('.place-photo[aria-hidden=true]').count()==60
+            assert page.evaluate("[...document.querySelectorAll('.art use')].every(el=>document.querySelector(el.getAttribute('href')) instanceof SVGSymbolElement)")
+            page.locator('#saved-toggle').click()
+            assert page.locator('.empty-art use').get_attribute('href')=='#art-saved'
+            page.locator('#saved-toggle').click()
+            assert page.locator('.place-card').count()==60
             assert page.locator('form#preferences').count()==1
             assert page.locator('#preferences #search').count()==1
             assert page.locator('#preferences #area').count()==1
@@ -68,10 +76,11 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator('#search').fill('nonexistent-venue-xyz')
             page.locator('#preferences button[type=submit]').click()
             page.wait_for_selector('.empty')
+            assert page.locator('.empty-art use').get_attribute('href')=='#art-search'
             page.locator('#map-view').click()
             assert page.locator('#map-empty').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
             assert not errors,errors
-            print(f'{width}px: passed single filter form, search/ranking, map selection (external iframe stubbed), place details, hidden reasons, theme, reset, empty map, overflow, no JS errors')
+            print(f'{width}px: passed single filter form, search/ranking, map selection (external iframe stubbed), place details, hidden reasons, theme, reset, illustrated empty states, overflow, no JS errors')
             page.close()
         browser.close()
