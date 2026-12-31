@@ -78,6 +78,8 @@ function illustration(artName,extraClass){
 // Curated public-display assets are deliberately separate from the research and AI dataset.
 // Verify the branch name as well as the stable ID before showing an actual photo.
 const venuePhotos=Object.freeze({
+  20:Object.freeze({"name": "Kopi Nako Palmerah", "url": "https://kanmagroup.id/media/thumb/outlet-images/WTZfnLFsh3WE8TdNeKreA4_size_500_webp.webp", "alt": "Eksterior Kopi Nako Palmerah dari direktori outlet resmi Kanma Group", "credit": "Foto eksterior: Kanma Group / Kopi Nako", "source": "https://kanmagroup.id/brands/kopi-nako/outlets"}),
+  37:Object.freeze({"name": "Kopitagram • Tomang", "url": "https://kopitagram.com/wp-content/uploads/2021/07/pic-tomang.jpg", "alt": "Eksterior Kopitagram Tomang di Jalan Kasturi No. 22", "credit": "Foto eksterior: Kopitagram, situs resmi", "source": "https://kopitagram.com/"}),
   56:Object.freeze({name:'Temu Kamu • Kebon Jeruk',url:'https://ecatalogaset.bulog.co.id/storage/images/galleries/YyIXGqtJqWsufsfRoO1QI1NpstuRGVfiBAZ150Zg.jpg',alt:'Temu Kamu Coffee & Eatery cabang Kebon Jeruk, dari galeri Perum BULOG',credit:'Foto: galeri Perum BULOG',source:'https://ecatalogaset.bulog.co.id/galleries/temu-kamu-coffee-eatery-kebon-jeruk-pos-pengumben'}),
   1:Object.freeze({name:'WARJON • Kemanggisan',file:'warjon-cover.webp',
     alt:'Wooden bench seating and table inside WARJON Kemanggisan',
