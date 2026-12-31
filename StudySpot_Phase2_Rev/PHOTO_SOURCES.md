@@ -72,3 +72,7 @@ The listed source pages show a photo or photo gallery associated with the named 
 | 57 | Arancia Cafe • Benhil | [Photo gallery on Restaurant Guru](https://restaurantguru.com/Arancia-Cafe-Jakarta-Jakarta) |
 | 58 | ARAH Coffee • Tomang | [Photo gallery on Restaurant Guru](https://restaurantguru.com/ARAH-Coffee-Tomang-West-Jakarta) |
 | 59 | Hang Tuah • S. Parman | [Photo on EatOut](https://eatout.id/tempat/hang-tuah-s-parman-grogol) |
+
+## Additional official remote image
+
+Venue 56, Temu Kamu Kebon Jeruk: the thumbnail is loaded from the branch-specific Perum BULOG gallery listed above, with a visible source link in details. It is externally hosted, not a locally licensed asset or an occupancy feed. A loading failure restores the illustration. No Google billing enabled.
