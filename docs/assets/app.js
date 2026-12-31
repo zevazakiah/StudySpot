@@ -78,6 +78,7 @@ function illustration(artName,extraClass){
 // Curated public-display assets are deliberately separate from the research and AI dataset.
 // Verify the branch name as well as the stable ID before showing an actual photo.
 const venuePhotos=Object.freeze({
+  56:Object.freeze({name:'Temu Kamu • Kebon Jeruk',url:'https://ecatalogaset.bulog.co.id/storage/images/galleries/YyIXGqtJqWsufsfRoO1QI1NpstuRGVfiBAZ150Zg.jpg',alt:'Temu Kamu Coffee & Eatery cabang Kebon Jeruk, dari galeri Perum BULOG',credit:'Foto: galeri Perum BULOG',source:'https://ecatalogaset.bulog.co.id/galleries/temu-kamu-coffee-eatery-kebon-jeruk-pos-pengumben'}),
   1:Object.freeze({name:'WARJON • Kemanggisan',file:'warjon-cover.webp',
     alt:'Wooden bench seating and table inside WARJON Kemanggisan',
     credit:'Photo: StudySpot research team · cropped for privacy'}),
@@ -145,7 +146,7 @@ const venuePhotoLinks=Object.freeze({
   59:Object.freeze({"name": "Hang Tuah • S. Parman", "url": "https://eatout.id/tempat/hang-tuah-s-parman-grogol", "label": "Photo on EatOut"})
 });
 function mediaFor(place,collection){const entry=collection[place.id];return entry?.name===place.name?entry:null}
-function photoUrl(media){return new URL('assets/venue-photos/'+media.file,document.baseURI).href}
+function photoUrl(media){if(media.url)return media.url;return new URL('assets/venue-photos/'+media.file,document.baseURI).href}
 function placeThumbnail(place){
   const fallback=()=>illustration(['cup','books','note'][place.id%3],'place-photo');
   const media=mediaFor(place,venuePhotos);if(!media)return fallback();
@@ -163,6 +164,7 @@ function venuePhoto(place){
     img.addEventListener('error',()=>figure.replaceWith(unavailable()),{once:true});
     img.src=photoUrl(media);
     const caption=node('figcaption','source-note',media.credit+(media.context?' · Not the library interior.':' · Historical photo, not live availability.'));
+    if(media.source&&!media.license)caption.append(document.createTextNode(' · '),safeLink(media.source,'Sumber foto'));
     if(media.source&&media.license){caption.append(document.createTextNode(' · '),safeLink(media.source,'Original photo ↗'),document.createTextNode(' · '),safeLink(media.license,media.licenseLabel));}
     figure.append(img,caption);section.append(figure);
   }else section.append(unavailable());
@@ -215,7 +217,9 @@ function render(places){
     compareButton.disabled=!isPicked&&compareIds.size>=3;
     saveButton.dataset.key='s'+place.id;compareButton.dataset.key='c'+place.id;
     const wrap=node('article','place-wrap'),actions=node('div','place-actions');
-    actions.append(saveButton,compareButton);wrap.append(card,actions);root.append(wrap);
+    actions.append(saveButton,compareButton);
+    const gallery=mediaFor(place,venuePhotoLinks);
+    actions.append(safeLink(gallery?gallery.url:(place.profile_url||place.maps_url),'Lihat foto','gallery-action'));wrap.append(card,actions);root.append(wrap);
   }
   if(focusKey)(root.querySelector(`[data-key="${focusKey}"]`)||$('saved-toggle')).focus();
   syncMap();
