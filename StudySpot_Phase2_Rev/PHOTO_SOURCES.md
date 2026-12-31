@@ -85,3 +85,18 @@ Venue 56, Temu Kamu Kebon Jeruk: the thumbnail is loaded from the branch-specifi
 | 37 | Kopitagram Tomang | https://kopitagram.com/ | Official page labels image pic-tomang and gives Jalan Kasturi No.22, matching the catalog. Exterior photograph visually inspected. |
 
 Both images are referenced from their original official hosts, with source credit in venue details. No open license or independent permission is asserted; attribution does not establish a license. They are not copied into repository assets, used as training data, or represented as live conditions. Remote images can disappear or be blocked; the existing image-error fallback remains. Fore Greenville social-feed images were excluded because the branch page contains posts about other outlets.
+
+
+## Photo coverage follow-up — 31 December 2026
+
+The public gallery links now cover **59 of 60** venue records, and all **60 of 60** have a Google Maps profile link for user-initiated photo viewing. Google Maps photos are **not downloaded, scraped, or rehosted**. Current **inline image** entries total **six**, including the official Lokale Kemanggisan branch image. The remaining entries use genuine venue-specific photo source links plus honest illustrations until a licensed or explicitly permitted branch photograph is available. Some third-party galleries can change, go offline or contain product photos; no claim of full photo verification is made.
+
+| ID | Branch | Additional verified source | Treatment |
+|---|---|---|---|
+| 12 | Kemala Coffee | https://eatout.id/tempat/kemala-slipi-palmerah | Branch-matched gallery link only; original photos remain on source site. |
+| 15 | Lokale Coffee Kemanggisan | https://lokale.coffee/outlet/ | Official site shows a specifically labeled Kemanggisan outlet photograph and matching Jl. Kemanggisan Raya No.26D address. Inline image is **remotely hosted** by the official website. No redistribution license claimed. |
+| 16 | K3MART Palmerah | https://hypelist.com/public/hypelist/grub-and-chug-55fb12a1?item=b3c820eb-f059-4b94-8dc0-e5e40407e4ee | Exact branch and Jl. Bang Pitung No.396 are named in listing with picture, but the user's browser should verify that photo shows the correct shop; link only. |
+| 21 | Fore Coffee Kemanggisan | https://fore.coffee/store/ | **Address discrepancy:** StudySpot research sheet lists Jl. Rawa Belong No.15, while Fore's official store directory lists No.50a. No branch photograph was assigned to avoid showing the wrong outlet. Google Maps profile link still available. Dataset needs manual verification before changing its address. |
+| 60 | Flash Coffee Greenville | https://eatout.id/tempat/flash-coffee-greenville-tanjung-duren | Branch gallery source matches Jl. Green Ville Raya No.8; official brand outlet directory also confirms location: https://flash-coffee.com/locations/ . Source link only. |
+
+**Licensing caveat:** Attribution alone does not convey permission to copy, adapt, or hotlink arbitrary third-party images. The public website should comply with the terms of each linked image host; image request failures fall back to local illustrations. A truly photo-filled all-60 thumbnail grid requires permissions or a licensed photo/API integration, not just source URLs.
