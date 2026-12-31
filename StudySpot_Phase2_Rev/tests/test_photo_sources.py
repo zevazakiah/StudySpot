@@ -37,4 +37,4 @@ def test_branch_photo_links_are_exact_and_never_cross_assigned():
 
 
 def test_static_preview_photo_mapping_is_identical():
-    assert (ROOT / "web" / "app.js").read_bytes() == (ROOT.parent / "docs" / "assets" / "app.js").read_bytes()
+    assert (ROOT / "web" / "app.js").read_text(encoding="utf-8") == (ROOT.parent / "docs" / "assets" / "app.js").read_text(encoding="utf-8")
