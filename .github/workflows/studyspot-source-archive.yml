@@ -1,0 +1,33 @@
+name: Download complete StudySpot source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/studyspot-source-archive.yml'
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout current source
+        uses: actions/checkout@v4
+      - name: Remove non-source runtime files
+        run: |
+          find . -name '__pycache__' -type d -prune -exec rm -rf {} +
+          find . -name '.pytest_cache' -type d -prune -exec rm -rf {} +
+          find . -name '*.sqlite3' -type f -delete
+      - name: Upload complete source folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: StudySpot-Full-Source
+          path: |
+            README.md
+            run-studyspot.bat
+            StudySpot_Phase2_Rev/
+            docs/
+            render.yaml
+            .github/workflows/studyspot-ci.yml
+          if-no-files-found: error
+          retention-days: 30
