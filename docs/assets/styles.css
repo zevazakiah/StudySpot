@@ -82,3 +82,9 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);bor
 .compare-table tr.differs td{background:color-mix(in srgb,var(--mark) 26%,transparent)}
 @media(min-width:900px){.discovery{display:grid;grid-template-columns:270px minmax(0,1fr);gap:var(--s6);align-items:start}.pref-grid{grid-template-columns:1fr}.section-heading{margin-top:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Verified venue photography keeps illustration dimensions and avoids layout shifts. */
+.venue-thumbnail{display:block;object-fit:cover;object-position:center}
+.venue-photo{margin:var(--s4) 0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.venue-cover{display:block;width:100%;max-height:360px;object-fit:contain;background:var(--wash)}
+.venue-photo figcaption{padding:var(--s2) var(--s3);margin:0;color:var(--muted)}

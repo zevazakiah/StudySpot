@@ -35,6 +35,15 @@ with tempfile.TemporaryDirectory() as tmp:
             assert page.locator('.hero-art').is_visible()
             assert page.locator('.hero-art use').get_attribute('href')=='#art-desk'
             assert page.locator('.place-photo[aria-hidden=true]').count()==60
+            page.locator('#search').fill('WARJON')
+            page.wait_for_selector('.venue-thumbnail')
+            assert page.locator('.venue-thumbnail').evaluate("(img)=>img.complete && img.naturalWidth>0") or page.locator('.venue-thumbnail').evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
+            page.locator('.place-card').first.click()
+            assert 'StudySpot research team' in page.locator('.venue-photo figcaption').inner_text()
+            assert page.locator('.venue-cover').evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
+            page.locator('#close').click()
+            page.locator('#search').fill('')
+            assert page.locator('.place-card').count()==60
             assert page.evaluate("[...document.querySelectorAll('.art use')].every(el=>document.querySelector(el.getAttribute('href')) instanceof SVGSymbolElement)")
             page.locator('#saved-toggle').click()
             assert page.locator('.empty-art use').get_attribute('href')=='#art-saved'

@@ -75,6 +75,33 @@ function illustration(artName,extraClass){
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
   svg.setAttribute('class','art '+extraClass);svg.setAttribute('aria-hidden','true');use.setAttribute('href','#art-'+artName);svg.append(use);return svg;
 }
+// Curated public-display assets are deliberately separate from the research and AI dataset.
+// Verify the branch name as well as the stable ID before showing an actual photo.
+const venuePhotos=Object.freeze({
+  1:Object.freeze({name:'WARJON • Kemanggisan',file:'warjon-cover.webp',
+    alt:'Wooden bench seating and table inside WARJON Kemanggisan',
+    credit:'Photo: StudySpot research team · cropped for privacy'})
+});
+const venuePhotoLinks=Object.freeze({
+  19:Object.freeze({name:'Library BINUS • Anggrek',url:'https://support.binus.ac.id/760-1311367',label:'Official BINUS library virtual tour ↗'})
+});
+function mediaFor(place,collection){const entry=collection[place.id];return entry?.name===place.name?entry:null}
+function photoUrl(media){return new URL('assets/venue-photos/'+media.file,document.baseURI).href}
+function placeThumbnail(place){
+  const fallback=()=>illustration(['cup','books','note'][place.id%3],'place-photo');
+  const media=mediaFor(place,venuePhotos);if(!media)return fallback();
+  const img=node('img','place-photo venue-thumbnail');img.alt='';img.loading='lazy';img.decoding='async';
+  img.setAttribute('aria-hidden','true');img.addEventListener('error',()=>img.replaceWith(fallback()),{once:true});
+  img.src=photoUrl(media);return img;
+}
+function venuePhoto(place){
+  const unavailable=()=>node('p','detail-photo','No authorized photo of this venue yet. Drawings in StudySpot are illustrations, not pictures of the place.');
+  const media=mediaFor(place,venuePhotos);if(!media)return unavailable();
+  const figure=node('figure','venue-photo');const img=node('img','venue-cover');
+  img.alt=media.alt;img.decoding='async';
+  img.addEventListener('error',()=>figure.replaceWith(unavailable()),{once:true});
+  img.src=photoUrl(media);figure.append(img,node('figcaption','source-note',media.credit+' · Historical photo, not live availability.'));return figure;
+}
 function emptyState(root){
   const box=node('div','empty');
   box.append(illustration(savedOnly&&!savedPlaces.size?'saved':'search','empty-art'));
@@ -102,7 +129,7 @@ function render(places){
   if(!places.length){emptyState(root);syncMap();return}
   for(const place of places){
     const card=node('button','place-card');card.type='button';
-    const photoSlot=illustration(['cup','books','note'][place.id%3],'place-photo');
+    const photoSlot=placeThumbnail(place);
     const main=node('span','place-main');
     main.append(node('span','place-name',place.name),node('span','area-label',place.area),node('span','place-facts',factText(place)));
     if(ranking&&Number.isFinite(place.score))main.append(scoreBar(place));
@@ -347,11 +374,11 @@ function appendFeedback(placeId, root, signal){
 }
 
 async function openPlace(id){if(detailRequest)detailRequest.abort();const ctrl=new AbortController();detailRequest=ctrl;const dialog=$('detail'),root=$('detail-content');const loading=node('h2','detail-title','Loading…');loading.id='detail-title';root.replaceChildren(loading);if(!dialog.open)dialog.showModal();try{const p=await json('/api/places/'+id,{signal:ctrl.signal});if(ctrl!==detailRequest||!dialog.open)return;const heading=node('h2','detail-title',p.name);heading.id='detail-title';const dl=node('dl','details');const ranked=ranking?current.find(x=>x.id===id):null;for(const [label,value] of [['Estimated price',price(p)],['Cooling',unknown(p.cooling)],['Wi-Fi',unknown(p.wifi)],['Power outlets',unknown(p.outlets)],['Seating',unknown(p.seating)],['Cleanliness',unknown(p.cleanliness)],['Opening hours (WIB)',unknown(p.hours)],['Distance from BINUS (straight-line)',p.campus_distance_km!=null?`${p.campus_distance_km} km (research sheet)`:'Not verified'],['Category',unknown(p.category)],['Public contact',unknown(p.public_contact)]]){const wrap=node('div');wrap.append(node('dt','',label),node('dd','',value));dl.append(wrap)}heading.tabIndex=-1;
-root.replaceChildren(heading,node('p','detail-address',p.address),node('span','tag unknown',p.verification),node('p','detail-photo','No authorized photo of this venue yet. Drawings in StudySpot are illustrations, not pictures of the place.'),dl);
+root.replaceChildren(heading,node('p','detail-address',p.address),node('span','tag unknown',p.verification),venuePhoto(p),dl);
 root.append(node('h3','score-title','Research notes'),node('p','source-note',p.source_note));if(p.raw_observations?.wifi&&!p.wifi)root.append(node('p','source-note',`Original Wi-Fi note (Indonesian): ${p.raw_observations.wifi}`));
 root.append(node('p','detail-meta',`Source: group research sheet · row ${p.source_row} · 21 December 2026. Recheck before visiting.`));
 root.append(node('h3','score-title','Popular Times'),node('p','source-note',p.popularity_research_present?'Historical observations were recorded in the research sheet. Open the original Google profile to check availability and current conditions. No copied hourly chart is embedded.':'No historical chart was recorded for this branch. Google may show more information on the live profile.'));
-const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'Check Google profile / Popular Times ↗'),safeLink(p.source_url,'Open comparison source ↗'));root.append(external);
+const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'See venue photos / Popular Times on Google ↗'),safeLink(p.source_url,'Open comparison source ↗'));const tour=mediaFor(p,venuePhotoLinks);if(tour)external.append(safeLink(tour.url,tour.label));root.append(external);
 if(staticPreview)return;
 appendOccupancy(id,root,ctrl.signal);
 appendPretrainedAnalysis(root,ctrl.signal);

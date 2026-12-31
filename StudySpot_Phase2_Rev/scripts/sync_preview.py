@@ -18,6 +18,18 @@ def buildPreview():
             docsDir / "assets" / "styles.css": (webDir / "styles.css").read_text(encoding="utf-8")}
 
 
+def buildPreviewPhotos():
+    """The dedicated venue-photos folder contains only cleared public-display assets."""
+    source = webDir / "venue-photos"
+    target = docsDir / "assets" / "venue-photos"
+    return {target / photo.name: photo.read_bytes()
+            for photo in sorted(source.glob("*.webp"))}
+
+
 if __name__ == "__main__":
     for target, content in buildPreview().items():
         target.write_text(content, encoding="utf-8", newline="\n")
+
+    for target, content in buildPreviewPhotos().items():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
