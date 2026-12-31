@@ -6,23 +6,128 @@ const price=p=>p.price_min==null||p.price_max==null?'Price not verified':p.price
 function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function storageGet(key){try{return localStorage.getItem(key)}catch{return null}}
 function storageSet(key,value){try{localStorage.setItem(key,value)}catch{}}
-function theme(mode){document.documentElement.dataset.theme=mode;$('theme').setAttribute('aria-label',`Switch to ${mode==='dark'?'light':'dark'} theme`);document.querySelector('meta[name="theme-color"]').content=mode==='dark'?'#18231f':'#f6f5ef';storageSet('studyspot-theme',mode)}
+function theme(mode){document.documentElement.dataset.theme=mode;$('theme').setAttribute('aria-label',`Switch to ${mode==='dark'?'light':'dark'} theme`);document.querySelector('meta[name="theme-color"]').content=mode==='dark'?'#141f1a':'#f1f2ea';storageSet('studyspot-theme',mode)}
 theme(storageGet('studyspot-theme')==='dark'?'dark':'light');
 $('theme').addEventListener('click',()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 let request=null,detailRequest=null,allPlaces=[],current=[],ranking=false,view='list',filtered=[],mapSelected=null,mapUrl='',appliedQuery='',appliedArea='';
-async function json(url,options={}){return StudySpotPreview.json(url,options)}
+const savedKey='studyspot-favorites-v1';
+function readSaved(){try{const arr=JSON.parse(storageGet(savedKey)||'[]');return new Set(Array.isArray(arr)?arr.filter(x=>Number.isSafeInteger(x)&&x>0):[])}catch{return new Set()}}
+const savedPlaces=readSaved();
+const compareIds=new Set();
+let savedOnly=false;
+function refreshUtilities(){
+  $('saved-toggle').textContent=(savedOnly?'Showing saved':'Saved places')+' ('+savedPlaces.size+')';
+  $('saved-toggle').setAttribute('aria-pressed',String(savedOnly));
+  $('compare-count').textContent=compareIds.size+'/3 selected'+(compareIds.size===1?'. Pick one more.':'');
+  $('tray').hidden=compareIds.size===0;
+  $('compare-open').disabled=compareIds.size<2;
+  $('compare-clear').disabled=compareIds.size===0;
+}
+function toggleSaved(id){
+  if(savedPlaces.has(id))savedPlaces.delete(id);else savedPlaces.add(id);
+  storageSet(savedKey,JSON.stringify([...savedPlaces]));
+  refreshUtilities();filter();
+}
+function toggleCompare(id){
+  if(compareIds.has(id))compareIds.delete(id);
+  else if(compareIds.size<3)compareIds.add(id);
+  else { $('compare-count').textContent='Maximum 3 places. Clear a selection first.';return }
+  refreshUtilities();filter();
+}
+function compareDialog(){
+  const root=$('compare-content');
+  const places=[...compareIds].map(id=>allPlaces.find(p=>p.id===id)).filter(Boolean);
+  root.replaceChildren();
+  if(places.length<2)return;
+  const table=node('table','compare-table');
+  const head=node('thead'),hrow=node('tr');
+  hrow.append(node('th','', 'Feature'));
+  for(const p of places){const h=node('th','',p.name);h.scope='col';hrow.append(h)}
+  head.append(hrow);table.append(head);
+  const body=node('tbody');
+  const fields=[
+    ['Area',p=>p.area],['Reported price',p=>price(p)],['Campus distance',p=>p.campus_distance_km==null?'Not verified':p.campus_distance_km+' km (straight-line)'],
+    ['Wi-Fi',p=>unknown(p.wifi)],['Power outlets',p=>unknown(p.outlets)],
+    ['Cooling',p=>unknown(p.cooling)],['Seating',p=>unknown(p.seating)],
+    ['Opening hours',p=>unknown(p.hours)],['Source',p=>'Research sheet row '+p.source_row]
+  ];
+  for(const [label,fn] of fields){
+    const r=node('tr'),h=node('th','',label);h.scope='row';r.append(h);
+    for(const p of places)r.append(node('td','',fn(p)));
+    if(new Set(places.map(fn)).size>1)r.className='differs';body.append(r);
+  }
+  table.append(body);
+  const scroller=node('div','compare-scroll');scroller.tabIndex=0;scroller.setAttribute('aria-label','Scrollable comparison table');scroller.append(table);root.append(scroller);
+  $('compare-dialog').showModal();
+}
+$('saved-toggle').addEventListener('click',()=>{savedOnly=!savedOnly;refreshUtilities();filter()});
+$('compare-clear').addEventListener('click',()=>{compareIds.clear();refreshUtilities();filter();$('saved-toggle').focus()});
+$('compare-open').addEventListener('click',compareDialog);
+$('compare-close').addEventListener('click',()=>$('compare-dialog').close());
+refreshUtilities();
+const staticPreview=typeof StudySpotPreview!=='undefined';
+async function json(url,options={}){if(staticPreview)return StudySpotPreview.json(url,options);const r=await fetch(url,{...options,cache:'no-store'});if(!r.ok)throw Error('Request failed');return r.json()}
 function readPrefs(){return {budget:Number($('budget').value),radius:Number($('radius').value),mode:$('mode').value,seating:$('seating').value,facilities:[...document.querySelectorAll('[name="facility"]:checked')].map(x=>x.value)}}
 function restorePrefs(){try{const p=JSON.parse(storageGet('studyspot-preferences-v2'));if(!p)return;if(Number.isInteger(p.budget)&&p.budget>=0&&p.budget<=2000000)$('budget').value=p.budget;for(const k of ['radius','mode','seating']){if([...$(k).options].some(x=>x.value===String(p[k])))$(k).value=p[k]}if(Array.isArray(p.facilities))for(const cb of document.querySelectorAll('[name="facility"]'))cb.checked=p.facilities.includes(cb.value)}catch{}}
 restorePrefs();
 function scoreBar(p){const row=node('span','score-row');row.append(node('span','score',`${p.score}% match`),node('span','coverage',`${p.coverage}% data coverage`));const track=node('span','score-track'),fill=node('span','score-fill');fill.style.width=`${Math.max(0,Math.min(100,p.score))}%`;track.setAttribute('aria-hidden','true');track.append(fill);row.append(track);return row}
-function render(places){filtered=places;const root=$('places');root.replaceChildren();$('count').textContent=`${places.length} ${places.length===1?'place':'places'}`;$('discover-title').textContent=ranking?'Recommended study spaces':'Study spaces';if(!places.length){root.append(node('p','empty','No matching places. Try another search or area.'));syncMap();return}for(const p of places){const card=node('button','place-card');card.type='button';const top=node('span','card-top');top.append(node('span','area-label',p.area),node('span','arrow','↗'));top.lastChild.setAttribute('aria-hidden','true');const bottom=node('span','card-bottom');bottom.append(node('span','tag',price(p)),node('span','tag unknown',p.verification));card.append(top,node('span','place-name',p.name),node('span','place-address',p.address));if(ranking&&Number.isFinite(p.score))card.append(scoreBar(p));card.append(bottom);card.addEventListener('click',()=>openPlace(p.id));root.append(card)}syncMap()}
-function filter(){const q=appliedQuery,area=appliedArea;render(current.filter(p=>(!area||p.area===area)&&[p.name,p.address,p.area].some(s=>s.toLocaleLowerCase().includes(q))))}
-async function load(){if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');try{const d=await json('/api/places',{signal:ctrl.signal});if(ctrl!==request)return;allPlaces=d.places;current=allPlaces;ranking=false;$('area').replaceChildren(new Option('All areas',''));for(const area of [...new Set(allPlaces.map(p=>p.area))].sort())$('area').append(new Option(area,area));filter()}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('error').textContent='Unable to load the database. Check the connection and reload.';$('error').hidden=false;$('count').textContent='Unavailable'}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
+function emptyState(root){
+  const box=node('div','empty');
+  box.append(node('p','',savedOnly?'No saved places match. Use Save on any place to keep it here.':'No places match this search and area.'));
+  const resetButton=node('button','secondary','Reset all filters');
+  resetButton.type='button';resetButton.addEventListener('click',()=>{$('browse').click();$('search').focus()});
+  box.append(resetButton);root.append(box);
+}
+function factText(place){
+  const facts=[place.wifi?'Wi-Fi: '+place.wifi:'Wi-Fi not verified',place.outlets?'Outlets: '+place.outlets:'Outlets not verified'];
+  if(place.cooling)facts.push(place.cooling);
+  return facts.join(', ');
+}
+function toggleButton(cls,label,pressed,name,onToggle){
+  const button=node('button',cls,label);button.type='button';
+  button.setAttribute('aria-pressed',String(pressed));button.setAttribute('aria-label',name);
+  button.addEventListener('click',onToggle);return button;
+}
+function render(places){
+  filtered=places;const root=$('places');
+  const focusKey=document.activeElement?.dataset?.key;
+  root.replaceChildren();
+  $('count').textContent=`${places.length} ${places.length===1?'place':'places'}`;
+  $('discover-title').textContent=ranking?'Best matches':'Study spaces';
+  if(!places.length){emptyState(root);syncMap();return}
+  for(const place of places){
+    const card=node('button','place-card');card.type='button';
+    const photoSlot=node('span','place-photo','No photo');photoSlot.setAttribute('aria-hidden','true');
+    const main=node('span','place-main');
+    main.append(node('span','place-name',place.name),node('span','area-label',place.area),node('span','place-facts',factText(place)));
+    if(ranking&&Number.isFinite(place.score))main.append(scoreBar(place));
+    const figures=node('span','place-figures');
+    figures.append(node('span','place-price',price(place)),node('span','place-distance',place.campus_distance_km==null?'Distance not verified':place.campus_distance_km+' km from campus'));
+    card.append(photoSlot,main,figures);card.addEventListener('click',()=>openPlace(place.id));
+    const isSaved=savedPlaces.has(place.id),isPicked=compareIds.has(place.id);
+    const saveButton=toggleButton('action-save',isSaved?'♥ Saved':'♡ Save',isSaved,(isSaved?'Remove saved place ':'Save place ')+place.name,()=>toggleSaved(place.id));
+    const compareButton=toggleButton('action-compare',isPicked?'✓ Comparing':'＋ Compare',isPicked,(isPicked?'Remove from comparison ':'Add to comparison ')+place.name,()=>toggleCompare(place.id));
+    compareButton.disabled=!isPicked&&compareIds.size>=3;
+    saveButton.dataset.key='s'+place.id;compareButton.dataset.key='c'+place.id;
+    const wrap=node('article','place-wrap'),actions=node('div','place-actions');
+    actions.append(saveButton,compareButton);wrap.append(card,actions);root.append(wrap);
+  }
+  if(focusKey)(root.querySelector(`[data-key="${focusKey}"]`)||$('saved-toggle')).focus();
+  syncMap();
+}
+function filter(){const q=appliedQuery,area=appliedArea;render(current.filter(p=>(!savedOnly||savedPlaces.has(p.id))&&(!area||p.area===area)&&[p.name,p.address,p.area].some(s=>s.toLocaleLowerCase().includes(q))))}
+async function load(){if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');try{const d=await json('/api/places',{signal:ctrl.signal});if(ctrl!==request)return;allPlaces=d.places;current=allPlaces;ranking=false;$('area').replaceChildren(new Option('All areas',''));for(const area of [...new Set(allPlaces.map(p=>p.area))].sort())$('area').append(new Option(area,area));filter();
+const direct=Number(new URLSearchParams(window.location.search).get('place'));
+if(Number.isSafeInteger(direct)&&direct>0&&allPlaces.some(p=>p.id===direct))openPlace(direct);
+}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('places').replaceChildren();const retryButton=node('button','secondary','Try again');retryButton.type='button';retryButton.addEventListener('click',load);$('error').replaceChildren('Could not load study places. Check your connection. ',retryButton);$('error').hidden=false;$('count').textContent='Unavailable'}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
 async function recommend(e){e.preventDefault();if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');const p=readPrefs(),q=$('search').value.trim().toLocaleLowerCase(),area=$('area').value;try{const d=await json('/api/recommendations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:ctrl.signal});if(ctrl!==request)return;current=d.places;ranking=true;
  $('result-note').textContent='Ranked using sourced straight-line distances from BINUS Anggrek (not road distance).'+(p.mode!=='any'?' Study-mode suitability is not yet measured.':'');
  appliedQuery=q;appliedArea=area;storageSet('studyspot-preferences-v2',JSON.stringify(p));filter();$('result-note').scrollIntoView({block:'nearest'})}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('error').textContent='Could not calculate recommendations. Please try again.';$('error').hidden=false}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
 $('preferences').addEventListener('submit',recommend);
-$('browse').addEventListener('click',()=>{if(request)request.abort();$('preferences').reset();$('search').value='';$('area').value='';appliedQuery='';appliedArea='';storageSet('studyspot-preferences-v2',JSON.stringify(readPrefs()));$('error').hidden=true;if(!allPlaces.length){load();return}current=allPlaces;ranking=false;$('result-note').textContent='Research candidates · Recheck reported details before visiting.';$('places').setAttribute('aria-busy','false');filter()});
+// Search and area are discovery filters; apply them immediately without retraining or resending recommendation requests.
+$('search').addEventListener('input',()=>{appliedQuery=$('search').value.trim().toLocaleLowerCase();filter()});
+$('area').addEventListener('change',()=>{appliedArea=$('area').value;filter()});
+$('browse').addEventListener('click',()=>{savedOnly=false;refreshUtilities();if(request)request.abort();$('preferences').reset();$('search').value='';$('area').value='';appliedQuery='';appliedArea='';storageSet('studyspot-preferences-v2',JSON.stringify(readPrefs()));$('error').hidden=true;if(!allPlaces.length){load();return}current=allPlaces;ranking=false;$('result-note').textContent='Research candidates · Recheck reported details before visiting.';$('places').setAttribute('aria-busy','false');filter()});
 function showView(next){view=next;$('list-view').setAttribute('aria-pressed',String(next==='list'));$('map-view').setAttribute('aria-pressed',String(next==='map'));$('places').hidden=next!=='list';$('map-panel').hidden=next!=='map';if(next==='map')syncMap()}
 $('list-view').addEventListener('click',()=>showView('list'));
 $('map-view').addEventListener('click',()=>showView('map'));
@@ -48,11 +153,235 @@ function updateMap(){
 $('map-place').addEventListener('change',()=>{mapSelected=Number($('map-place').value);updateMap()});
 $('map-details').addEventListener('click',()=>{if(mapSelected!==null)openPlace(mapSelected)});
 function safeLink(url,label,cls='external-link'){const a=node('a',cls,label);try{const u=new URL(url);if(u.protocol!=='https:')throw Error();a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}catch{a.removeAttribute('href');a.textContent='Link unavailable'}return a}
-async function openPlace(id){if(detailRequest)detailRequest.abort();const ctrl=new AbortController();detailRequest=ctrl;const dialog=$('detail'),root=$('detail-content');const loading=node('h2','detail-title','Loading…');loading.id='detail-title';root.replaceChildren(loading);if(!dialog.open)dialog.showModal();try{const p=await json('/api/places/'+id,{signal:ctrl.signal});if(ctrl!==detailRequest||!dialog.open)return;const heading=node('h2','detail-title',p.name);heading.id='detail-title';const dl=node('dl','details');const ranked=ranking?current.find(x=>x.id===id):null;for(const [label,value] of [['Estimated price',price(p)],['Cooling',unknown(p.cooling)],['Wi-Fi',unknown(p.wifi)],['Power outlets',unknown(p.outlets)],['Seating',unknown(p.seating)],['Cleanliness',unknown(p.cleanliness)],['Opening hours (WIB)',unknown(p.hours)],['Distance from BINUS (straight-line)',p.campus_distance_km!=null?`${p.campus_distance_km} km (research sheet)`:'Not verified'],['Category',unknown(p.category)],['Public contact',unknown(p.public_contact)]]){const wrap=node('div');wrap.append(node('dt','',label),node('dd','',value));dl.append(wrap)}root.replaceChildren(heading,node('p','detail-address',p.address),node('span','tag unknown',p.verification),dl);
+function appendOccupancy(placeId,root,signal){
+  const section=node('section','occupancy-panel');
+  section.setAttribute('aria-label','Experimental table occupancy status');
+  const heading=node('h3','score-title','Table occupancy · experimental');
+  const state=node('p','occupancy-state','Checking whether occupancy data is available…');
+  state.setAttribute('role','status');
+  const context=node('p','source-note','Table-based estimates are not proof that seats are available. No camera feed or photo is displayed.');
+  section.append(heading,state,context);root.append(section);
+  json('/api/places/'+placeId+'/occupancy',{signal}).then(d=>{
+    if(signal.aborted||!section.isConnected)return;
+    if(d.status==='estimate'){
+      state.textContent=d.empty_tables_estimate+' estimated empty table(s) · '+d.occupied_tables_estimate+
+        ' occupied · '+d.uncertain_tables_estimate+' uncertain.';
+      context.textContent='Captured '+new Date(d.captured_at).toLocaleString()+
+        '. Experimental model '+d.model_version+'. Not a reservation or seat guarantee.';
+    }else if(d.status==='stale'){
+      state.textContent='Occupancy estimate is outdated.';
+      context.textContent='Last capture '+new Date(d.captured_at).toLocaleString()+
+        '. There is no current availability estimate.';
+    }else{
+      state.textContent='Occupancy estimate unavailable.';
+      context.textContent='No trained occupancy model or venue camera is connected. StudySpot does not claim any free seats.';
+    }
+  }).catch(e=>{
+    if(e.name!=='AbortError'&&section.isConnected){
+      state.textContent='Occupancy service unavailable.';
+      context.textContent='No reliable table-availability estimate can be shown.';
+    }
+  });
+}
+
+function appendPretrainedAnalysis(root,signal){
+  const section=node('section','pretrained-panel');
+  section.setAttribute('aria-label','Analyze study-space photo or video');
+  section.append(node('h3','score-title','Try existing seat detection AI'));
+  section.append(node('p','source-note','Experimental public pretrained model: Empty Seat / Occupied Seat. This is not a live venue camera and is not validated for StudySpot locations.'));
+  const form=document.createElement('form');form.className='pretrained-form';
+  const label=node('label','media-label','Choose a photo or short MP4 video (max 16 MB)');
+  const file=document.createElement('input');file.type='file';file.name='file';file.accept='image/jpeg,image/png,image/webp,video/mp4';file.required=true;
+  label.append(file);
+  const consentLabel=node('label','media-consent');
+  const consent=document.createElement('input');consent.type='checkbox';consent.required=true;
+  consentLabel.append(consent,document.createTextNode(' I agree to send this media to Roboflow for analysis. I have permission to use the media and understand it may contain identifiable people.'));
+  const submit=node('button','primary','Analyze with pretrained AI');submit.type='submit';
+  const status=node('p','pretrained-result','No media analyzed.');status.setAttribute('role','status');
+  const sub=node('p','source-note','Only provide media you have permission to upload. StudySpot does not save the uploaded photo/video. External processing is subject to the provider\'s privacy terms. No retraining occurs.');
+  form.append(label,consentLabel,submit,status,sub);section.append(form);root.append(section);
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();if(signal.aborted||!form.reportValidity()||!file.files?.length)return;
+    const selected=file.files[0];
+    if(selected.size>16*1024*1024){status.textContent='File exceeds 16 MB. Choose a smaller file.';return}
+    const body=new FormData();body.append('file',selected);body.append('external_processing_consent','true');
+    submit.disabled=true;status.textContent='Analyzing externally. The result may be inaccurate…';
+    try{
+      const response=await fetch('/api/ai/seat-analysis',{method:'POST',body,signal,cache:'no-store'});
+      const payload=await response.json().catch(()=>({}));
+      if(signal.aborted||!section.isConnected)return;
+      if(!response.ok){
+        status.textContent=String(payload.detail||'Pretrained AI is currently unavailable.');
+        return;
+      }
+      status.textContent=payload.empty_seats_estimate+' detected empty seat(s) · '+payload.occupied_seats_estimate+
+        ' detected occupied seat(s) from '+payload.sampled_frames+' sampled frame(s). Experimental estimate only; not a guarantee seats are free.';
+    }catch(err){if(err.name!=='AbortError'&&section.isConnected)status.textContent='Could not analyze this media. Please retry.';}
+    finally{if(!signal.aborted&&section.isConnected)submit.disabled=false}
+  });
+}
+
+function appendFeedback(placeId, root, signal){
+  const section=node('section','feedback-panel');
+  const title=node('h3','score-title','Rate this place');
+  const info=node('p','source-note','Only rate places you have visited. Voluntary pilot feedback; visits are not verified. No name, email or location is requested.');
+  const summary=node('p','feedback-summary','Loading visitor rating summary…');
+  const form=document.createElement('form');
+  form.className='feedback-form';
+  // Static markup only; no source data is inserted as HTML.
+  form.innerHTML=[
+    '<fieldset class="feedback-stars"><legend>Overall suitability for studying (required)</legend>',
+    '<div class="feedback-rating">',
+    ...[1,2,3,4,5].map(n=>'<label><input type="radio" name="rating" value="'+n+'" required> '+n+' ★</label>'),
+    '</div></fieldset>',
+    '<div class="feedback-fields">',
+    '<label>Study mode<select name="study_mode" required><option value="individual">Studying alone</option><option value="group">Group study</option></select></label>',
+    '<label>Wi-Fi experience<select name="wifi" required><option value="not_used">Not used / not checked</option><option value="good">Good</option><option value="fair">Fair</option><option value="poor">Poor</option></select></label>',
+    '<label>Noise level<select name="noise" required><option value="unsure">Not sure</option><option value="quiet">Quiet</option><option value="moderate">Moderate</option><option value="noisy">Noisy</option></select></label>',
+    '<label>Comfort (optional)<select name="comfort"><option value="">Not rated</option>',
+    ...[1,2,3,4,5].map(n=>'<option value="'+n+'">'+n+' / 5</option>'),
+    '</select></label></div>',
+    '<label class="feedback-confirm"><input type="checkbox" name="visited" required> I have personally visited this place.</label>',
+    '<label class="feedback-confirm"><input type="checkbox" name="consent" required> I voluntarily agree to use this rating in StudySpot student research. It is stored on this server for up to 90 days after the last update, and I can withdraw it from this browser.</label>',
+    '<button class="primary feedback-submit" type="submit">Save my feedback</button>',
+    '<button class="secondary feedback-withdraw" type="button">Withdraw my feedback</button>',
+    '<p class="feedback-status" role="status" aria-live="polite"></p>',
+    '<p class="source-note">One rating per browser and venue; submitting again updates it. Feedback is stored on this app server for up to 90 days and can be withdrawn from this browser. Ratings are not yet used to rank places.</p>'
+  ].join('');
+  const status=form.querySelector('.feedback-status');
+  const button=form.querySelector('button[type=submit]');
+  const renderSummary=data=>{
+    if(!section.isConnected||signal.aborted)return;
+    summary.textContent=data.count
+      ? data.count+' browser rating(s) · '+data.average_rating+' / 5 average suitability'+
+        (data.average_comfort==null?'':' · '+data.average_comfort+' / 5 average comfort')+'.'
+      : 'No feedback yet for this place.';
+  };
+  const invitation=new URL(window.location.href);
+  invitation.searchParams.set('place',String(placeId));
+  const share=node('button','secondary','Copy feedback invitation link');
+  share.type='button';
+  share.addEventListener('click',async ()=>{
+    try{
+      if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(invitation.href);
+      status.textContent='Link copied. It works only while this StudySpot server is reachable.';
+    }catch{
+      status.textContent='Invitation link: '+invitation.href;
+    }
+  });
+  section.append(title,info,summary,form,share);
+  root.append(section);
+  json('/api/places/'+placeId+'/feedback',{signal})
+    .then(renderSummary)
+    .catch(e=>{if(e.name!=='AbortError'&&section.isConnected)summary.textContent='Feedback summary unavailable.';});
+  const withdrawButton=form.querySelector('.feedback-withdraw');
+  withdrawButton.addEventListener('click',async ()=>{
+    const visitorId=storageGet('studyspot-feedback-visitor-v1');
+    if(!visitorId){
+      status.textContent='No feedback identifier exists in this browser.';
+      return;
+    }
+    if(signal.aborted)return;
+    withdrawButton.disabled=true;
+    status.textContent='Removing feedback…';
+    try{
+      const response=await json('/api/places/'+placeId+'/feedback',{
+        method:'DELETE',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({visitor_id:visitorId}),signal
+      });
+      if(signal.aborted||!section.isConnected)return;
+      status.textContent=response.deleted?'Your feedback has been removed.':'No existing feedback was found for this browser.';
+      renderSummary(response.summary);
+      if(response.deleted)form.reset();
+    }catch(err){
+      if(err.name!=='AbortError'&&section.isConnected)status.textContent='Unable to remove feedback right now. Try again.';
+    }finally{
+      if(!signal.aborted&&section.isConnected)withdrawButton.disabled=false;
+    }
+  });
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!form.reportValidity()||signal.aborted)return;
+    if(!window.crypto?.randomUUID){
+      status.textContent='A secure browser context is required to save feedback (HTTPS or localhost).';
+      return;
+    }
+    const key='studyspot-feedback-visitor-v1';
+    let visitorId=storageGet(key);
+    if(!visitorId||!/^[0-9a-f-]{36}$/i.test(visitorId)){
+      visitorId=window.crypto.randomUUID();
+      storageSet(key,visitorId);
+    }
+    const fields=new FormData(form);
+    const payload={
+      visitor_id:visitorId,
+      visited:true,
+      consent:fields.get('consent')==='on',
+      rating:Number(fields.get('rating')),
+      comfort:fields.get('comfort')===''?null:Number(fields.get('comfort')),
+      study_mode:String(fields.get('study_mode')),
+      wifi:String(fields.get('wifi')),
+      noise:String(fields.get('noise'))
+    };
+    button.disabled=true;status.textContent='Saving feedback…';
+    try{
+      const saved=await json('/api/places/'+placeId+'/feedback',{
+        method:'PUT',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(payload),signal
+      });
+      if(signal.aborted||!section.isConnected)return;
+      status.textContent=saved.updated_previous?'Your previous feedback was updated.':'Feedback saved. Thank you!';
+      renderSummary(saved.summary);
+    }catch(err){
+      if(err.name!=='AbortError'&&section.isConnected)status.textContent='Could not save feedback. Check the connection and try again.';
+    }finally{
+      if(!signal.aborted&&section.isConnected)button.disabled=false;
+    }
+  });
+}
+
+async function openPlace(id){if(detailRequest)detailRequest.abort();const ctrl=new AbortController();detailRequest=ctrl;const dialog=$('detail'),root=$('detail-content');const loading=node('h2','detail-title','Loading…');loading.id='detail-title';root.replaceChildren(loading);if(!dialog.open)dialog.showModal();try{const p=await json('/api/places/'+id,{signal:ctrl.signal});if(ctrl!==detailRequest||!dialog.open)return;const heading=node('h2','detail-title',p.name);heading.id='detail-title';const dl=node('dl','details');const ranked=ranking?current.find(x=>x.id===id):null;for(const [label,value] of [['Estimated price',price(p)],['Cooling',unknown(p.cooling)],['Wi-Fi',unknown(p.wifi)],['Power outlets',unknown(p.outlets)],['Seating',unknown(p.seating)],['Cleanliness',unknown(p.cleanliness)],['Opening hours (WIB)',unknown(p.hours)],['Distance from BINUS (straight-line)',p.campus_distance_km!=null?`${p.campus_distance_km} km (research sheet)`:'Not verified'],['Category',unknown(p.category)],['Public contact',unknown(p.public_contact)]]){const wrap=node('div');wrap.append(node('dt','',label),node('dd','',value));dl.append(wrap)}heading.tabIndex=-1;
+root.replaceChildren(heading,node('p','detail-address',p.address),node('span','tag unknown',p.verification),node('p','detail-photo','No venue photo yet. We only show photos that we have permission to use.'),dl);
 root.append(node('h3','score-title','Research notes'),node('p','source-note',p.source_note));if(p.raw_observations?.wifi&&!p.wifi)root.append(node('p','source-note',`Original Wi-Fi note (Indonesian): ${p.raw_observations.wifi}`));
-root.append(node('p','detail-meta',`Source: group research sheet · row ${p.source_row} · 17 December 2026. Recheck before visiting.`));
+root.append(node('p','detail-meta',`Source: group research sheet · row ${p.source_row} · 21 December 2026. Recheck before visiting.`));
 root.append(node('h3','score-title','Popular Times'),node('p','source-note',p.popularity_research_present?'Historical observations were recorded in the research sheet. Open the original Google profile to check availability and current conditions. No copied hourly chart is embedded.':'No historical chart was recorded for this branch. Google may show more information on the live profile.'));
-const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'Check Google profile / Popular Times ↗'),safeLink(p.source_url,'Open comparison source ↗'));root.append(external)
+const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'Check Google profile / Popular Times ↗'),safeLink(p.source_url,'Open comparison source ↗'));root.append(external);
+if(staticPreview)return;
+appendOccupancy(id,root,ctrl.signal);
+appendPretrainedAnalysis(root,ctrl.signal);
+appendFeedback(id,root,ctrl.signal);
+try{
+  const ml=await json('/api/ml/similar/'+id+'?limit=3',{signal:ctrl.signal});
+  if(ctrl!==detailRequest||!dialog.open)return;
+  root.append(node('h3','score-title','Discover similar study spaces (unsupervised ML)'));
+  root.append(node('p','source-note',`Segment ${ml.cluster_id}. Similarity uses price, sourced campus distance, facilities and seating; not actual study satisfaction.`));
+  for(const neighbor of ml.similar){
+    const b=node('button','secondary',neighbor.name);
+    b.type='button';
+    b.style.display='block';b.style.margin='0.5rem 0';
+    b.addEventListener('click',async()=>{await openPlace(neighbor.id);$('detail').querySelector('h2.detail-title')?.focus()});
+    root.append(b);
+  }
+}catch(mlError){if(mlError.name!=='AbortError'&&ctrl===detailRequest&&dialog.open)root.append(node('p','source-note','Similar places are unavailable in this preview.'))}
 }catch(e){if(e.name!=='AbortError'&&ctrl===detailRequest){loading.textContent='Place unavailable';root.append(node('p','source-note','Could not load details. Close and try again.'))}}}
 $('close').addEventListener('click',()=>$('detail').close());$('detail').addEventListener('close',()=>detailRequest?.abort());$('detail').addEventListener('click',e=>{if(e.target===$('detail')){const r=$('detail').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('detail').close()}});
-load();if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+
+let mlSummaryLoaded=false;
+$('ml-discovery')?.addEventListener('toggle',async ()=>{
+  if(!$('ml-discovery').open||mlSummaryLoaded)return;
+  const target=$('ml-summary');target.textContent='Loading model evaluation…';
+  try{
+    const report=await json('/api/ml/summary');
+    target.replaceChildren(node('p','source-note',`Fitted on ${report.training_venues} venues · ${report.chosen_k} clusters · silhouette ${report.silhouette_score_internal} (internal-only; not recommendation accuracy).`));
+    for(const c of report.clusters){
+      const line=node('p','source-note',`Segment ${c.cluster_id}: ${c.count} places · median listed midpoint ${c.median_reported_price_rp==null?'unknown':money(c.median_reported_price_rp)} · mean straight-line campus distance ${c.mean_campus_distance_km??'unknown'} km.`);
+      target.append(line);
+    }
+    target.append(node('p','source-note','These are unsupervised similarities from reported features. Noise and group suitability are not measured. No user satisfaction accuracy is available.'));
+    mlSummaryLoaded=true;
+  }catch(e){target.textContent='Model summary unavailable. The weighted recommendation list still works.';}
+});
+load();if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register(staticPreview?'./service-worker.js':'/service-worker.js').catch(()=>{});
+
+if(window.matchMedia('(min-width:900px)').matches)$('more-filters').open=true;

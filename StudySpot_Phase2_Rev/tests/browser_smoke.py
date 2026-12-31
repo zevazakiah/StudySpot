@@ -35,6 +35,7 @@ with tempfile.TemporaryDirectory() as tmp:
             assert page.locator('form#preferences').count()==1
             assert page.locator('#preferences #search').count()==1
             assert page.locator('#preferences #area').count()==1
+            page.evaluate("document.getElementById('more-filters').open=true")
             page.locator('#search').fill('Titik Koma')
             page.locator('#budget').fill('30000')
             page.locator('#preferences button[type=submit]').click()
