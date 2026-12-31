@@ -9,8 +9,9 @@ webDir, docsDir = appRoot / "web", appRoot.parent / "docs"
 def buildPreview():
     page = (webDir / "index.html").read_text(encoding="utf-8")
     page = page.replace('href="/assets/', 'href="./assets/').replace('href="/manifest', 'href="./manifest')
-    page = page.replace('<script src="/assets/app.js" defer></script>',
-                        '<script src="./assets/local-data.js" defer></script>\n<script src="./assets/app.js" defer></script>')
+    page = re.sub(r'<script src="/assets/app\.js(\?[^"]*)?" defer></script>',
+                  lambda m: '<script src="./assets/local-data.js" defer></script>\n'
+                  + f'<script src="./assets/app.js{m.group(1) or ""}" defer></script>', page)
     page = re.sub(r'<details id="ml-discovery".*?</details>\n', "", page, flags=re.S)
     page = page.replace("AoL development build", "AoL browser preview")
     return {docsDir / "index.html": page,
