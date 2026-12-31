@@ -40,9 +40,18 @@ with tempfile.TemporaryDirectory() as tmp:
             assert page.locator('.venue-thumbnail').evaluate("(img)=>img.complete && img.naturalWidth>0") or page.locator('.venue-thumbnail').evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
             page.locator('.place-card').first.click()
             assert 'StudySpot research team' in page.locator('.venue-photo figcaption').inner_text()
+            assert page.locator('.photo-source-link').count()==2
+            assert page.locator('.photo-source-link').first.get_attribute('href')=='https://restaurantguru.com/WARJON-Kemanggisan-West-Jakarta'
             assert 'Source: group research sheet' not in page.locator('#detail-content').inner_text()
             assert 'Recheck before visiting.' not in page.locator('#detail-content').inner_text()
             assert page.locator('.venue-cover').evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
+            page.locator('#close').click()
+            page.locator('#search').fill('Library BINUS')
+            page.locator('.venue-thumbnail').wait_for()
+            page.locator('.place-card').first.click()
+            assert 'Not the library interior' in page.locator('.venue-photo figcaption').inner_text()
+            assert page.locator('.venue-photo figcaption a').count()==2
+            assert page.locator('.photo-source-link').first.get_attribute('href')=='https://support.binus.ac.id/760-1311367'
             page.locator('#close').click()
             page.locator('#search').fill('')
             assert page.locator('.place-card').count()==60

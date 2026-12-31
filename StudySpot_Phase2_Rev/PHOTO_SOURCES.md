@@ -1,11 +1,74 @@
 # Venue photo provenance
 
-StudySpot displays only cleared photos of the exact branch and keeps an illustration for other places. These photos are historical visuals, not a feed of live occupancy.
+StudySpot displays cleared venue photos or explicitly labeled campus-context imagery, with illustrations for other places. These photos are historical visuals, not a feed of live occupancy.
 
 | Venue ID | Branch | File | Credit / permission | Processing |
 |---|---|---|---|---|
 | 1 | WARJON • Kemanggisan | warjon-cover.webp | StudySpot research team; project owner authorized public display of team photos in the conversation on 31 December 2026. | Source IMG_9205.HEIC in team WARJON folder; seating-area crop removes identifiable people; resized to 1000 × 639 WebP without EXIF. |
+| 19 | Library BINUS • Anggrek (campus exterior only) | binus-anggrek-exterior.webp | Ivan Akira, [Wikimedia Commons original](https://commons.wikimedia.org/wiki/File:Anggrek_Campus_-_Bina_Nusantara_University.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), January 2010 | Resized to 1000 × 750 WebP, EXIF removed; the derived image is also CC BY-SA 3.0. |
 
-The private original Drive file is not part of this public repository. No other branch's photo was substituted. The other venues retain the custom illustrative placeholder, with links to their existing original Google profiles and/or comparison sources. For Library BINUS • Anggrek there is also an official [virtual tour reference](https://support.binus.ac.id/760-1311367), which is linked rather than copied.
+The private original Drive file is not part of this public repository. No other branch's photo was substituted. The Anggrek library has a licensed photograph of the campus building for navigation context, visibly identified as an exterior from 2010, not the library interior. The remaining 58 venues retain illustrative thumbnails. All 60 have an external Google profile link. 55 venues also have a branch-matched external web photo source or official tour, checked on 31 December 2026.
 
 For new venue photos, confirm permission to publish, verify the exact branch, remove private or identifying content, record credit/license/source here, add the optimized asset to web/venue-photos and its branch mapping in app.js, then run scripts/sync_preview.py. Google Maps or reviewer photos are not copied into the repository; official photo API integration would require its own credentials, billing and compliance with the service's policies.
+
+## Branch-matched external photo sources (links only)
+
+The listed source pages show a photo or photo gallery associated with the named branch (or official tour). Matching was checked against the address in the venue catalog, but the images are not independently field-verified and may include food photos. These third-party images are **not copied, hotlinked, or incorporated into the AI dataset**. Follow their original attribution and usage policies. Google profiles remain the fallback for 5 other venues.
+
+| ID | Venue | External photo source |
+|---|---|---|
+| 1 | WARJON • Kemanggisan | [Photo gallery on Restaurant Guru](https://restaurantguru.com/WARJON-Kemanggisan-West-Jakarta) |
+| 2 | Tsuka Ramen • Kemanggisan | [Photo gallery on Restaurant Guru](https://restaurantguru.com/Tsuka-Ramen-Kemanggisan-by-Legit-Group-West-Jakarta) |
+| 3 | The Cortado | [Photo on EatOut](https://eatout.id/tempat/the-cortado-slipi-palmerah) |
+| 4 | TOMORO Coffee • BINUS Anggrek | [Photo gallery on Restaurant Guru](https://restaurantguru.com/Tomoro-Binus-Anggrek-West-Jakarta) |
+| 5 | Kopi Kenangan • Rawa Belong | [Photo on EatOut](https://eatout.id/tempat/kopi-kenangan-rawa-belong-jakarta-slipi-palmerah) |
+| 6 | Serasan Coffee Community | [Photo on EatOut](https://eatout.id/tempat/serasan-coffee-community-slipi-palmerah) |
+| 7 | +62 Coffee & Space • Tanjung Duren | [Photo on EatOut](https://eatout.id/tempat/62-coffee-space-tanjung-duren-tanjung-duren) |
+| 8 | Titik Koma • Kemanggisan | [Photo gallery on Restaurant Guru](https://restaurantguru.com/Kopi-Titik-Koma-Kemanggisan-West-Jakarta) |
+| 9 | Aming Coffee • Tanjung Duren | [Photo on EatOut](https://eatout.id/tempat/aming-coffee-tanjung-duren-tanjung-duren) |
+| 10 | DoRei Donuts & Jumbo Pizza • Palmerah | [Photo on EatOut](https://eatout.id/tempat/dorei-donuts-jumbo-pizza-palmerah-slipi-palmerah) |
+| 11 | Kopi Noha • Kemanggisan | [Photo on EatOut](https://eatout.id/tempat/kopi-noha-kemanggisan-24-jam-slipi-palmerah) |
+| 13 | Chickin-san • Palmerah | [Photo gallery on Restaurant Guru](https://restaurantguru.com/Chickin-san-West-Jakarta) |
+| 14 | Alana Justbaked • Kemanggisan | [Photo on EatOut](https://eatout.id/tempat/alana-justbaked-kemanggisan-slipi-palmerah) |
+| 17 | Kopi Selamat Pagi • Bang Pitung | [Photo gallery on Wanderlog](https://wanderlog.com/place/details/9756280/kopi-selamat-pagi-palmerah) |
+| 18 | Toko Kopi TUKU • Kemanggisan | [Photo on EatOut](https://eatout.id/tempat/toko-kopi-tuku-kemanggisan-slipi-palmerah) |
+| 19 | Library BINUS • Anggrek | [Official BINUS library virtual tour](https://support.binus.ac.id/760-1311367) |
+| 20 | Kopi Nako Palmerah | [Photo on EatOut](https://eatout.id/tempat/kopi-nako-palmerah-slipi-palmerah) |
+| 22 | Firstly Coffee | [Photo gallery on Restaurant Guru](https://restaurantguru.com/Firstly-Coffee-West-Jakarta) |
+| 23 | Kopimpa Coffee | [Photo gallery on Restaurant Guru](https://restaurantguru.com/Kopimpa-Coffee-West-Jakarta) |
+| 24 | Kedai Kopi Koeii | [Photo on EatOut](https://eatout.id/tempat/kedai-kopi-koeii-slipi-palmerah) |
+| 25 | DUE Coffee and Kitchen | [Photo on EatOut](https://eatout.id/tempat/due-coffee-and-kitchen-kebon-jeruk) |
+| 26 | Lola Coffee | [Photo on EatOut](https://eatout.id/tempat/lola-coffee-kebayoran-lama) |
+| 27 | Foodsomnia | [Photo on EatOut](https://eatout.id/tempat/foodsomnia-tanjung-duren) |
+| 28 | Upstairs Coffee Signature | [Photo gallery on Restaurant Guru](https://restaurantguru.com/Upstairs-Coffee-Signature-West-Jakarta) |
+| 29 | Gather Coffee & Kitchen | [Photo on EatOut](https://eatout.id/tempat/gather-coffee-kitchen-kebon-jeruk) |
+| 30 | RENZ CAFE | [Photo on EatOut](https://eatout.id/tempat/renz-cafe-kebon-jeruk) |
+| 31 | Titik Koma • Tanjung Duren | [Photo on EatOut](https://eatout.id/tempat/titik-koma-tanjung-duren) |
+| 32 | Starbucks • Tanjung Duren Barat | [Photo on EatOut](https://eatout.id/tempat/starbucks-tanjung-duren-tanjung-duren) |
+| 33 | Morning Blues • Royal Mediterania | [Photo on EatOut](https://eatout.id/tempat/morning-blues-tanjung-duren-jakarta-barat-grogol) |
+| 34 | Starbucks • Kemanggisan Raya | [Photo on EatOut](https://eatout.id/tempat/starbucks-kemanggisan-raya-slipi-palmerah) |
+| 35 | Kopi Kenangan • Tanjung Duren Raya | [Photo gallery on NongkrongDimana](https://nongkrongdimana.com/spot/kopi-kenangan-tanjung-duren-jakarta-barat-tanjung-duren-grogol-jakarta) |
+| 36 | Starbucks • Central Park L1 | [Photo on EatOut](https://eatout.id/tempat/starbucks-central-park-grogol) |
+| 37 | Kopitagram • Tomang | [Photo on EatOut](https://eatout.id/en/tempat/kopitagram-tomang-tanah-abang) |
+| 38 | Kopi Kenangan • Ruko Bendungan Hilir | [Photo gallery on NongkrongDimana](https://nongkrongdimana.com/spot/kopi-kenangan-ruko-bendungan-hilir-fck-bendungan-hilir-benhil-jakarta) |
+| 39 | TOMORO Coffee • Tanjung Duren | [Photo gallery on NongkrongDimana](https://nongkrongdimana.com/spot/tomoro-coffee-tanjung-duren-tanjung-duren-grogol-jakarta-barat) |
+| 40 | Sudutsatu • Tanjung Duren | [Photo on EatOut](https://eatout.id/tempat/sudutsatu-cafe-tanjung-duren) |
+| 41 | Satu Meja • Tanjung Duren | [Photo on EatOut](https://eatout.id/tempat/satu-meja-tanjung-duren) |
+| 42 | Libero Coffee, Kitchen & Gelato • Grogol | [Photo on EatOut](https://eatout.id/tempat/libero-coffee-kitchen-gelato-grogol) |
+| 43 | CRAFTOTE Gallery & Coffee • Tomang | [Photo gallery on Restaurant Guru](https://restaurantguru.com/CRAFTOTE-Gallery-and-Coffee-West-Jakarta) |
+| 44 | Finka Coffee • Kelapa Dua | [Photo on EatOut](https://eatout.id/tempat/finka-coffee-kebon-jeruk) |
+| 45 | Coffee House Kahwa • Pejompongan | [Photo on EatOut](https://eatout.id/tempat/coffee-house-kahwa-slipi-palmerah) |
+| 46 | Sohre Coffee • Bendungan Hilir | [Photo on EatOut](https://eatout.id/tempat/sohre-coffee-sudirman-benhil) |
+| 47 | Fore Coffee • Green Ville | [Photo on EatOut](https://eatout.id/tempat/fore-coffee-greenville-jakarta-tanjung-duren) |
+| 48 | Moriya Café • Green Ville | [Photo gallery on Restaurant Guru](https://es.restaurantguru.com/Moriya-Cafe-West-Jakarta) |
+| 49 | ON ROOF • Bendungan Hilir | [Photo on EatOut](https://eatout.id/tempat/on-roof-sudirman-benhil) |
+| 50 | C Code Coffee • Tomang | [Photo gallery on Restaurant Guru](https://restaurantguru.com/C-Code-Coffe-West-Jakarta) |
+| 51 | Senusa Kopi Indonesia | [Photo on EatOut](https://eatout.id/tempat/senusa-kopi-indonesia-slipi-palmerah) |
+| 52 | Caffeine Suite • Duri Kepa | [Photo on EatOut](https://eatout.id/tempat/caffeine-suite-tanjung-duren) |
+| 53 | Dakara Coffee and Tea | [Photo gallery on Restaurant Guru](https://restaurantguru.com/Kedai-Dagang-KOPI-West-Jakarta) |
+| 54 | Uplift Coffee Studio • Grogol | [Photo gallery on Restaurant Guru](https://restaurantguru.com/Uplift-Coffee-Studio-Jakarta) |
+| 55 | Wa’Nick Cafe • Palmerah | [Photo on EatOut](https://eatout.id/tempat/wa-nick-cafe-slipi-palmerah) |
+| 56 | Temu Kamu • Kebon Jeruk | [Official photo gallery on Perum BULOG](https://ecatalogaset.bulog.co.id/galleries/temu-kamu-coffee-eatery-kebon-jeruk-pos-pengumben) |
+| 57 | Arancia Cafe • Benhil | [Photo gallery on Restaurant Guru](https://restaurantguru.com/Arancia-Cafe-Jakarta-Jakarta) |
+| 58 | ARAH Coffee • Tomang | [Photo gallery on Restaurant Guru](https://restaurantguru.com/ARAH-Coffee-Tomang-West-Jakarta) |
+| 59 | Hang Tuah • S. Parman | [Photo on EatOut](https://eatout.id/tempat/hang-tuah-s-parman-grogol) |

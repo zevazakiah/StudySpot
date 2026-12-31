@@ -80,10 +80,69 @@ function illustration(artName,extraClass){
 const venuePhotos=Object.freeze({
   1:Object.freeze({name:'WARJON • Kemanggisan',file:'warjon-cover.webp',
     alt:'Wooden bench seating and table inside WARJON Kemanggisan',
-    credit:'Photo: StudySpot research team · cropped for privacy'})
+    credit:'Photo: StudySpot research team · cropped for privacy'}),
+  19:Object.freeze({name:'Library BINUS • Anggrek',file:'binus-anggrek-exterior.webp',
+    alt:'Exterior of BINUS Anggrek campus building, photographed in January 2010, not the library interior',
+    credit:'Campus exterior, 2010 · Ivan Akira / Wikimedia Commons · resized WebP',
+    source:'https://commons.wikimedia.org/wiki/File:Anggrek_Campus_-_Bina_Nusantara_University.JPG',
+    license:'https://creativecommons.org/licenses/by-sa/3.0/',licenseLabel:'CC BY-SA 3.0',context:true})
 });
 const venuePhotoLinks=Object.freeze({
-  19:Object.freeze({name:'Library BINUS • Anggrek',url:'https://support.binus.ac.id/760-1311367',label:'Official BINUS library virtual tour ↗'})
+  1:Object.freeze({"name": "WARJON • Kemanggisan", "url": "https://restaurantguru.com/WARJON-Kemanggisan-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  2:Object.freeze({"name": "Tsuka Ramen • Kemanggisan", "url": "https://restaurantguru.com/Tsuka-Ramen-Kemanggisan-by-Legit-Group-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  3:Object.freeze({"name": "The Cortado", "url": "https://eatout.id/tempat/the-cortado-slipi-palmerah", "label": "Photo on EatOut"}),
+  4:Object.freeze({"name": "TOMORO Coffee • BINUS Anggrek", "url": "https://restaurantguru.com/Tomoro-Binus-Anggrek-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  5:Object.freeze({"name": "Kopi Kenangan • Rawa Belong", "url": "https://eatout.id/tempat/kopi-kenangan-rawa-belong-jakarta-slipi-palmerah", "label": "Photo on EatOut"}),
+  6:Object.freeze({"name": "Serasan Coffee Community", "url": "https://eatout.id/tempat/serasan-coffee-community-slipi-palmerah", "label": "Photo on EatOut"}),
+  7:Object.freeze({"name": "+62 Coffee & Space • Tanjung Duren", "url": "https://eatout.id/tempat/62-coffee-space-tanjung-duren-tanjung-duren", "label": "Photo on EatOut"}),
+  8:Object.freeze({"name": "Titik Koma • Kemanggisan", "url": "https://restaurantguru.com/Kopi-Titik-Koma-Kemanggisan-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  9:Object.freeze({"name": "Aming Coffee • Tanjung Duren", "url": "https://eatout.id/tempat/aming-coffee-tanjung-duren-tanjung-duren", "label": "Photo on EatOut"}),
+  10:Object.freeze({"name": "DoRei Donuts & Jumbo Pizza • Palmerah", "url": "https://eatout.id/tempat/dorei-donuts-jumbo-pizza-palmerah-slipi-palmerah", "label": "Photo on EatOut"}),
+  11:Object.freeze({"name": "Kopi Noha • Kemanggisan", "url": "https://eatout.id/tempat/kopi-noha-kemanggisan-24-jam-slipi-palmerah", "label": "Photo on EatOut"}),
+  13:Object.freeze({"name": "Chickin-san • Palmerah", "url": "https://restaurantguru.com/Chickin-san-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  14:Object.freeze({"name": "Alana Justbaked • Kemanggisan", "url": "https://eatout.id/tempat/alana-justbaked-kemanggisan-slipi-palmerah", "label": "Photo on EatOut"}),
+  17:Object.freeze({"name": "Kopi Selamat Pagi • Bang Pitung", "url": "https://wanderlog.com/place/details/9756280/kopi-selamat-pagi-palmerah", "label": "Photo gallery on Wanderlog"}),
+  18:Object.freeze({"name": "Toko Kopi TUKU • Kemanggisan", "url": "https://eatout.id/tempat/toko-kopi-tuku-kemanggisan-slipi-palmerah", "label": "Photo on EatOut"}),
+  19:Object.freeze({"name": "Library BINUS • Anggrek", "url": "https://support.binus.ac.id/760-1311367", "label": "Official BINUS library virtual tour"}),
+  20:Object.freeze({"name": "Kopi Nako Palmerah", "url": "https://eatout.id/tempat/kopi-nako-palmerah-slipi-palmerah", "label": "Photo on EatOut"}),
+  22:Object.freeze({"name": "Firstly Coffee", "url": "https://restaurantguru.com/Firstly-Coffee-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  23:Object.freeze({"name": "Kopimpa Coffee", "url": "https://restaurantguru.com/Kopimpa-Coffee-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  24:Object.freeze({"name": "Kedai Kopi Koeii", "url": "https://eatout.id/tempat/kedai-kopi-koeii-slipi-palmerah", "label": "Photo on EatOut"}),
+  25:Object.freeze({"name": "DUE Coffee and Kitchen", "url": "https://eatout.id/tempat/due-coffee-and-kitchen-kebon-jeruk", "label": "Photo on EatOut"}),
+  26:Object.freeze({"name": "Lola Coffee", "url": "https://eatout.id/tempat/lola-coffee-kebayoran-lama", "label": "Photo on EatOut"}),
+  27:Object.freeze({"name": "Foodsomnia", "url": "https://eatout.id/tempat/foodsomnia-tanjung-duren", "label": "Photo on EatOut"}),
+  28:Object.freeze({"name": "Upstairs Coffee Signature", "url": "https://restaurantguru.com/Upstairs-Coffee-Signature-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  29:Object.freeze({"name": "Gather Coffee & Kitchen", "url": "https://eatout.id/tempat/gather-coffee-kitchen-kebon-jeruk", "label": "Photo on EatOut"}),
+  30:Object.freeze({"name": "RENZ CAFE", "url": "https://eatout.id/tempat/renz-cafe-kebon-jeruk", "label": "Photo on EatOut"}),
+  31:Object.freeze({"name": "Titik Koma • Tanjung Duren", "url": "https://eatout.id/tempat/titik-koma-tanjung-duren", "label": "Photo on EatOut"}),
+  32:Object.freeze({"name": "Starbucks • Tanjung Duren Barat", "url": "https://eatout.id/tempat/starbucks-tanjung-duren-tanjung-duren", "label": "Photo on EatOut"}),
+  33:Object.freeze({"name": "Morning Blues • Royal Mediterania", "url": "https://eatout.id/tempat/morning-blues-tanjung-duren-jakarta-barat-grogol", "label": "Photo on EatOut"}),
+  34:Object.freeze({"name": "Starbucks • Kemanggisan Raya", "url": "https://eatout.id/tempat/starbucks-kemanggisan-raya-slipi-palmerah", "label": "Photo on EatOut"}),
+  35:Object.freeze({"name": "Kopi Kenangan • Tanjung Duren Raya", "url": "https://nongkrongdimana.com/spot/kopi-kenangan-tanjung-duren-jakarta-barat-tanjung-duren-grogol-jakarta", "label": "Photo gallery on NongkrongDimana"}),
+  36:Object.freeze({"name": "Starbucks • Central Park L1", "url": "https://eatout.id/tempat/starbucks-central-park-grogol", "label": "Photo on EatOut"}),
+  37:Object.freeze({"name": "Kopitagram • Tomang", "url": "https://eatout.id/en/tempat/kopitagram-tomang-tanah-abang", "label": "Photo on EatOut"}),
+  38:Object.freeze({"name": "Kopi Kenangan • Ruko Bendungan Hilir", "url": "https://nongkrongdimana.com/spot/kopi-kenangan-ruko-bendungan-hilir-fck-bendungan-hilir-benhil-jakarta", "label": "Photo gallery on NongkrongDimana"}),
+  39:Object.freeze({"name": "TOMORO Coffee • Tanjung Duren", "url": "https://nongkrongdimana.com/spot/tomoro-coffee-tanjung-duren-tanjung-duren-grogol-jakarta-barat", "label": "Photo gallery on NongkrongDimana"}),
+  40:Object.freeze({"name": "Sudutsatu • Tanjung Duren", "url": "https://eatout.id/tempat/sudutsatu-cafe-tanjung-duren", "label": "Photo on EatOut"}),
+  41:Object.freeze({"name": "Satu Meja • Tanjung Duren", "url": "https://eatout.id/tempat/satu-meja-tanjung-duren", "label": "Photo on EatOut"}),
+  42:Object.freeze({"name": "Libero Coffee, Kitchen & Gelato • Grogol", "url": "https://eatout.id/tempat/libero-coffee-kitchen-gelato-grogol", "label": "Photo on EatOut"}),
+  43:Object.freeze({"name": "CRAFTOTE Gallery & Coffee • Tomang", "url": "https://restaurantguru.com/CRAFTOTE-Gallery-and-Coffee-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  44:Object.freeze({"name": "Finka Coffee • Kelapa Dua", "url": "https://eatout.id/tempat/finka-coffee-kebon-jeruk", "label": "Photo on EatOut"}),
+  45:Object.freeze({"name": "Coffee House Kahwa • Pejompongan", "url": "https://eatout.id/tempat/coffee-house-kahwa-slipi-palmerah", "label": "Photo on EatOut"}),
+  46:Object.freeze({"name": "Sohre Coffee • Bendungan Hilir", "url": "https://eatout.id/tempat/sohre-coffee-sudirman-benhil", "label": "Photo on EatOut"}),
+  47:Object.freeze({"name": "Fore Coffee • Green Ville", "url": "https://eatout.id/tempat/fore-coffee-greenville-jakarta-tanjung-duren", "label": "Photo on EatOut"}),
+  48:Object.freeze({"name": "Moriya Café • Green Ville", "url": "https://es.restaurantguru.com/Moriya-Cafe-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  49:Object.freeze({"name": "ON ROOF • Bendungan Hilir", "url": "https://eatout.id/tempat/on-roof-sudirman-benhil", "label": "Photo on EatOut"}),
+  50:Object.freeze({"name": "C Code Coffee • Tomang", "url": "https://restaurantguru.com/C-Code-Coffe-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  51:Object.freeze({"name": "Senusa Kopi Indonesia", "url": "https://eatout.id/tempat/senusa-kopi-indonesia-slipi-palmerah", "label": "Photo on EatOut"}),
+  52:Object.freeze({"name": "Caffeine Suite • Duri Kepa", "url": "https://eatout.id/tempat/caffeine-suite-tanjung-duren", "label": "Photo on EatOut"}),
+  53:Object.freeze({"name": "Dakara Coffee and Tea", "url": "https://restaurantguru.com/Kedai-Dagang-KOPI-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  54:Object.freeze({"name": "Uplift Coffee Studio • Grogol", "url": "https://restaurantguru.com/Uplift-Coffee-Studio-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  55:Object.freeze({"name": "Wa’Nick Cafe • Palmerah", "url": "https://eatout.id/tempat/wa-nick-cafe-slipi-palmerah", "label": "Photo on EatOut"}),
+  56:Object.freeze({"name": "Temu Kamu • Kebon Jeruk", "url": "https://ecatalogaset.bulog.co.id/galleries/temu-kamu-coffee-eatery-kebon-jeruk-pos-pengumben", "label": "Official photo gallery on Perum BULOG"}),
+  57:Object.freeze({"name": "Arancia Cafe • Benhil", "url": "https://restaurantguru.com/Arancia-Cafe-Jakarta-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  58:Object.freeze({"name": "ARAH Coffee • Tomang", "url": "https://restaurantguru.com/ARAH-Coffee-Tomang-West-Jakarta", "label": "Photo gallery on Restaurant Guru"}),
+  59:Object.freeze({"name": "Hang Tuah • S. Parman", "url": "https://eatout.id/tempat/hang-tuah-s-parman-grogol", "label": "Photo on EatOut"})
 });
 function mediaFor(place,collection){const entry=collection[place.id];return entry?.name===place.name?entry:null}
 function photoUrl(media){return new URL('assets/venue-photos/'+media.file,document.baseURI).href}
@@ -95,12 +154,25 @@ function placeThumbnail(place){
   img.src=photoUrl(media);return img;
 }
 function venuePhoto(place){
-  const unavailable=()=>node('p','detail-photo','No authorized photo of this venue yet. Drawings in StudySpot are illustrations, not pictures of the place.');
-  const media=mediaFor(place,venuePhotos);if(!media)return unavailable();
-  const figure=node('figure','venue-photo');const img=node('img','venue-cover');
-  img.alt=media.alt;img.decoding='async';
-  img.addEventListener('error',()=>figure.replaceWith(unavailable()),{once:true});
-  img.src=photoUrl(media);figure.append(img,node('figcaption','source-note',media.credit+' · Historical photo, not live availability.'));return figure;
+  const section=node('section','venue-media');
+  const unavailable=()=>node('p','source-note','No inline photo for this branch; open the original photo sources below.');
+  const media=mediaFor(place,venuePhotos);
+  if(media){
+    const figure=node('figure','venue-photo'),img=node('img','venue-cover');
+    img.alt=media.alt;img.decoding='async';
+    img.addEventListener('error',()=>figure.replaceWith(unavailable()),{once:true});
+    img.src=photoUrl(media);
+    const caption=node('figcaption','source-note',media.credit+(media.context?' · Not the library interior.':' · Historical photo, not live availability.'));
+    if(media.source&&media.license){caption.append(document.createTextNode(' · '),safeLink(media.source,'Original photo ↗'),document.createTextNode(' · '),safeLink(media.license,media.licenseLabel));}
+    figure.append(img,caption);section.append(figure);
+  }else section.append(unavailable());
+  const sources=node('div','detail-photo');
+  sources.append(node('h3','score-title','Venue photos'));
+  const links=node('div','external-links'),gallery=mediaFor(place,venuePhotoLinks);
+  if(gallery)links.append(safeLink(gallery.url,gallery.label+' ↗','photo-source-link'));
+  links.append(safeLink(place.profile_url||place.maps_url,'View photos on Google Maps ↗','photo-source-link'));
+  sources.append(links);
+  section.append(sources);return section;
 }
 function emptyState(root){
   const box=node('div','empty');
@@ -132,6 +204,7 @@ function render(places){
     const photoSlot=placeThumbnail(place);
     const main=node('span','place-main');
     main.append(node('span','place-name',place.name),node('span','area-label',place.area),node('span','place-facts',factText(place)));
+    if(mediaFor(place,venuePhotos)?.context)main.append(node('span','area-label','Campus exterior photo (2010)'));
     if(ranking&&Number.isFinite(place.score))main.append(scoreBar(place));
     const figures=node('span','place-figures');
     figures.append(node('span','place-price',price(place)),node('span','place-distance',place.campus_distance_km==null?'Distance not verified':place.campus_distance_km+' km from campus'));
@@ -377,7 +450,7 @@ async function openPlace(id){if(detailRequest)detailRequest.abort();const ctrl=n
 root.replaceChildren(heading,node('p','detail-address',p.address),node('span','tag unknown',p.verification),venuePhoto(p),dl);
 root.append(node('h3','score-title','Research notes'),node('p','source-note',p.source_note));if(p.raw_observations?.wifi&&!p.wifi)root.append(node('p','source-note',`Original Wi-Fi note (Indonesian): ${p.raw_observations.wifi}`));
 root.append(node('h3','score-title','Popular Times'),node('p','source-note',p.popularity_research_present?'Historical observations were recorded in the research sheet. Open the original Google profile to check availability and current conditions. No copied hourly chart is embedded.':'No historical chart was recorded for this branch. Google may show more information on the live profile.'));
-const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'See venue photos / Popular Times on Google ↗'),safeLink(p.source_url,'Open comparison source ↗'));const tour=mediaFor(p,venuePhotoLinks);if(tour)external.append(safeLink(tour.url,tour.label));root.append(external);
+const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'Check Popular Times on Google ↗'));if(mediaFor(p,venuePhotoLinks)?.url!==p.source_url)external.append(safeLink(p.source_url,'Open comparison source ↗'));root.append(external);
 if(staticPreview)return;
 appendOccupancy(id,root,ctrl.signal);
 appendPretrainedAnalysis(root,ctrl.signal);
