@@ -40,6 +40,8 @@ with tempfile.TemporaryDirectory() as tmp:
             assert page.locator('.venue-thumbnail').evaluate("(img)=>img.complete && img.naturalWidth>0") or page.locator('.venue-thumbnail').evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
             page.locator('.place-card').first.click()
             assert 'StudySpot research team' in page.locator('.venue-photo figcaption').inner_text()
+            assert 'Source: group research sheet' not in page.locator('#detail-content').inner_text()
+            assert 'Recheck before visiting.' not in page.locator('#detail-content').inner_text()
             assert page.locator('.venue-cover').evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
             page.locator('#close').click()
             page.locator('#search').fill('')
