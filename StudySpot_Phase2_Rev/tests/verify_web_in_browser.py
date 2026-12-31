@@ -88,7 +88,7 @@ def run_checks(url: str, *, live: bool) -> None:
 
             page.locator("#search").fill("no-such-venue-999")
             assert page.locator(".place-card").count() == 0
-            assert page.locator(".empty").is_visible()
+            assert page.locator("#places .empty").is_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Mobile overflow after interactions"
             assert not errors, f"{label} Javascript errors: {errors}"
             print(f"PASS {label}: 60 venues, photo links, detail, save, compare, map, theme, empty state, no overflow or JS errors", flush=True)
