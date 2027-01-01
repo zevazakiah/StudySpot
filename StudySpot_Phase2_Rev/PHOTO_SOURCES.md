@@ -121,3 +121,55 @@ The Libero page has multiple branches; the Grogol building is matched to its dis
 ### Updating the rest yourself
 
 Open MEDIA_SOURCES.csv in Excel or Google Sheets. Filter Photo status to "External source only" (or "Campus context only" for Anggrek), then open Gallery / listing source or Google Maps and choose a branch-specific photo you have permission to display. Add your WebP under `web/venue-photos/` and add the exact ID/name, file, alt text, source and credit to `venuePhotos` in `web/app.js`. For logos, filter Logo status to "Needs logo" or "Candidate, not installed"; add a verified brand mark and source to `brandLogos` in the same file. Run `python scripts/sync_preview.py`, bump the asset/cache versions in the HTML and both service workers, and check the photo is displayed in details. Update the CSV when adding assets.
+
+## 1 January — temporary visual coverage (owner requested review later)
+
+Owner requested provisional photos and logos now, with corrections later. The list prefers a brand mark, then a clearly labeled photo fallback, then initials. Detail images with uncertain location are explicitly marked temporary or brand/menu examples, not stated as exact branch interior. Remote URLs and source attribution are in MEDIA_SOURCES.csv. No ownership or redistribution license is asserted. No raw Google Maps images are copied or added.
+
+| ID | Venue | Image source | Status |
+|---|---|---|---|
+| 2 | Tsuka Ramen • Kemanggisan | [Source](https://jakbarfoodguide.blogspot.com/2026/11/food-hunting-di-jakbar-menilik-menu.html) | Temporary branch reference |
+| 3 | The Cortado | [Source](https://eatout.id/tempat/the-cortado-slipi-palmerah) | Temporary branch reference |
+| 4 | TOMORO Coffee • BINUS Anggrek | [Source](https://www.kompas.com/food/read/2024/11/01/173300475/tomoro-coffee-targetkan-punya-1.000-gerai-pada-2024) | Brand example only — exact Binus Anggrek branch not confirmed. |
+| 7 | +62 Coffee & Space • Tanjung Duren | [Source](https://eatout.id/tempat/62-coffee-space-tanjung-duren-tanjung-duren) | Temporary branch reference |
+| 8 | Titik Koma • Kemanggisan | [Source](https://eatout.id/tempat/titik-koma-tanjung-duren) | Same-brand example: Tanjung Duren branch, not Kemanggisan. |
+| 9 | Aming Coffee • Tanjung Duren | [Source](https://eatout.id/tempat/aming-coffee-tanjung-duren-tanjung-duren) | Temporary branch reference |
+| 11 | Kopi Noha • Kemanggisan | [Source](https://eatout.id/tempat/kopi-noha-kemanggisan-24-jam-slipi-palmerah) | Temporary branch reference |
+| 13 | Chickin-san • Palmerah | [Source](https://caribisnis.id/restoran/jakarta-barat/palmerah/chickin-san-palmerah-palm-imp1) | Menu reference only — not a venue interior. |
+| 14 | Alana Justbaked • Kemanggisan | [Source](https://food.detik.com/foto-kuliner/d-8309015/artisan-bakery-terbaru-ini-punya-kue-dan-pastry-mulai-rp-8-ribuan) | Temporary branch reference |
+| 16 | K3MART • Palmerah | [Source](https://hypelist.com/public/hypelist/grub-and-chug-55fb12a1?item=b3c820eb-f059-4b94-8dc0-e5e40407e4ee) | Temporary branch reference |
+| 17 | Kopi Selamat Pagi • Bang Pitung | [Source](https://www.gudangreview.com/2024/04/kopi-selamat-pagi-palmerah/) | Temporary branch reference |
+| 18 | Toko Kopi TUKU • Kemanggisan | [Source](https://eatout.id/tempat/toko-kopi-tuku-kemanggisan-slipi-palmerah) | Menu or product reference, not a venue interior. |
+| 19 | Library BINUS • Anggrek | [Source](https://linktr.ee/binuslibrary) | Official branch photo |
+| 21 | Fore Coffee Kemanggisan | [Source](https://market.bisnis.com/read/20250414/192/1869103/bukan-exit-strategi-ini-alasan-fore-coffee-fore-ipo-di-tengah-gejolak-global) | Brand example only — exact Kemanggisan branch not confirmed. |
+| 22 | Firstly Coffee | [Source](https://www.nibble.id/butterscotch-coffee-jakarta/) | Menu/product reference only — not a venue interior. |
+| 23 | Kopimpa Coffee | [Source](https://www.idntimes.com/food/dining-guide/5-tempat-nongkrong-favorit-anak-binus-kemanggisan-asyik-buat-ngumpul-01-534cy-y08lcl) | Temporary branch reference |
+| 24 | Kedai Kopi Koeii | [Source](https://eatout.id/tempat/kedai-kopi-koeii-slipi-palmerah) | Temporary branch reference |
+| 25 | DUE Coffee and Kitchen | [Source](https://eatout.id/tempat/due-coffee-and-kitchen-kebon-jeruk) | Temporary branch reference |
+| 26 | Lola Coffee | [Source](https://eatout.id/tempat/lola-coffee-kebayoran-lama) | Temporary branch reference |
+| 27 | Foodsomnia | [Source](https://eatout.id/tempat/foodsomnia-tanjung-duren) | Temporary branch reference |
+| 28 | Upstairs Coffee Signature | [Source](https://eatout.id/tempat/upstairs-coffee-signature-puri-indah) | Menu or product reference, not a venue interior. |
+| 29 | Gather Coffee & Kitchen | [Source](https://eatout.id/tempat/gather-coffee-kitchen-kebon-jeruk) | Temporary branch reference |
+| 30 | RENZ CAFE | [Source](https://eatout.id/tempat/renz-cafe-kebon-jeruk) | Temporary branch reference |
+| 31 | Titik Koma • Tanjung Duren | [Source](https://eatout.id/tempat/titik-koma-tanjung-duren) | Temporary branch reference |
+| 32 | Starbucks • Tanjung Duren Barat | [Source](https://eatout.id/tempat/starbucks-tanjung-duren-tanjung-duren) | Temporary branch reference |
+| 33 | Morning Blues • Royal Mediterania | [Source](https://eatout.id/tempat/morning-blues-tanjung-duren-jakarta-barat-grogol) | Temporary branch reference |
+| 34 | Starbucks • Kemanggisan Raya | [Source](https://eatout.id/tempat/starbucks-kemanggisan-raya-slipi-palmerah) | Temporary branch reference |
+| 36 | Starbucks • Central Park L1 | [Source](https://eatout.id/tempat/starbucks-central-park-grogol) | Temporary branch reference |
+| 39 | TOMORO Coffee • Tanjung Duren | [Source](https://www.kompas.com/food/read/2024/11/01/173300475/tomoro-coffee-targetkan-punya-1-000-gerai-pada-2024) | Brand example only — exact Tanjung Duren branch not confirmed. |
+| 40 | Sudutsatu • Tanjung Duren | [Source](https://eatout.id/tempat/sudutsatu-cafe-tanjung-duren) | Temporary branch reference |
+| 41 | Satu Meja • Tanjung Duren | [Source](https://eatout.id/tempat/satu-meja-tanjung-duren) | Temporary branch reference |
+| 43 | CRAFTOTE Gallery & Coffee • Tomang | [Source](https://jogja.suara.com/read/2025/07/07/192939/pasangan-couplepreneur-ini-dapat-dukungan-bri-ekspansi-bisnis-sampai-amerika) | Gallery reference — seating or exact showroom location not confirmed. |
+| 44 | Finka Coffee • Kelapa Dua | [Source](https://eatout.id/tempat/finka-coffee-kebon-jeruk) | Temporary branch reference |
+| 45 | Coffee House Kahwa • Pejompongan | [Source](https://eatout.id/tempat/coffee-house-kahwa-slipi-palmerah) | Menu or product reference, not a venue interior. |
+| 46 | Sohre Coffee • Bendungan Hilir | [Source](https://eatout.id/tempat/sohre-coffee-sudirman-benhil) | Temporary branch reference |
+| 47 | Fore Coffee • Green Ville | [Source](https://eatout.id/tempat/fore-coffee-greenville-jakarta-tanjung-duren) | Temporary branch reference |
+| 49 | ON ROOF • Bendungan Hilir | [Source](https://eatout.id/tempat/on-roof-sudirman-benhil) | Temporary branch reference |
+| 50 | C Code Coffee • Tomang | [Source](https://www.trip.com/moments/detail/west-jakarta-1456608-11099644/) | Temporary branch reference |
+| 51 | Senusa Kopi Indonesia | [Source](https://eatout.id/tempat/senusa-kopi-indonesia-slipi-palmerah) | Temporary branch reference |
+| 52 | Caffeine Suite • Duri Kepa | [Source](https://eatout.id/tempat/caffeine-suite-tanjung-duren) | Temporary branch reference |
+| 55 | Wa’Nick Cafe • Palmerah | [Source](https://eatout.id/tempat/wa-nick-cafe-slipi-palmerah) | Temporary branch reference |
+| 57 | Arancia Cafe • Benhil | [Source](https://indonesiaexpat.id/lifestyle/food-drink/new-tables-in-jakarta-march-2026les/) | Temporary branch reference |
+| 58 | ARAH Coffee • Tomang | [Source](https://jendela.com/artikel/intermezzo/cafe-24-jam-tempat-nongkrong-malam-jakarta-barat) | Temporary branch reference |
+| 59 | Hang Tuah • S. Parman | [Source](https://eatout.id/tempat/hang-tuah-s-parman-grogol) | Temporary branch reference |
+| 60 | Flash Coffee • Greenville | [Source](https://www.antaranews.com/berita/4807869/flash-coffee-mendapatkan-pendanaan-baru-sebesar-us-3-juta-untuk-percepat-ekspansi-dan-luncurkan-konsep-toko-baru-di-indonesia) | Brand example only — exact Greenville branch not confirmed. |

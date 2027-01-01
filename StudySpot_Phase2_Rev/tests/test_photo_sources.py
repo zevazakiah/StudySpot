@@ -24,7 +24,7 @@ def test_branch_photo_links_are_exact_and_never_cross_assigned():
     links = content.split("const venuePhotoLinks=Object.freeze({", 1)[1].split("function mediaFor(", 1)[0]
     photo_ids = {int(v) for v in re.findall(r"^\s*(\d+):Object\.freeze\(", photos, re.MULTILINE)}
     link_ids = {int(v) for v in re.findall(r"^\s*(\d+):Object\.freeze\(", links, re.MULTILINE)}
-    assert photo_ids == {1, 5, 6, 10, 15, 19, 20, 35, 37, 38, 42, 56}
+    assert photo_ids == set(venues) - {12, 48, 53, 54}
     assert link_ids == set(venues)
     for segment, ids in ((photos, photo_ids), (links, link_ids)):
         for ident in ids:
@@ -40,7 +40,7 @@ def test_static_preview_photo_mapping_is_identical():
     assert (ROOT / "web" / "app.js").read_text(encoding="utf-8") == (ROOT.parent / "docs" / "assets" / "app.js").read_text(encoding="utf-8")
 
 
-def test_brand_logos_match_catalog_and_photos_stay_in_detail():
+def test_brand_logos_match_catalog_and_photos_are_labeled_fallbacks():
     venues = {str(v["id"]): v["name"] for v in json.loads((ROOT / "data" / "places.json").read_text(encoding="utf-8"))}
     content = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
     mapping = json.loads(content.split("const brandLogos=Object.freeze(", 1)[1].split(");\nfunction brandInitials", 1)[0])
@@ -50,8 +50,11 @@ def test_brand_logos_match_catalog_and_photos_stay_in_detail():
         assert brand["url"].startswith("https://") and brand["source"].startswith("https://")
     card = content.split("function placeThumbnail(place){", 1)[1].split("function venuePhoto", 1)[0]
     assert "mediaFor(place,brandLogos)" in card
-    assert "venuePhotos" not in card and "photoUrl(" not in card
-    assert "brand-fallback" in card and "fallback,{once:true}" in card
+    assert "mediaFor(place,venuePhotos)" in card and "photoUrl(" in card
+    assert "Temporary photo — logo not available" in card
+    assert "brand-photo-fallback" in card
+    assert card.index("if(!media){photoFallback()") > card.index("mediaFor(place,brandLogos)")
+    assert "brand-fallback" in card and "photoFallback,{once:true}" in card and "initials,{once:true}" in card
 
 
 def test_media_source_handoff_covers_every_catalog_branch():
@@ -64,7 +67,7 @@ def test_media_source_handoff_covers_every_catalog_branch():
     for row in rows:
         assert row["Gallery / listing source"].startswith("https://")
         assert row["Google Maps"].startswith("https://")
-        if row["Photo status"] in {"Inline photo", "Campus context only"}:
+        if row["Photo status"] in {"Inline photo", "Campus context only", "Temporary photo reference"}:
             assert row["Photo original / project file"]
             assert row["Photo credit / source page"]
         else:

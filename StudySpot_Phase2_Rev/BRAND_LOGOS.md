@@ -30,3 +30,26 @@ The list uses real logos or brand-published profile marks for identification onl
 | 60 | Flash Coffee • Greenville | [Brand mark](https://ugc.production.linktr.ee/c6cc5aa5-1037-4537-bc60-f40a1b9df136_2024-PRIMARY-LOGO-YELLOW-ON-PINK.jpeg) | [Brand's own page](https://linktr.ee/flashcoffee_id) |
 
 Checked visually and for successful loads on 31 December 2026. The artwork is remote and may become unavailable; the initials fallback is intentional.
+
+## 1 January — provisional brand marks and photo fallback
+
+User requested adding plausible brand marks now for later correction. The following marks are referenced from brand, employer, or merchant profiles; uncertain marks are labeled temporary. Photo fallback in discovery is not represented as a logo.
+
+| ID | Place | Image | Source | Status |
+|---|---|---|---|---|
+| 1 | WARJON • Kemanggisan | [Mark](https://ugc.production.linktr.ee/4514595f-5c62-439b-998b-3f03859e559d_0679a648-feb4-4298-9931-af61390594a3.jpeg) | [Source](https://linktr.ee/warjon.nusantara) | Temporary candidate |
+| 6 | Serasan Coffee Community | [Mark](https://ugc.production.linktr.ee/a25f4d58-c009-4e1d-85cd-cd31e1f3b379_1.-LOGO-COLOR.png) | [Source](https://linktr.ee/serasancoffeeco) | Brand-published mark |
+| 7 | +62 Coffee & Space • Tanjung Duren | [Mark](https://ugc.production.linktr.ee/f97ba6f7-eff9-442e-93f7-490678bb40b9_1eb7d7f1-818f-4548-accb-c58aaf89c00d-canva-design.png) | [Source](https://linktr.ee/plusenamdua.id) | Brand-published mark |
+| 10 | DoRei Donuts & Jumbo Pizza • Palmerah | [Mark](https://images.glints.com/unsafe/1200x0/glints-dashboard.oss-ap-southeast-1.aliyuncs.com/company-logo/a6f897d801e46e00c4e7f37f1dd6ccdc.png) | [Source](https://glints.com/id/opportunities/jobs/social-media-specialist-cafe-and-fnb-brand/fff70d9a-7340-4fec-8c96-fe132c786f49) | Temporary candidate |
+| 11 | Kopi Noha • Kemanggisan | [Mark](https://images.glints.com/unsafe/glints-dashboard.oss-ap-southeast-1-internal.aliyuncs.com/company-logo/f236f840cf432592a8e2ab3028336fc8.png) | [Source](https://glints.com/id/companies/kopi-noha/4c227ff7-9cef-4033-8dfb-78de57ffc9af) | Temporary candidate |
+| 12 | Kemala Coffee | [Mark](https://ugc.production.linktr.ee/06f8e949-9ccd-4d8c-a92b-7650184c7f5d_KEMALA---LOGO2-DARK.png) | [Source](https://linktr.ee/coffeekemala) | Brand-published mark |
+| 13 | Chickin-san • Palmerah | [Mark](https://images.glints.com/unsafe/glints-dashboard.oss-ap-southeast-1-internal.aliyuncs.com/company-logo/ea8f6118c9f4697760b5fab066e9721e.png) | [Source](https://glints.com/id/en/companies/chickin-san/08286958-c781-4cc1-be41-ba3d4c34f3ca) | Temporary candidate |
+| 14 | Alana Justbaked • Kemanggisan | [Mark](https://images.glints.com/unsafe/70x70/glints-dashboard.oss-ap-southeast-1-internal.aliyuncs.com/company-logo/87bd78b53ed348b85bef13c576c8c47d.png) | [Source](https://glints.com/id/opportunities/jobs/host-live-talent/205c3aac-2c8f-4e9b-869b-e4e301b8f8bd) | Temporary candidate |
+| 19 | Library BINUS • Anggrek | [Mark](https://ugc.production.linktr.ee/yzH9GCySmy9xWmfOtcAs_u0r80YZVZYeUkH1D) | [Source](https://linktr.ee/binuslibrary) | Brand-published mark |
+| 22 | Firstly Coffee | [Mark](https://images.glints.com/unsafe/70x70/glints-dashboard.oss-ap-southeast-1-internal.aliyuncs.com/company-logo/dcec92adfbdace952c604275ac354ce3.png) | [Source](https://glints.com/id/opportunities/jobs/barista/6fa4cd12-9d9a-4e01-a399-c16dd44c271b) | Temporary candidate |
+| 28 | Upstairs Coffee Signature | [Mark](https://upstairssignature.cafe/assets/img/logo-dark.png) | [Source](https://upstairssignature.cafe/contact/) | Temporary candidate |
+| 41 | Satu Meja • Tanjung Duren | [Mark](https://r2.loker.id/logos/legacy/2022/01/Satu-Meja-Group-150x150.jpg) | [Source](https://www.loker.id/profile/satu-meja) | Temporary candidate |
+| 43 | CRAFTOTE Gallery & Coffee • Tomang | [Mark](https://craftotegallery.my.canva.site/company-profile/images/b4a6322324b5100694d4918a51eda5b6.png) | [Source](https://craftotegallery.my.canva.site/company-profile) | Brand-published mark |
+| 44 | Finka Coffee • Kelapa Dua | [Mark](https://images.glints.com/unsafe/glints-dashboard.oss-ap-southeast-1-internal.aliyuncs.com/company-logo/9a08ce46e5f43e92f0e49ef6e6acd906.jpeg) | [Source](https://glints.com/id/companies/finka-coffee/58c47f34-dad0-47f0-8473-4eb490b79186) | Temporary candidate |
+| 48 | Moriya Café • Green Ville | [Mark](https://recome-platform-idn-public.oss-ap-southeast-5.aliyuncs.com/uploads/2026/04/21/3c9c2be063e24328a557aa315aa772b8.jpg?x-oss-process=image%2Fresize%2Cw_1280%2Fformat%2Cwebp%2Fquality%2Cq_80) | [Source](https://www.recomeapp.com/en/shopinfo/2046604661123051520) | Temporary candidate |
+| 53 | Dakara Coffee and Tea | [Mark](https://ugc.production.linktr.ee/5d67409f-0104-4e14-ad98-6772b6917df4_dakara-fc-red.jpeg) | [Source](https://linktr.ee/Dakaracoffeeandtea) | Brand-published mark |

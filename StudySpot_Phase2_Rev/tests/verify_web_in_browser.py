@@ -44,7 +44,7 @@ def run_checks(url: str, *, live: bool) -> None:
             assert page.locator(".place-card").count() == 60
             assert page.locator(".gallery-action").count() == 60
             assert page.locator(".place-card .brand-tile").count() == 60
-            assert page.locator(".place-card img[src*=venue-photos]").count() == 0
+            assert page.locator(".place-card .brand-logo[src*=venue-photos]").count() == 0
             assert page.locator(".place-card .venue-cover").count() == 0
             assert page.locator("#search").count() == 1
             assert page.locator("#area").count() == 1
@@ -67,7 +67,7 @@ def run_checks(url: str, *, live: bool) -> None:
             page.locator("#close").click()
 
             page.locator("#search").fill("WARJON")
-            assert page.locator(".brand-fallback").count() == 1
+            assert page.locator(".brand-tile").count() == 1
             page.locator(".place-card").first.click()
             page.locator(".venue-cover").wait_for()
             assert page.locator(".venue-cover").evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")

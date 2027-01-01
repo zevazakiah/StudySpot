@@ -83,14 +83,17 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);bor
 @media(min-width:900px){.discovery{display:grid;grid-template-columns:270px minmax(0,1fr);gap:var(--s6);align-items:start}.pref-grid{grid-template-columns:1fr}.section-heading{margin-top:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-/* Brand directory tiles; actual venue photographs appear in the details dialog. */
+/* Brand directory tiles: logo first, temporary venue photo if the logo is missing. */
 .brand-tile{display:grid;place-items:center;background:#fff;border:1px solid var(--line);overflow:hidden;flex:none}
 .brand-tile.brand-dark{background:#1c2520}
 .brand-logo{display:block;width:100%;height:100%;padding:9px;object-fit:contain;object-position:center}
+.brand-tile.brand-photo-tile{background:var(--wash)}
+.brand-photo-fallback{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
 .brand-tile.brand-fallback{background:var(--wash);color:var(--accent)}
 .brand-initials{font-family:var(--serif);font-size:25px;line-height:1;font-weight:600;letter-spacing:-.7px}
 .venue-photo{margin:var(--s4) 0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .venue-cover{display:block;width:100%;max-height:360px;object-fit:contain;background:var(--wash)}
+.venue-brand-reference{display:block;width:min(160px,60%);height:160px;object-fit:contain;margin:16px auto;background:#fff;padding:8px;border-radius:8px}
 .venue-photo figcaption{padding:var(--s2) var(--s3);margin:0;color:var(--muted)}
 
 /* Discovery refresh: readable venue imagery and compact, task-led controls. */

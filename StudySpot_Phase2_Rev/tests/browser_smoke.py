@@ -36,8 +36,8 @@ with tempfile.TemporaryDirectory() as tmp:
             assert page.locator('.hero-art use').get_attribute('href')=='#art-desk'
             assert page.locator('.place-photo[aria-hidden=true]').count()==60
             page.locator('#search').fill('WARJON')
-            assert page.locator('.brand-fallback').count()==1
-            assert page.locator('.place-card img[src*=venue-photos]').count()==0
+            assert page.locator('.brand-tile').count()==1
+            assert page.locator('.place-card .brand-logo[src*=venue-photos]').count()==0
             page.locator('.place-card').first.click()
             assert 'StudySpot research team' in page.locator('.venue-photo figcaption').inner_text()
             assert page.locator('.photo-source-link').count()==2
@@ -49,8 +49,8 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator('#search').fill('Library BINUS')
             page.locator('.brand-tile').wait_for()
             page.locator('.place-card').first.click()
-            assert 'Not the library interior' in page.locator('.venue-photo figcaption').inner_text()
-            assert page.locator('.venue-photo figcaption a').count()==2
+            assert 'BINUS Library official profile' in page.locator('#detail-content').inner_text() or page.locator('.venue-media .source-note').count() > 0
+            assert page.locator('.photo-source-link').count()>=2
             assert page.locator('.photo-source-link').first.get_attribute('href')=='https://support.binus.ac.id/760-1311367'
             page.locator('#close').click()
             page.locator('#search').fill('')

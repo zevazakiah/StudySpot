@@ -78,6 +78,51 @@ function illustration(artName,extraClass){
 // Curated public-display assets are deliberately separate from the research and AI dataset.
 // Verify the branch name as well as the stable ID before showing an actual photo.
 const venuePhotos=Object.freeze({
+  2:Object.freeze({"name": "Tsuka Ramen • Kemanggisan", "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVYkNsZ9ll1GwhrEjULf_B86MJeeunYM50rcn_veUVgZZF5ckBuqnzClbEBHxTHHsBAoQcJ157UZAxHXxPhYgdqS4nzU9XhMh3Y8VJ3WHfQUZtqBc4SoILck0LTZ4KfwvI0jB_BDQRobKBUXd4jyof8rS4jNpEmJVCcmRbnRS7KlChV4XH1wBJPGPRgedj/w486-h640/WhatsApp%20Image%202026-11-10%20at%201.03.40%20AM.jpeg", "source": "https://jakbarfoodguide.blogspot.com/2026/11/food-hunting-di-jakbar-menilik-menu.html", "alt": "Tsuka Ramen Kemanggisan counter and entrance", "credit": "Photo: Jakbar Food Guide", "provisional": true}),
+  3:Object.freeze({"name": "The Cortado", "url": "https://photos.eatout.id/photos/16826.jpg", "source": "https://eatout.id/tempat/the-cortado-slipi-palmerah", "alt": "Temporary gallery image for The Cortado", "credit": "Photo: Maefina via EatOut", "provisional": true}),
+  4:Object.freeze({"name": "TOMORO Coffee • BINUS Anggrek", "url": "https://asset.kompas.com/crops/T9uhsL789ezvUI3sd815PQA9W30%3D/1x0%3A1600x1066/750x500/data/photo/2023/05/15/64624f91105fb.jpeg", "source": "https://www.kompas.com/food/read/2024/11/01/173300475/tomoro-coffee-targetkan-punya-1.000-gerai-pada-2024", "alt": "TOMORO Coffee brand example", "credit": "Photo: Kompas / TOMORO Coffee", "provisional": true, "photoType": "Brand example only — exact Binus Anggrek branch not confirmed."}),
+  7:Object.freeze({"name": "+62 Coffee & Space • Tanjung Duren", "url": "https://photos.eatout.id/photos/7640.jpg", "source": "https://eatout.id/tempat/62-coffee-space-tanjung-duren-tanjung-duren", "alt": "Temporary gallery image for +62 Coffee & Space • Tanjung Duren", "credit": "Photo: +62 Coffee & Space - Tanjung Duren via EatOut", "provisional": true}),
+  8:Object.freeze({"name": "Titik Koma • Kemanggisan", "url": "https://photos.eatout.id/photos/7642.jpg", "source": "https://eatout.id/tempat/titik-koma-tanjung-duren", "alt": "Titik Koma Tanjung Duren counter", "credit": "Photo: Titik Koma Tanjung Duren via EatOut", "provisional": true, "photoType": "Same-brand example: Tanjung Duren branch, not Kemanggisan."}),
+  9:Object.freeze({"name": "Aming Coffee • Tanjung Duren", "url": "https://photos.eatout.id/photos/7644.jpg", "source": "https://eatout.id/tempat/aming-coffee-tanjung-duren-tanjung-duren", "alt": "Temporary gallery image for Aming Coffee • Tanjung Duren", "credit": "Photo: Febianna Mogot via EatOut", "provisional": true}),
+  11:Object.freeze({"name": "Kopi Noha • Kemanggisan", "url": "https://photos.eatout.id/photos/13993.jpg", "source": "https://eatout.id/tempat/kopi-noha-kemanggisan-24-jam-slipi-palmerah", "alt": "Temporary gallery image for Kopi Noha • Kemanggisan", "credit": "Photo: Kopi Noha Kemanggisan 24 jam via EatOut", "provisional": true}),
+  13:Object.freeze({"name": "Chickin-san • Palmerah", "url": "https://img.caribisnis.id/biz/ch/chickin-san-palmerah-palm-imp1.jpg", "source": "https://caribisnis.id/restoran/jakarta-barat/palmerah/chickin-san-palmerah-palm-imp1", "alt": "Chickin-san Palmerah menu", "credit": "Photo: CariBisnis listing", "provisional": true, "photoType": "Menu reference only — not a venue interior."}),
+  14:Object.freeze({"name": "Alana Justbaked • Kemanggisan", "url": "https://awsimages.detik.net.id/community/media/visual/2026/01/12/alana-justbaked-1768205771953.jpeg?q=90&w=700", "source": "https://food.detik.com/foto-kuliner/d-8309015/artisan-bakery-terbaru-ini-punya-kue-dan-pastry-mulai-rp-8-ribuan", "alt": "Alana Justbaked Kemanggisan bakery counter", "credit": "Photo: detikcom / Riska Fitria", "provisional": true}),
+  16:Object.freeze({"name": "K3MART • Palmerah", "url": "https://hypelist.com/_next/image?url=https%3A%2F%2Fassets.hypelist.com%2Fplaces%252FChIJcZCr4qf3aS4RRWqXP-_5MyQ.png&w=1920&q=85", "source": "https://hypelist.com/public/hypelist/grub-and-chug-55fb12a1?item=b3c820eb-f059-4b94-8dc0-e5e40407e4ee", "alt": "K3MART at Tengah District Compound", "credit": "Photo: Hypelist venue listing", "provisional": true}),
+  17:Object.freeze({"name": "Kopi Selamat Pagi • Bang Pitung", "url": "https://www.gudangreview.com/images/w512-h640/kopi-selamat-pagi-palmerah.webp", "source": "https://www.gudangreview.com/2024/04/kopi-selamat-pagi-palmerah/", "alt": "Kopi Selamat Pagi Palmerah counter", "credit": "Photo: @saepulhdyt via Gudangreview", "provisional": true}),
+  18:Object.freeze({"name": "Toko Kopi TUKU • Kemanggisan", "url": "https://photos.eatout.id/photos/16857.jpg", "source": "https://eatout.id/tempat/toko-kopi-tuku-kemanggisan-slipi-palmerah", "alt": "Temporary gallery image for Toko Kopi TUKU • Kemanggisan", "credit": "Photo: Romi Yustira via EatOut", "provisional": true, "photoType": "Menu or product reference, not a venue interior."}),
+  19:Object.freeze({"name": "Library BINUS • Anggrek", "url": "https://ugc.production.linktr.ee/c2196cda-0d6b-4908-9aa3-36d69409bded_ANGGREK-DFC3E6A9-51C8-441D-B376-E6AF3C3344C9.jpeg", "source": "https://linktr.ee/binuslibrary", "alt": "Anggrek Library and Knowledge Center reception", "credit": "Photo: BINUS Library official profile", "provisional": false}),
+  21:Object.freeze({"name": "Fore Coffee Kemanggisan", "url": "https://images.bisnis.com/posts/2025/04/14/1869103/fore_1_1744096311.jpg", "source": "https://market.bisnis.com/read/20250414/192/1869103/bukan-exit-strategi-ini-alasan-fore-coffee-fore-ipo-di-tengah-gejolak-global", "alt": "Fore Coffee brand example", "credit": "Photo: Bisnis.com / Fore Coffee", "provisional": true, "photoType": "Brand example only — exact Kemanggisan branch not confirmed."}),
+  22:Object.freeze({"name": "Firstly Coffee", "url": "https://nibble-images.b-cdn.net/nibble/original_images/butterscotch-coffee-jakarta-04-.jpg", "source": "https://www.nibble.id/butterscotch-coffee-jakarta/", "alt": "Firstly Coffee drinks and food", "credit": "Photo: Firstly Coffee via Nibble", "provisional": true, "photoType": "Menu/product reference only — not a venue interior."}),
+  23:Object.freeze({"name": "Kopimpa Coffee", "url": "https://image.idntimes.com/post/20240706/1720233157744-b9525602b7a0cdcf30573dba18d33241-9caf2111d87f6314c89ce4102a70ca74.jpg", "source": "https://www.idntimes.com/food/dining-guide/5-tempat-nongkrong-favorit-anak-binus-kemanggisan-asyik-buat-ngumpul-01-534cy-y08lcl", "alt": "Kopimpa Coffee outdoor seating", "credit": "Photo: @kopimpacoffee via IDN Times", "provisional": true}),
+  24:Object.freeze({"name": "Kedai Kopi Koeii", "url": "https://photos.eatout.id/photos/16817.jpg", "source": "https://eatout.id/tempat/kedai-kopi-koeii-slipi-palmerah", "alt": "Temporary gallery image for Kedai Kopi Koeii", "credit": "Photo: EatOut photo listing via EatOut", "provisional": true}),
+  25:Object.freeze({"name": "DUE Coffee and Kitchen", "url": "https://photos.eatout.id/photos/13960.jpg", "source": "https://eatout.id/tempat/due-coffee-and-kitchen-kebon-jeruk", "alt": "Temporary gallery image for DUE Coffee and Kitchen", "credit": "Photo: Fredy Efendy via EatOut", "provisional": true}),
+  26:Object.freeze({"name": "Lola Coffee", "url": "https://photos.eatout.id/photos/13968.jpg", "source": "https://eatout.id/tempat/lola-coffee-kebayoran-lama", "alt": "Temporary gallery image for Lola Coffee", "credit": "Photo: Lola Coffee via EatOut", "provisional": true}),
+  27:Object.freeze({"name": "Foodsomnia", "url": "https://photos.eatout.id/photos/7594.jpg", "source": "https://eatout.id/tempat/foodsomnia-tanjung-duren", "alt": "Temporary gallery image for Foodsomnia", "credit": "Photo: Lilian Fauziah via EatOut", "provisional": true}),
+  28:Object.freeze({"name": "Upstairs Coffee Signature", "url": "https://photos.eatout.id/photos/4483.jpg", "source": "https://eatout.id/tempat/upstairs-coffee-signature-puri-indah", "alt": "Temporary gallery image for Upstairs Coffee Signature", "credit": "Photo: rony bilberry via EatOut", "provisional": true, "photoType": "Menu or product reference, not a venue interior."}),
+  29:Object.freeze({"name": "Gather Coffee & Kitchen", "url": "https://photos.eatout.id/photos/13957.jpg", "source": "https://eatout.id/tempat/gather-coffee-kitchen-kebon-jeruk", "alt": "Temporary gallery image for Gather Coffee & Kitchen", "credit": "Photo: EatOut photo listing via EatOut", "provisional": true}),
+  30:Object.freeze({"name": "RENZ CAFE", "url": "https://photos.eatout.id/photos/72904.jpg", "source": "https://eatout.id/tempat/renz-cafe-kebon-jeruk", "alt": "Temporary gallery image for RENZ CAFE", "credit": "Photo: EatOut photo listing via EatOut", "provisional": true}),
+  31:Object.freeze({"name": "Titik Koma • Tanjung Duren", "url": "https://photos.eatout.id/photos/7642.jpg", "source": "https://eatout.id/tempat/titik-koma-tanjung-duren", "alt": "Temporary gallery image for Titik Koma • Tanjung Duren", "credit": "Photo: Titik Koma Tanjung Duren via EatOut", "provisional": true}),
+  32:Object.freeze({"name": "Starbucks • Tanjung Duren Barat", "url": "https://photos.eatout.id/photos/7744.jpg", "source": "https://eatout.id/tempat/starbucks-tanjung-duren-tanjung-duren", "alt": "Temporary gallery image for Starbucks • Tanjung Duren Barat", "credit": "Photo: Jeffrey Liandi via EatOut", "provisional": true}),
+  33:Object.freeze({"name": "Morning Blues • Royal Mediterania", "url": "https://photos.eatout.id/photos/7645.jpg", "source": "https://eatout.id/tempat/morning-blues-tanjung-duren-jakarta-barat-grogol", "alt": "Temporary gallery image for Morning Blues • Royal Mediterania", "credit": "Photo: EatOut photo listing via EatOut", "provisional": true}),
+  34:Object.freeze({"name": "Starbucks • Kemanggisan Raya", "url": "https://photos.eatout.id/photos/16861.jpg", "source": "https://eatout.id/tempat/starbucks-kemanggisan-raya-slipi-palmerah", "alt": "Temporary gallery image for Starbucks • Kemanggisan Raya", "credit": "Photo: Starbucks Kemanggisan Raya via EatOut", "provisional": true}),
+  36:Object.freeze({"name": "Starbucks • Central Park L1", "url": "https://photos.eatout.id/photos/10845.jpg", "source": "https://eatout.id/tempat/starbucks-central-park-grogol", "alt": "Temporary gallery image for Starbucks • Central Park L1", "credit": "Photo: Rajawali Robert via EatOut", "provisional": true}),
+  39:Object.freeze({"name": "TOMORO Coffee • Tanjung Duren", "url": "https://asset.kompas.com/crops/T9uhsL789ezvUI3sd815PQA9W30%3D/1x0%3A1600x1066/750x500/data/photo/2023/05/15/64624f91105fb.jpeg", "source": "https://www.kompas.com/food/read/2024/11/01/173300475/tomoro-coffee-targetkan-punya-1-000-gerai-pada-2024", "alt": "TOMORO Coffee brand example", "credit": "Photo: Kompas / TOMORO Coffee", "provisional": true, "photoType": "Brand example only — exact Tanjung Duren branch not confirmed."}),
+  40:Object.freeze({"name": "Sudutsatu • Tanjung Duren", "url": "https://photos.eatout.id/photos/7599.jpg", "source": "https://eatout.id/tempat/sudutsatu-cafe-tanjung-duren", "alt": "Temporary gallery image for Sudutsatu • Tanjung Duren", "credit": "Photo: IM Traveller via EatOut", "provisional": true}),
+  41:Object.freeze({"name": "Satu Meja • Tanjung Duren", "url": "https://photos.eatout.id/photos/3470.jpg", "source": "https://eatout.id/tempat/satu-meja-tanjung-duren", "alt": "Temporary gallery image for Satu Meja • Tanjung Duren", "credit": "Photo: Rizky Ramadhan via EatOut", "provisional": true}),
+  43:Object.freeze({"name": "CRAFTOTE Gallery & Coffee • Tomang", "url": "https://media.suara.com/pictures/970x544/2025/07/07/64101-bri.jpg", "source": "https://jogja.suara.com/read/2025/07/07/192939/pasangan-couplepreneur-ini-dapat-dukungan-bri-ekspansi-bisnis-sampai-amerika", "alt": "Craftote Gallery and Coffee crafts display", "credit": "Photo: Suara.com / BRI", "provisional": true, "photoType": "Gallery reference — seating or exact showroom location not confirmed."}),
+  44:Object.freeze({"name": "Finka Coffee • Kelapa Dua", "url": "https://photos.eatout.id/photos/13961.jpg", "source": "https://eatout.id/tempat/finka-coffee-kebon-jeruk", "alt": "Temporary gallery image for Finka Coffee • Kelapa Dua", "credit": "Photo: EatOut photo listing via EatOut", "provisional": true}),
+  45:Object.freeze({"name": "Coffee House Kahwa • Pejompongan", "url": "https://photos.eatout.id/photos/16836.jpg", "source": "https://eatout.id/tempat/coffee-house-kahwa-slipi-palmerah", "alt": "Temporary gallery image for Coffee House Kahwa • Pejompongan", "credit": "Photo: Coffee House Kahwa via EatOut", "provisional": true, "photoType": "Menu or product reference, not a venue interior."}),
+  46:Object.freeze({"name": "Sohre Coffee • Bendungan Hilir", "url": "https://photos.eatout.id/photos/14442.jpg", "source": "https://eatout.id/tempat/sohre-coffee-sudirman-benhil", "alt": "Temporary gallery image for Sohre Coffee • Bendungan Hilir", "credit": "Photo: EatOut photo listing via EatOut", "provisional": true}),
+  47:Object.freeze({"name": "Fore Coffee • Green Ville", "url": "https://photos.eatout.id/photos/7649.jpg", "source": "https://eatout.id/tempat/fore-coffee-greenville-jakarta-tanjung-duren", "alt": "Temporary gallery image for Fore Coffee • Green Ville", "credit": "Photo: EatOut photo listing via EatOut", "provisional": true}),
+  49:Object.freeze({"name": "ON ROOF • Bendungan Hilir", "url": "https://photos.eatout.id/photos/14446.jpg", "source": "https://eatout.id/tempat/on-roof-sudirman-benhil", "alt": "Temporary gallery image for ON ROOF • Bendungan Hilir", "credit": "Photo: zahrardine via EatOut", "provisional": true}),
+  50:Object.freeze({"name": "C Code Coffee • Tomang", "url": "https://ak-d.tripcdn.com/images/1i6152224ogldemz4AFD8.jpg?proc=source%2Ftrip", "source": "https://www.trip.com/moments/detail/west-jakarta-1456608-11099644/", "alt": "C Code Coffee Tomang interior", "credit": "Photo: Trip.com contributor", "provisional": true}),
+  51:Object.freeze({"name": "Senusa Kopi Indonesia", "url": "https://photos.eatout.id/photos/16830.jpg", "source": "https://eatout.id/tempat/senusa-kopi-indonesia-slipi-palmerah", "alt": "Temporary gallery image for Senusa Kopi Indonesia", "credit": "Photo: EatOut photo listing via EatOut", "provisional": true}),
+  52:Object.freeze({"name": "Caffeine Suite • Duri Kepa", "url": "https://photos.eatout.id/photos/7812.jpg", "source": "https://eatout.id/tempat/caffeine-suite-tanjung-duren", "alt": "Temporary gallery image for Caffeine Suite • Duri Kepa", "credit": "Photo: EatOut photo listing via EatOut", "provisional": true}),
+  55:Object.freeze({"name": "Wa’Nick Cafe • Palmerah", "url": "https://photos.eatout.id/photos/16845.jpg", "source": "https://eatout.id/tempat/wa-nick-cafe-slipi-palmerah", "alt": "Temporary gallery image for Wa’Nick Cafe • Palmerah", "credit": "Photo: EatOut photo listing via EatOut", "provisional": true}),
+  57:Object.freeze({"name": "Arancia Cafe • Benhil", "url": "https://indonesiaexpat.id/wp-content/uploads/2026/03/Arancia-1.jpg", "source": "https://indonesiaexpat.id/lifestyle/food-drink/new-tables-in-jakarta-march-2026les/", "alt": "Arancia Cafe Benhil seating", "credit": "Photo: Indonesia Expat", "provisional": true}),
+  58:Object.freeze({"name": "ARAH Coffee • Tomang", "url": "https://d2jgpj59n9tcev.cloudfront.net/custom-assets/1/arah-coffee-tomang-0pLuk3zAE0sSjSYf1R5vwMLZWfvCF6qeGEN2c6hm.png", "source": "https://jendela.com/artikel/intermezzo/cafe-24-jam-tempat-nongkrong-malam-jakarta-barat", "alt": "ARAH Coffee Tomang interior", "credit": "Photo: Jendela.com", "provisional": true}),
+  59:Object.freeze({"name": "Hang Tuah • S. Parman", "url": "https://photos.eatout.id/photos/7704.jpg", "source": "https://eatout.id/tempat/hang-tuah-s-parman-grogol", "alt": "Temporary gallery image for Hang Tuah • S. Parman", "credit": "Photo: Ancilla Domini via EatOut", "provisional": true}),
+  60:Object.freeze({"name": "Flash Coffee • Greenville", "url": "https://cdn.antaranews.com/cache/1200x800/2025/05/02/Flash-Coffee-new.jpg", "source": "https://www.antaranews.com/berita/4807869/flash-coffee-mendapatkan-pendanaan-baru-sebesar-us-3-juta-untuk-percepat-ekspansi-dan-luncurkan-konsep-toko-baru-di-indonesia", "alt": "Flash Coffee new store concept", "credit": "Photo: Flash Coffee press release via ANTARA", "provisional": true, "photoType": "Brand example only — exact Greenville branch not confirmed."}),
   5:Object.freeze({"name": "Kopi Kenangan • Rawa Belong", "url": "https://cdn.kopikenangan.com/public/52be89db-0ff1-e6a8-e7aa-4116e0956fff", "source": "https://kenanganglobal.com/id/outlets/jakarta-barat", "alt": "Eksterior Kopi Kenangan Rawa Belong, direktori gerai resmi", "credit": "Photo: Kopi Kenangan, official outlet directory"}),
   6:Object.freeze({"name": "Serasan Coffee Community", "url": "https://www.oiarchitect.id/assets/img/works/serasan/05.jpg", "source": "https://www.oiarchitect.id/works/serasan", "alt": "Area duduk dan rak kopi Serasan Coffee Community, portofolio arsitek", "credit": "Photo: Oi Architect, project portfolio"}),
   10:Object.freeze({"name": "DoRei Donuts & Jumbo Pizza • Palmerah", "url": "https://cdn.snappbiz.com/dw9ARG0W9HBJpM2QTuThA0in4jg5lJPt/branches/outlet-kemanggisan-clean-landscape-6a34e46b0a5c3.jpg", "source": "https://dorei.co.id/outlets", "alt": "Eksterior DoRei Palmerah pada direktori resmi", "credit": "Photo: DoRei, official outlet directory"}),
@@ -91,11 +136,6 @@ const venuePhotos=Object.freeze({
   1:Object.freeze({name:'WARJON • Kemanggisan',file:'warjon-cover.webp',
     alt:'Wooden bench seating and table inside WARJON Kemanggisan',
     credit:'Photo: StudySpot research team · cropped for privacy'}),
-  19:Object.freeze({name:'Library BINUS • Anggrek',file:'binus-anggrek-exterior.webp',
-    alt:'Exterior of BINUS Anggrek campus building, photographed in January 2010, not the library interior',
-    credit:'Campus exterior, 2010 · Ivan Akira / Wikimedia Commons · resized WebP',
-    source:'https://commons.wikimedia.org/wiki/File:Anggrek_Campus_-_Bina_Nusantara_University.JPG',
-    license:'https://creativecommons.org/licenses/by-sa/3.0/',licenseLabel:'CC BY-SA 3.0',context:true})
 });
 const venuePhotoLinks=Object.freeze({
   21:Object.freeze({name:"Fore Coffee Kemanggisan",url:"https://eatout.id/tempat/fore-coffee-kemanggisan-slipi-palmerah",label:"Branch listing — address needs confirmation"}),
@@ -283,6 +323,102 @@ const brandLogos=Object.freeze({
     "name": "Flash Coffee \u2022 Greenville",
     "url": "https://ugc.production.linktr.ee/c6cc5aa5-1037-4537-bc60-f40a1b9df136_2024-PRIMARY-LOGO-YELLOW-ON-PINK.jpeg",
     "source": "https://linktr.ee/flashcoffee_id"
+  },
+  "1": {
+    "name": "WARJON \u2022 Kemanggisan",
+    "url": "https://ugc.production.linktr.ee/4514595f-5c62-439b-998b-3f03859e559d_0679a648-feb4-4298-9931-af61390594a3.jpeg",
+    "source": "https://linktr.ee/warjon.nusantara",
+    "provisional": true
+  },
+  "6": {
+    "name": "Serasan Coffee Community",
+    "url": "https://ugc.production.linktr.ee/a25f4d58-c009-4e1d-85cd-cd31e1f3b379_1.-LOGO-COLOR.png",
+    "source": "https://linktr.ee/serasancoffeeco",
+    "provisional": false
+  },
+  "7": {
+    "name": "+62 Coffee & Space \u2022 Tanjung Duren",
+    "url": "https://ugc.production.linktr.ee/f97ba6f7-eff9-442e-93f7-490678bb40b9_1eb7d7f1-818f-4548-accb-c58aaf89c00d-canva-design.png",
+    "source": "https://linktr.ee/plusenamdua.id",
+    "provisional": false
+  },
+  "10": {
+    "name": "DoRei Donuts & Jumbo Pizza \u2022 Palmerah",
+    "url": "https://images.glints.com/unsafe/1200x0/glints-dashboard.oss-ap-southeast-1.aliyuncs.com/company-logo/a6f897d801e46e00c4e7f37f1dd6ccdc.png",
+    "source": "https://glints.com/id/opportunities/jobs/social-media-specialist-cafe-and-fnb-brand/fff70d9a-7340-4fec-8c96-fe132c786f49",
+    "provisional": true
+  },
+  "11": {
+    "name": "Kopi Noha \u2022 Kemanggisan",
+    "url": "https://images.glints.com/unsafe/glints-dashboard.oss-ap-southeast-1-internal.aliyuncs.com/company-logo/f236f840cf432592a8e2ab3028336fc8.png",
+    "source": "https://glints.com/id/companies/kopi-noha/4c227ff7-9cef-4033-8dfb-78de57ffc9af",
+    "provisional": true
+  },
+  "12": {
+    "name": "Kemala Coffee",
+    "url": "https://ugc.production.linktr.ee/06f8e949-9ccd-4d8c-a92b-7650184c7f5d_KEMALA---LOGO2-DARK.png",
+    "source": "https://linktr.ee/coffeekemala",
+    "provisional": false
+  },
+  "13": {
+    "name": "Chickin-san \u2022 Palmerah",
+    "url": "https://images.glints.com/unsafe/glints-dashboard.oss-ap-southeast-1-internal.aliyuncs.com/company-logo/ea8f6118c9f4697760b5fab066e9721e.png",
+    "source": "https://glints.com/id/en/companies/chickin-san/08286958-c781-4cc1-be41-ba3d4c34f3ca",
+    "provisional": true
+  },
+  "14": {
+    "name": "Alana Justbaked \u2022 Kemanggisan",
+    "url": "https://images.glints.com/unsafe/70x70/glints-dashboard.oss-ap-southeast-1-internal.aliyuncs.com/company-logo/87bd78b53ed348b85bef13c576c8c47d.png",
+    "source": "https://glints.com/id/opportunities/jobs/host-live-talent/205c3aac-2c8f-4e9b-869b-e4e301b8f8bd",
+    "provisional": true
+  },
+  "19": {
+    "name": "Library BINUS \u2022 Anggrek",
+    "url": "https://ugc.production.linktr.ee/yzH9GCySmy9xWmfOtcAs_u0r80YZVZYeUkH1D",
+    "source": "https://linktr.ee/binuslibrary",
+    "provisional": false
+  },
+  "22": {
+    "name": "Firstly Coffee",
+    "url": "https://images.glints.com/unsafe/70x70/glints-dashboard.oss-ap-southeast-1-internal.aliyuncs.com/company-logo/dcec92adfbdace952c604275ac354ce3.png",
+    "source": "https://glints.com/id/opportunities/jobs/barista/6fa4cd12-9d9a-4e01-a399-c16dd44c271b",
+    "provisional": true
+  },
+  "28": {
+    "name": "Upstairs Coffee Signature",
+    "url": "https://upstairssignature.cafe/assets/img/logo-dark.png",
+    "source": "https://upstairssignature.cafe/contact/",
+    "provisional": true
+  },
+  "41": {
+    "name": "Satu Meja \u2022 Tanjung Duren",
+    "url": "https://r2.loker.id/logos/legacy/2022/01/Satu-Meja-Group-150x150.jpg",
+    "source": "https://www.loker.id/profile/satu-meja",
+    "provisional": true
+  },
+  "43": {
+    "name": "CRAFTOTE Gallery & Coffee \u2022 Tomang",
+    "url": "https://craftotegallery.my.canva.site/company-profile/images/b4a6322324b5100694d4918a51eda5b6.png",
+    "source": "https://craftotegallery.my.canva.site/company-profile",
+    "provisional": false
+  },
+  "44": {
+    "name": "Finka Coffee \u2022 Kelapa Dua",
+    "url": "https://images.glints.com/unsafe/glints-dashboard.oss-ap-southeast-1-internal.aliyuncs.com/company-logo/9a08ce46e5f43e92f0e49ef6e6acd906.jpeg",
+    "source": "https://glints.com/id/companies/finka-coffee/58c47f34-dad0-47f0-8473-4eb490b79186",
+    "provisional": true
+  },
+  "48": {
+    "name": "Moriya Caf\u00e9 \u2022 Green Ville",
+    "url": "https://recome-platform-idn-public.oss-ap-southeast-5.aliyuncs.com/uploads/2026/04/21/3c9c2be063e24328a557aa315aa772b8.jpg?x-oss-process=image%2Fresize%2Cw_1280%2Fformat%2Cwebp%2Fquality%2Cq_80",
+    "source": "https://www.recomeapp.com/en/shopinfo/2046604661123051520",
+    "provisional": true
+  },
+  "53": {
+    "name": "Dakara Coffee and Tea",
+    "url": "https://ugc.production.linktr.ee/5d67409f-0104-4e14-ad98-6772b6917df4_dakara-fc-red.jpeg",
+    "source": "https://linktr.ee/Dakaracoffeeandtea",
+    "provisional": false
   }
 });
 function brandInitials(place){
@@ -295,35 +431,54 @@ function brandInitials(place){
 function placeThumbnail(place){
   const tile=node('span','place-photo brand-tile');
   tile.setAttribute('aria-hidden','true');
-  const fallback=()=>{
-    tile.classList.remove('brand-dark');
+  const initials=()=>{
+    tile.classList.remove('brand-dark','brand-photo-tile');
     tile.classList.add('brand-fallback');
-    tile.title='Initials only — verified brand logo unavailable';
+    tile.title='Initials only — image unavailable';
     tile.replaceChildren(node('span','brand-initials',brandInitials(place)));
   };
+  const photoFallback=()=>{
+    tile.classList.remove('brand-dark','brand-fallback');
+    const photo=mediaFor(place,venuePhotos);
+    if(!photo){initials();return}
+    tile.classList.add('brand-photo-tile');
+    tile.title='Temporary photo — logo not available';
+    const img=node('img','brand-photo-fallback');img.alt='';img.loading='lazy';img.decoding='async';
+    img.referrerPolicy='no-referrer';
+    img.addEventListener('error',initials,{once:true});img.src=photoUrl(photo);
+    tile.replaceChildren(img);
+  };
   const media=mediaFor(place,brandLogos);
-  if(!media){fallback();return tile}
+  if(!media){photoFallback();return tile}
   if(media.dark)tile.classList.add('brand-dark');
-  tile.title='Brand logo';
+  tile.title=media.provisional?'Brand logo candidate — needs confirmation':'Brand logo';
   const img=node('img','brand-logo');img.alt='';img.loading='lazy';img.decoding='async';
   img.referrerPolicy='no-referrer';
-  img.addEventListener('error',fallback,{once:true});
+  img.addEventListener('error',photoFallback,{once:true});
   img.src=media.url;tile.append(img);return tile;
 }
 function venuePhoto(place){
   const section=node('section','venue-media');
-  const unavailable=()=>node('p','source-note','No inline photo for this branch; open the original photo sources below.');
+  const unavailable=()=>node('p','source-note','No branch photo available yet; open the original photo sources below.');
   const media=mediaFor(place,venuePhotos);
   if(media){
     const figure=node('figure','venue-photo'),img=node('img','venue-cover');
     img.alt=media.alt;img.decoding='async';img.referrerPolicy='no-referrer';
     img.addEventListener('error',()=>figure.replaceWith(unavailable()),{once:true});
     img.src=photoUrl(media);
-    const caption=node('figcaption','source-note',media.credit+(media.context?' · Not the library interior.':' · Historical photo, not live availability.'));
+    const caption=node('figcaption','source-note',media.credit+(media.provisional?' · Temporary reference — verify photo/branch.':'')+(media.photoType?' · '+media.photoType:'')+(media.context?' · Not the library interior.':' · Historical photo, not live availability.'));
     if(media.source&&!media.license)caption.append(document.createTextNode(' · '),safeLink(media.source,'Sumber foto'));
     if(media.source&&media.license){caption.append(document.createTextNode(' · '),safeLink(media.source,'Original photo ↗'),document.createTextNode(' · '),safeLink(media.license,media.licenseLabel));}
     figure.append(img,caption);section.append(figure);
-  }else section.append(unavailable());
+  }else{
+    const brand=mediaFor(place,brandLogos);
+    if(brand){
+      const figure=node('figure','venue-photo'),img=node('img','venue-brand-reference');
+      img.alt=place.name+' brand mark';img.decoding='async';img.referrerPolicy='no-referrer';
+      img.addEventListener('error',()=>figure.replaceWith(unavailable()),{once:true});
+      img.src=brand.url;figure.append(img,node('figcaption','source-note','Brand reference only — branch photo unavailable.'));section.append(figure);
+    }else section.append(unavailable());
+  }
   const sources=node('div','detail-photo');
   sources.append(node('h3','score-title','Venue photos'));
   const links=node('div','external-links'),gallery=mediaFor(place,venuePhotoLinks);
@@ -332,7 +487,7 @@ function venuePhoto(place){
   links.append(safeLink(place.profile_url||place.maps_url,'View photos on Google Maps ↗','photo-source-link'));
   sources.append(links);
   const brand=mediaFor(place,brandLogos);
-  if(brand){const credit=node('p','source-note');credit.append(safeLink(brand.source,'Brand logo source ↗','brand-source-link'));sources.append(credit)}
+  if(brand){const credit=node('p','source-note');credit.append(safeLink(brand.source,brand.provisional?'Temporary logo source ↗':'Brand logo source ↗','brand-source-link'));sources.append(credit)}
   section.append(sources);return section;
 }
 function emptyState(root){
