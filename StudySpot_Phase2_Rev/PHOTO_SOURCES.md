@@ -173,3 +173,16 @@ Owner requested provisional photos and logos now, with corrections later. The li
 | 58 | ARAH Coffee • Tomang | [Source](https://jendela.com/artikel/intermezzo/cafe-24-jam-tempat-nongkrong-malam-jakarta-barat) | Temporary branch reference |
 | 59 | Hang Tuah • S. Parman | [Source](https://eatout.id/tempat/hang-tuah-s-parman-grogol) | Temporary branch reference |
 | 60 | Flash Coffee • Greenville | [Source](https://www.antaranews.com/berita/4807869/flash-coffee-mendapatkan-pendanaan-baru-sebesar-us-3-juta-untuk-percepat-ekspansi-dan-luncurkan-konsep-toko-baru-di-indonesia) | Brand example only — exact Greenville branch not confirmed. |
+
+### Browser delivery follow-up
+
+The cloud browser triggered security verification on the EatOut image host (the public source pages and URLs are still available to the user). Replaced nine candidate primary images with alternate venue-specific references, retaining gallery links. Image failures show the original source link instead of silently hiding it. No gallery photos were copied or rehosted.
+- ID 3: [Photo: @the.cortado via Cove](https://blog.cove.id/tempat-makan-di-binus-kemanggisan/).
+- ID 9: [Photo: Jendela.com](https://jendela.com/artikel/intermezzo/cafe-24-jam-tempat-nongkrong-malam-jakarta-barat).
+- ID 11: [Photo: Jendela.com](https://jendela.com/artikel/intermezzo/cafe-24-jam-tempat-nongkrong-malam-jakarta-barat).
+- ID 27: [Photo: Foodsomnia job listing via AtmaGo](https://www.atmago.com/loker/dibutuhkan-outlet-crew-waitress-di-foodsomnia-tanjung-duren_79a78431-7595-4f38-824a-e866fa88fa90).
+- ID 33: [Photo: Jendela.com](https://jendela.com/artikel/intermezzo/cafe-24-jam-tempat-nongkrong-malam-jakarta-barat).
+- ID 41: [Photo: Pergi Kuliner via Rumah123](https://www.rumah123.com/explore/kota-jakarta-barat/restoran-di-jakarta-barat/).
+- ID 46: [Photo: Berita Nasional](https://beritanasional.com/detail/83337/5-kafe-di-bendungan-hilir-yang-asyik-jadi-tempat-nongkrong-seharian).
+- ID 51: [Photo: Alfiylk27 via Kumparan](https://kumparan.com/alfiylk27/senusa-kopi-indonesia-kedai-kopi-bernuansa-bali-di-slipi-jakarta-barat-1xqs5ywcGry).
+- ID 52: [Photo: Nibble](https://www.nibble.id/cafe-di-jakarta-barat-yang-instagramable/).
