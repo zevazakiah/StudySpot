@@ -473,35 +473,36 @@ function placeThumbnail(place){
 function venuePhoto(place){
   const section=node('section','venue-media');
   const media=mediaFor(place,venuePhotos);
-  const unavailable=()=>{const note=node('p','source-note',media?'Photo could not load. ':'No branch photo available yet; open the original photo sources below.');if(media?.source)note.append(safeLink(media.source,'Open original photo source ↗'));return note};
+  const unavailable=()=>node('p','source-note',media?'Photo unavailable.':'No venue photo yet.');
   if(media){
     const figure=node('figure','venue-photo'),img=node('img','venue-cover');
     img.alt=media.alt;img.decoding='async';img.referrerPolicy='no-referrer';
     img.addEventListener('error',()=>figure.replaceWith(unavailable()),{once:true});
     img.src=photoUrl(media);
-    const caption=node('figcaption','source-note',media.credit+(media.provisional?' · Temporary reference — verify photo/branch.':'')+(media.photoType?' · '+media.photoType:'')+(media.context?' · Not the library interior.':' · Historical photo, not live availability.'));
-    if(media.source&&!media.license)caption.append(document.createTextNode(' · '),safeLink(media.source,'Sumber foto'));
-    if(media.source&&media.license){caption.append(document.createTextNode(' · '),safeLink(media.source,'Original photo ↗'),document.createTextNode(' · '),safeLink(media.license,media.licenseLabel));}
-    figure.append(img,caption);section.append(figure);
+    figure.append(img);
+    // Detailed credits are in MEDIA_SOURCES.csv and PHOTO_SOURCES.md.
+    // Keep only the short context needed to avoid treating a reference as the actual branch.
+    const context=place.id===8?'Different branch · Tanjung Duren':
+      media.photoType?.startsWith('Brand example')?'Brand example · branch unverified':
+      /menu|product/i.test(media.photoType||'')?'Menu photo':
+      media.photoType?.startsWith('Gallery reference')?'Gallery photo · seating unverified':
+      media.context?'Campus exterior':media.provisional?'Reference photo':'';
+    if(context||media.license){
+      const caption=node('figcaption','source-note',context);
+      if(media.license){caption.append(document.createTextNode((context?' · ':'')+media.credit+' · '),safeLink(media.source,'Original photo ↗'),document.createTextNode(' · '),safeLink(media.license,media.licenseLabel));}
+      figure.append(caption);
+    }
+    section.append(figure);
   }else{
     const brand=mediaFor(place,brandLogos);
     if(brand){
       const figure=node('figure','venue-photo'),img=node('img','venue-brand-reference');
       img.alt=place.name+' brand mark';img.decoding='async';img.referrerPolicy='no-referrer';
       img.addEventListener('error',()=>figure.replaceWith(unavailable()),{once:true});
-      img.src=brand.url;figure.append(img,node('figcaption','source-note','Brand reference only — branch photo unavailable.'));section.append(figure);
+      img.src=brand.url;figure.append(img,node('figcaption','source-note','Logo only'));section.append(figure);
     }else section.append(unavailable());
   }
-  const sources=node('div','detail-photo');
-  sources.append(node('h3','score-title','Venue photos'));
-  const links=node('div','external-links'),gallery=mediaFor(place,venuePhotoLinks);
-  if(gallery)links.append(safeLink(gallery.url,gallery.label+' ↗','photo-source-link'));
-  if(place.id===21&&place.name==='Fore Coffee Kemanggisan'){links.append(safeLink('https://fore.coffee/store/','Official outlet directory ↗','photo-source-link'));sources.append(node('p','source-note','Address differs between the research listing and official directory. Confirm the branch before assigning a photo.'));}
-  links.append(safeLink(place.profile_url||place.maps_url,'View photos on Google Maps ↗','photo-source-link'));
-  sources.append(links);
-  const brand=mediaFor(place,brandLogos);
-  if(brand){const credit=node('p','source-note');credit.append(safeLink(brand.source,brand.provisional?'Temporary logo source ↗':'Brand logo source ↗','brand-source-link'));sources.append(credit)}
-  section.append(sources);return section;
+  return section;
 }
 function emptyState(root){
   const box=node('div','empty');
@@ -559,13 +560,13 @@ const direct=Number(new URLSearchParams(window.location.search).get('place'));
 if(Number.isSafeInteger(direct)&&direct>0&&allPlaces.some(p=>p.id===direct))openPlace(direct);
 }catch(e){if(e.name!=='AbortError'&&ctrl===request){$('places').replaceChildren();const retryButton=node('button','secondary','Try again');retryButton.type='button';retryButton.addEventListener('click',load);$('error').replaceChildren('Could not load study places. Check your connection. ',retryButton);$('error').hidden=false;$('count').textContent='Unavailable'}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
 async function recommend(e){e.preventDefault();if(request)request.abort();const ctrl=new AbortController();request=ctrl;$('error').hidden=true;$('places').setAttribute('aria-busy','true');const p=readPrefs(),q=$('search').value.trim().toLocaleLowerCase(),area=$('area').value;try{const d=await json('/api/recommendations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:ctrl.signal});if(ctrl!==request)return;current=d.places;ranking=true;
- $('result-note').textContent='Ranked using sourced straight-line distances from BINUS Anggrek (not road distance).'+(p.mode!=='any'?' Study-mode suitability is not yet measured.':'');
+ $('result-note').textContent='Ranked by preferences and straight-line distance from BINUS Anggrek.'+(p.mode!=='any'?' Study-mode suitability is not yet measured.':'');
  appliedQuery=q;appliedArea=area;storageSet('studyspot-preferences-v2',JSON.stringify(p));filter();$('result-note').scrollIntoView({block:'nearest'})}catch(e){if(e.name!=='AbortError'&&ctrl===request){$('error').textContent='Could not calculate recommendations. Please try again.';$('error').hidden=false}}finally{if(ctrl===request)$('places').setAttribute('aria-busy','false')}}
 $('preferences').addEventListener('submit',recommend);
 // Search and area are discovery filters; apply them immediately without retraining or resending recommendation requests.
 $('search').addEventListener('input',()=>{appliedQuery=$('search').value.trim().toLocaleLowerCase();filter()});
 $('area').addEventListener('change',()=>{appliedArea=$('area').value;filter()});
-$('browse').addEventListener('click',()=>{savedOnly=false;refreshUtilities();if(request)request.abort();$('preferences').reset();$('search').value='';$('area').value='';appliedQuery='';appliedArea='';storageSet('studyspot-preferences-v2',JSON.stringify(readPrefs()));$('error').hidden=true;if(!allPlaces.length){load();return}current=allPlaces;ranking=false;$('result-note').textContent='Research candidates · Recheck reported details before visiting.';$('places').setAttribute('aria-busy','false');filter()});
+$('browse').addEventListener('click',()=>{savedOnly=false;refreshUtilities();if(request)request.abort();$('preferences').reset();$('search').value='';$('area').value='';appliedQuery='';appliedArea='';storageSet('studyspot-preferences-v2',JSON.stringify(readPrefs()));$('error').hidden=true;if(!allPlaces.length){load();return}current=allPlaces;ranking=false;$('result-note').textContent='Explore nearby study spaces.';$('places').setAttribute('aria-busy','false');filter()});
 function showView(next){view=next;$('list-view').setAttribute('aria-pressed',String(next==='list'));$('map-view').setAttribute('aria-pressed',String(next==='map'));$('places').hidden=next!=='list';$('map-panel').hidden=next!=='map';if(next==='map')syncMap()}
 $('list-view').addEventListener('click',()=>showView('list'));
 $('map-view').addEventListener('click',()=>showView('map'));
@@ -790,13 +791,13 @@ function appendFeedback(placeId, root, signal){
   });
 }
 
-async function openPlace(id){if(detailRequest)detailRequest.abort();const ctrl=new AbortController();detailRequest=ctrl;const dialog=$('detail'),root=$('detail-content');const loading=node('h2','detail-title','Loading…');loading.id='detail-title';root.replaceChildren(loading);if(!dialog.open)dialog.showModal();try{const p=await json('/api/places/'+id,{signal:ctrl.signal});if(ctrl!==detailRequest||!dialog.open)return;const heading=node('h2','detail-title',p.name);heading.id='detail-title';const dl=node('dl','details');const ranked=ranking?current.find(x=>x.id===id):null;for(const [label,value] of [['Estimated price',price(p)],['Cooling',unknown(p.cooling)],['Wi-Fi',unknown(p.wifi)],['Power outlets',unknown(p.outlets)],['Seating',unknown(p.seating)],['Cleanliness',unknown(p.cleanliness)],['Opening hours (WIB)',unknown(p.hours)],['Distance from BINUS (straight-line)',p.campus_distance_km!=null?`${p.campus_distance_km} km (research sheet)`:'Not verified'],['Category',unknown(p.category)],['Public contact',unknown(p.public_contact)]]){const wrap=node('div');wrap.append(node('dt','',label),node('dd','',value));dl.append(wrap)}heading.tabIndex=-1;
+async function openPlace(id){if(detailRequest)detailRequest.abort();const ctrl=new AbortController();detailRequest=ctrl;const dialog=$('detail'),root=$('detail-content');const loading=node('h2','detail-title','Loading…');loading.id='detail-title';root.replaceChildren(loading);if(!dialog.open)dialog.showModal();try{const p=await json('/api/places/'+id,{signal:ctrl.signal});if(ctrl!==detailRequest||!dialog.open)return;const heading=node('h2','detail-title',p.name);heading.id='detail-title';const dl=node('dl','details');const ranked=ranking?current.find(x=>x.id===id):null;for(const [label,value] of [['Estimated price',price(p)],['Cooling',unknown(p.cooling)],['Wi-Fi',unknown(p.wifi)],['Power outlets',unknown(p.outlets)],['Seating',unknown(p.seating)],['Cleanliness',unknown(p.cleanliness)],['Opening hours (WIB)',unknown(p.hours)],['Distance from BINUS (straight-line)',p.campus_distance_km!=null?`${p.campus_distance_km} km`:'Not verified'],['Category',unknown(p.category)],['Public contact',unknown(p.public_contact)]]){const wrap=node('div');wrap.append(node('dt','',label),node('dd','',value));dl.append(wrap)}heading.tabIndex=-1;
 const seatRow=node('div'),seatValue=node('dd','',seatAvailability(id));seatValue.dataset.seatAvailability='';
 seatRow.append(node('dt','','Available chairs'),seatValue);dl.append(seatRow);
-root.replaceChildren(heading,node('p','detail-address',p.address),node('span','tag unknown',p.verification),venuePhoto(p),dl);
-root.append(node('p','source-note','Chair counts are estimates from confirmed uploaded media, not total venue capacity or live availability.'),node('h3','score-title','Research notes'),node('p','source-note',p.source_note));if(p.raw_observations?.wifi&&!p.wifi)root.append(node('p','source-note',`Original Wi-Fi note (Indonesian): ${p.raw_observations.wifi}`));
-root.append(node('h3','score-title','Popular Times'),node('p','source-note',p.popularity_research_present?'Historical observations were recorded in the research sheet. Open the original Google profile to check availability and current conditions. No copied hourly chart is embedded.':'No historical chart was recorded for this branch. Google may show more information on the live profile.'));
-const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'Check Popular Times on Google ↗'));if(mediaFor(p,venuePhotoLinks)?.url!==p.source_url)external.append(safeLink(p.source_url,'Open comparison source ↗'));root.append(external);
+root.replaceChildren(heading,node('p','detail-address',p.address),venuePhoto(p),dl);
+if(p.verification==='Access needs confirmation')root.insertBefore(node('span','tag unknown','Confirm access'),root.children[2]);
+root.append(node('p','source-note','Chair counts are estimates from uploaded media, not live availability.'));
+const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'));root.append(external);
 if(staticPreview)return;
 appendOccupancy(id,root,ctrl.signal);
 appendPretrainedAnalysis(id,root,ctrl.signal);
@@ -805,7 +806,7 @@ try{
   const ml=await json('/api/ml/similar/'+id+'?limit=3',{signal:ctrl.signal});
   if(ctrl!==detailRequest||!dialog.open)return;
   root.append(node('h3','score-title','Discover similar study spaces (unsupervised ML)'));
-  root.append(node('p','source-note',`Segment ${ml.cluster_id}. Similarity uses price, sourced campus distance, facilities and seating; not actual study satisfaction.`));
+  root.append(node('p','source-note',`Segment ${ml.cluster_id}. Similarity uses price, campus distance, facilities and seating; not actual study satisfaction.`));
   for(const neighbor of ml.similar){
     const b=node('button','secondary',neighbor.name);
     b.type='button';

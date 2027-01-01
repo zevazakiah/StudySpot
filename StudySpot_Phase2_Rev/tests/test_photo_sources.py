@@ -33,7 +33,7 @@ def test_branch_photo_links_are_exact_and_never_cross_assigned():
             # The JS checks both the ID and EXACT venue name before displaying it.
             assert venues[ident] in block.group(1)
     assert "mediaFor(place,venuePhotos)" in content
-    assert "mediaFor(place,venuePhotoLinks)" in content
+    assert "const venuePhotoLinks=Object.freeze(" in content
 
 
 def test_static_preview_photo_mapping_is_identical():
@@ -72,3 +72,26 @@ def test_media_source_handoff_covers_every_catalog_branch():
             assert row["Photo credit / source page"]
         else:
             assert not row["Photo original / project file"]
+
+
+def test_clean_ui_preserves_source_documentation():
+    import csv
+    contents = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
+    detail = contents.split("async function openPlace(id)", 1)[1]
+    photo = contents.split("function venuePhoto(place){", 1)[1].split("function emptyState", 1)[0]
+    for label in ("Research notes", "Popular Times", "Open comparison source"):
+        assert label not in detail
+    for label in ("Sumber foto", "Brand logo source", "Open original photo source", "Temporary reference — verify photo/branch"):
+        assert label not in photo
+    assert "Different branch · Tanjung Duren" in photo
+    assert "media.license" in photo
+    assert "Open in Google Maps" in detail
+    records = json.loads((ROOT / "data" / "places.json").read_text(encoding="utf-8"))
+    with (ROOT / "DATA_SOURCES.csv").open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == len(records) == 60
+    for row, record in zip(rows, records):
+        assert row["id"] == str(record["id"])
+        assert row["source_url"] == record["source_url"]
+        assert row["source_note"] == (record["source_note"] or "")
+    assert (ROOT / "MEDIA_SOURCES.csv").is_file()

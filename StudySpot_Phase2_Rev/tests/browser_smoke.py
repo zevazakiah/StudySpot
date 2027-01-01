@@ -39,9 +39,9 @@ with tempfile.TemporaryDirectory() as tmp:
             assert page.locator('.brand-tile').count()==1
             assert page.locator('.place-card .brand-logo[src*=venue-photos]').count()==0
             page.locator('.place-card').first.click()
-            assert 'StudySpot research team' in page.locator('.venue-photo figcaption').inner_text()
-            assert page.locator('.photo-source-link').count()==2
-            assert page.locator('.photo-source-link').first.get_attribute('href')=='https://restaurantguru.com/WARJON-Kemanggisan-West-Jakarta'
+            assert page.locator('.venue-photo figcaption').count()==0
+            assert page.locator('.photo-source-link, .brand-source-link').count()==0
+            assert page.get_by_role('link',name='Open in Google Maps ↗').count()==1
             assert 'Source: group research sheet' not in page.locator('#detail-content').inner_text()
             assert 'Recheck before visiting.' not in page.locator('#detail-content').inner_text()
             assert page.locator('.venue-cover').evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
@@ -49,9 +49,9 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator('#search').fill('Library BINUS')
             page.locator('.brand-tile').wait_for()
             page.locator('.place-card').first.click()
-            assert 'BINUS Library official profile' in page.locator('#detail-content').inner_text() or page.locator('.venue-media .source-note').count() > 0
-            assert page.locator('.photo-source-link').count()>=2
-            assert page.locator('.photo-source-link').first.get_attribute('href')=='https://support.binus.ac.id/760-1311367'
+            assert 'Research notes' not in page.locator('#detail-content').inner_text()
+            assert 'Popular Times' not in page.locator('#detail-content').inner_text()
+            assert page.get_by_role('link',name='Open in Google Maps ↗').count()==1
             page.locator('#close').click()
             page.locator('#search').fill('')
             assert page.locator('.place-card').count()==60

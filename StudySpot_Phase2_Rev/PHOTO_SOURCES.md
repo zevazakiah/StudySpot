@@ -186,3 +186,8 @@ The cloud browser triggered security verification on the EatOut image host (the 
 - ID 46: [Photo: Berita Nasional](https://beritanasional.com/detail/83337/5-kafe-di-bendungan-hilir-yang-asyik-jadi-tempat-nongkrong-seharian).
 - ID 51: [Photo: Alfiylk27 via Kumparan](https://kumparan.com/alfiylk27/senusa-kopi-indonesia-kedai-kopi-bernuansa-bali-di-slipi-jakarta-barat-1xqs5ywcGry).
 - ID 52: [Photo: Nibble](https://www.nibble.id/cafe-di-jakarta-barat-yang-instagramable/).
+
+
+## UI cleanup (1 January 2027)
+
+Detailed media credits and gallery URLs are in [MEDIA_SOURCES.csv](MEDIA_SOURCES.csv) and this document. Research notes and venue source URLs are retained in [DATA_SOURCES.csv](DATA_SOURCES.csv) and the original dataset. The details dialog no longer shows long provenance sections or a Popular Times section; it retains the Maps button and only short photo-context labels when necessary. Required license attribution remains visible if a licensed asset is assigned. Unverified branch references remain references, not proof of actual occupancy.

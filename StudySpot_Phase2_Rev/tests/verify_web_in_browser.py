@@ -59,10 +59,12 @@ def run_checks(url: str, *, live: bool) -> None:
             page.locator(".gallery-action").first.click()
             page.locator("#detail").wait_for(state="visible")
             assert "Lokale" in page.locator("#detail-title").inner_text()
-            assert page.locator(".photo-source-link").count() >= 2
-            assert page.locator(".photo-source-link").first.get_attribute("href") == "https://lokale.coffee/outlet/"
-            assert page.locator(".brand-source-link").get_attribute("href") == "https://lokale.coffee/"
-            assert page.locator(".photo-source-link").last.get_attribute("href",).startswith("https://www.google.com/maps")
+            assert page.locator(".venue-cover").count() == 1 or "Photo unavailable." in page.locator("#detail-content").inner_text()
+            detail = page.locator("#detail-content").inner_text()
+            assert "Research notes" not in detail and "Popular Times" not in detail
+            assert "Photo:" not in detail and "Sumber foto" not in detail
+            assert page.locator(".brand-source-link, .photo-source-link").count() == 0
+            assert page.get_by_role("link", name="Open in Google Maps ↗").count() == 1
             page.screenshot(path=str(REPORTS / f"{'published' if live else 'preview'}-{label}-detail.png"), full_page=False)
             page.locator("#close").click()
 

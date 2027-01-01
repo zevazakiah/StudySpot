@@ -1,6 +1,6 @@
 # StudySpot brand mark provenance
 
-The list uses real logos or brand-published profile marks for identification only. Place photos appear inside details, never as list thumbnails. Where a reliable logo is unavailable or fails to load, the card shows neutral initials, not a fabricated brand design. Brand assets remain on their original public hosts, with source links in details. The marks belong to their respective owners; no affiliation, approval, open license or ownership is claimed. Review terms before commercial redistribution. No Google Photos or other unrelated venue photos are used as logos.
+The list uses real logos or brand-published profile marks for identification only. Place photos appear inside details, never as list thumbnails. Where a reliable logo is unavailable or fails to load, the card shows neutral initials, not a fabricated brand design. Brand assets remain on their original public hosts, with source links in this document and MEDIA_SOURCES.csv. The marks belong to their respective owners; no affiliation, approval, open license or ownership is claimed. Review terms before commercial redistribution. No Google Photos or other unrelated venue photos are used as logos.
 
 | Venue ID | Exact catalog name | Brand asset | Official source |
 |---|---|---|---|
