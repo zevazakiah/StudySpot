@@ -14,6 +14,19 @@ const savedKey='studyspot-favorites-v1';
 function readSaved(){try{const arr=JSON.parse(storageGet(savedKey)||'[]');return new Set(Array.isArray(arr)?arr.filter(x=>Number.isSafeInteger(x)&&x>0):[])}catch{return new Set()}}
 const savedPlaces=readSaved();
 const compareIds=new Set();
+// Session-only results from user-confirmed venue media, never live capacity.
+const venueSeatEstimates=new Map();
+function seatEstimate(payload){
+  if(payload?.status!=='experimental_estimate')return null;
+  const empty=payload.empty_seats_estimate,occupied=payload.occupied_seats_estimate;
+  if(!Number.isSafeInteger(empty)||!Number.isSafeInteger(occupied)||empty<0||occupied<0||!Number.isSafeInteger(empty+occupied))return null;
+  return {empty,total:empty+occupied};
+}
+function seatAvailability(id){
+  const estimate=venueSeatEstimates.get(id);
+  if(!estimate)return 'Not measured';
+  return estimate.total===0?'No chairs detected':estimate.empty+'/'+estimate.total+' detected (estimate)';
+}
 let savedOnly=false;
 function refreshUtilities(){
   $('saved-toggle').textContent=(savedOnly?'Showing saved':'Saved places')+' ('+savedPlaces.size+')';
@@ -49,7 +62,7 @@ function compareDialog(){
     ['Area',p=>p.area],['Reported price',p=>price(p)],['Campus distance',p=>p.campus_distance_km==null?'Not verified':p.campus_distance_km+' km (straight-line)'],
     ['Wi-Fi',p=>unknown(p.wifi)],['Power outlets',p=>unknown(p.outlets)],
     ['Cooling',p=>unknown(p.cooling)],['Seating',p=>unknown(p.seating)],
-    ['Opening hours',p=>unknown(p.hours)],['Source',p=>'Research sheet row '+p.source_row]
+    ['Available chairs',p=>seatAvailability(p.id)],['Opening hours',p=>unknown(p.hours)]
   ];
   for(const [label,fn] of fields){
     const r=node('tr'),h=node('th','',label);h.scope='row';r.append(h);
@@ -609,7 +622,7 @@ function appendOccupancy(placeId,root,signal){
   });
 }
 
-function appendPretrainedAnalysis(root,signal){
+function appendPretrainedAnalysis(placeId,root,signal){
   const section=node('section','pretrained-panel');
   section.setAttribute('aria-label','Analyze study-space photo or video');
   section.append(node('h3','score-title','Try existing seat detection AI'));
@@ -621,13 +634,16 @@ function appendPretrainedAnalysis(root,signal){
   const consentLabel=node('label','media-consent');
   const consent=document.createElement('input');consent.type='checkbox';consent.required=true;
   consentLabel.append(consent,document.createTextNode(' I agree to send this media to Roboflow for analysis. I have permission to use the media and understand it may contain identifiable people.'));
+  const venueLabel=node('label','media-consent');
+  const venueConfirmed=document.createElement('input');venueConfirmed.type='checkbox';
+  venueLabel.append(venueConfirmed,document.createTextNode(' This media shows the selected study place. Use its estimate in Compare for this session.'));
   const submit=node('button','primary','Analyze with pretrained AI');submit.type='submit';
   const status=node('p','pretrained-result','No media analyzed.');status.setAttribute('role','status');
   const sub=node('p','source-note','Only provide media you have permission to upload. StudySpot does not save the uploaded photo/video. External processing is subject to the provider\'s privacy terms. No retraining occurs.');
-  form.append(label,consentLabel,submit,status,sub);section.append(form);root.append(section);
+  form.append(label,consentLabel,venueLabel,submit,status,sub);section.append(form);root.append(section);
   form.addEventListener('submit',async event=>{
     event.preventDefault();if(signal.aborted||!form.reportValidity()||!file.files?.length)return;
-    const selected=file.files[0];
+    const selected=file.files[0],useInCompare=venueConfirmed.checked;
     if(selected.size>16*1024*1024){status.textContent='File exceeds 16 MB. Choose a smaller file.';return}
     const body=new FormData();body.append('file',selected);body.append('external_processing_consent','true');
     submit.disabled=true;status.textContent='Analyzing externally. The result may be inaccurate…';
@@ -639,8 +655,16 @@ function appendPretrainedAnalysis(root,signal){
         status.textContent=String(payload.detail||'Pretrained AI is currently unavailable.');
         return;
       }
-      status.textContent=payload.empty_seats_estimate+' detected empty seat(s) · '+payload.occupied_seats_estimate+
-        ' detected occupied seat(s) from '+payload.sampled_frames+' sampled frame(s). Experimental estimate only; not a guarantee seats are free.';
+      const estimate=seatEstimate(payload);
+      if(!estimate){status.textContent='No valid seat estimate returned.';return}
+      const ratio=estimate.total===0?'No chairs detected':estimate.empty+'/'+estimate.total+' detected chairs empty';
+      status.textContent=ratio+' · '+payload.sampled_frames+' sampled frame(s). Experimental estimate from the uploaded media only; not live availability.';
+      if(useInCompare){
+        venueSeatEstimates.set(placeId,estimate);
+        const value=root.querySelector('[data-seat-availability]');
+        if(value)value.textContent=seatAvailability(placeId);
+        status.textContent+=' Added to Compare for this session.';
+      }
     }catch(err){if(err.name!=='AbortError'&&section.isConnected)status.textContent='Could not analyze this media. Please retry.';}
     finally{if(!signal.aborted&&section.isConnected)submit.disabled=false}
   });
@@ -767,13 +791,15 @@ function appendFeedback(placeId, root, signal){
 }
 
 async function openPlace(id){if(detailRequest)detailRequest.abort();const ctrl=new AbortController();detailRequest=ctrl;const dialog=$('detail'),root=$('detail-content');const loading=node('h2','detail-title','Loading…');loading.id='detail-title';root.replaceChildren(loading);if(!dialog.open)dialog.showModal();try{const p=await json('/api/places/'+id,{signal:ctrl.signal});if(ctrl!==detailRequest||!dialog.open)return;const heading=node('h2','detail-title',p.name);heading.id='detail-title';const dl=node('dl','details');const ranked=ranking?current.find(x=>x.id===id):null;for(const [label,value] of [['Estimated price',price(p)],['Cooling',unknown(p.cooling)],['Wi-Fi',unknown(p.wifi)],['Power outlets',unknown(p.outlets)],['Seating',unknown(p.seating)],['Cleanliness',unknown(p.cleanliness)],['Opening hours (WIB)',unknown(p.hours)],['Distance from BINUS (straight-line)',p.campus_distance_km!=null?`${p.campus_distance_km} km (research sheet)`:'Not verified'],['Category',unknown(p.category)],['Public contact',unknown(p.public_contact)]]){const wrap=node('div');wrap.append(node('dt','',label),node('dd','',value));dl.append(wrap)}heading.tabIndex=-1;
+const seatRow=node('div'),seatValue=node('dd','',seatAvailability(id));seatValue.dataset.seatAvailability='';
+seatRow.append(node('dt','','Available chairs'),seatValue);dl.append(seatRow);
 root.replaceChildren(heading,node('p','detail-address',p.address),node('span','tag unknown',p.verification),venuePhoto(p),dl);
-root.append(node('h3','score-title','Research notes'),node('p','source-note',p.source_note));if(p.raw_observations?.wifi&&!p.wifi)root.append(node('p','source-note',`Original Wi-Fi note (Indonesian): ${p.raw_observations.wifi}`));
+root.append(node('p','source-note','Chair counts are estimates from confirmed uploaded media, not total venue capacity or live availability.'),node('h3','score-title','Research notes'),node('p','source-note',p.source_note));if(p.raw_observations?.wifi&&!p.wifi)root.append(node('p','source-note',`Original Wi-Fi note (Indonesian): ${p.raw_observations.wifi}`));
 root.append(node('h3','score-title','Popular Times'),node('p','source-note',p.popularity_research_present?'Historical observations were recorded in the research sheet. Open the original Google profile to check availability and current conditions. No copied hourly chart is embedded.':'No historical chart was recorded for this branch. Google may show more information on the live profile.'));
 const external=node('div','external-links');external.append(safeLink(p.maps_url,'Open in Google Maps ↗','maps-link'),safeLink(p.profile_url,'Check Popular Times on Google ↗'));if(mediaFor(p,venuePhotoLinks)?.url!==p.source_url)external.append(safeLink(p.source_url,'Open comparison source ↗'));root.append(external);
 if(staticPreview)return;
 appendOccupancy(id,root,ctrl.signal);
-appendPretrainedAnalysis(root,ctrl.signal);
+appendPretrainedAnalysis(id,root,ctrl.signal);
 appendFeedback(id,root,ctrl.signal);
 try{
   const ml=await json('/api/ml/similar/'+id+'?limit=3',{signal:ctrl.signal});

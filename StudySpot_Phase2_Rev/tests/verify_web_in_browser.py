@@ -86,6 +86,11 @@ def run_checks(url: str, *, live: bool) -> None:
             assert page.locator("#compare-open").is_enabled()
             page.locator("#compare-open").click()
             assert page.locator("#compare-dialog").is_visible()
+            assert page.locator("#compare-content th", has_text="Source").count() == 0
+            seats = page.locator("#compare-content tr").filter(has=page.get_by_role("rowheader", name="Available chairs", exact=True))
+            assert seats.count() == 1
+            assert seats.locator("td").all_inner_texts() == ["Not measured", "Not measured"]
+            page.screenshot(path=str(REPORTS / f"{'published' if live else 'preview'}-{label}-compare.png"), full_page=False)
             page.locator("#compare-close").click()
             page.locator("#compare-clear").click()
 
