@@ -78,6 +78,12 @@ function illustration(artName,extraClass){
 // Curated public-display assets are deliberately separate from the research and AI dataset.
 // Verify the branch name as well as the stable ID before showing an actual photo.
 const venuePhotos=Object.freeze({
+  5:Object.freeze({"name": "Kopi Kenangan • Rawa Belong", "url": "https://cdn.kopikenangan.com/public/52be89db-0ff1-e6a8-e7aa-4116e0956fff", "source": "https://kenanganglobal.com/id/outlets/jakarta-barat", "alt": "Eksterior Kopi Kenangan Rawa Belong, direktori gerai resmi", "credit": "Photo: Kopi Kenangan, official outlet directory"}),
+  6:Object.freeze({"name": "Serasan Coffee Community", "url": "https://www.oiarchitect.id/assets/img/works/serasan/05.jpg", "source": "https://www.oiarchitect.id/works/serasan", "alt": "Area duduk dan rak kopi Serasan Coffee Community, portofolio arsitek", "credit": "Photo: Oi Architect, project portfolio"}),
+  10:Object.freeze({"name": "DoRei Donuts & Jumbo Pizza • Palmerah", "url": "https://cdn.snappbiz.com/dw9ARG0W9HBJpM2QTuThA0in4jg5lJPt/branches/outlet-kemanggisan-clean-landscape-6a34e46b0a5c3.jpg", "source": "https://dorei.co.id/outlets", "alt": "Eksterior DoRei Palmerah pada direktori resmi", "credit": "Photo: DoRei, official outlet directory"}),
+  35:Object.freeze({"name": "Kopi Kenangan • Tanjung Duren Raya", "url": "https://cdn.kopikenangan.com/ID/release/pub/b/m/97fce751-a3ad-4535-b5a1-d05c67cc7cf9", "source": "https://kenanganglobal.com/id/outlets/jakarta-barat", "alt": "Eksterior Kopi Kenangan Tanjung Duren Raya", "credit": "Photo: Kopi Kenangan, official outlet directory"}),
+  38:Object.freeze({"name": "Kopi Kenangan • Ruko Bendungan Hilir", "url": "https://cdn.kopikenangan.com/public/66a49e27-5bc5-3cdb-f42b-0a68fb9473d2", "source": "https://kenanganglobal.com/id/outlets/jakarta-pusat", "alt": "Eksterior gerai Kopi Kenangan Ruko Bendungan Hilir", "credit": "Photo: Kopi Kenangan, official outlet directory"}),
+  42:Object.freeze({"name": "Libero Coffee, Kitchen & Gelato • Grogol", "url": "https://images.msha.ke/46e211ee-6440-4273-8bef-b18cdd8dd1a8?auto=format%2Ccompress&cs=tinysrgb&q=30&w=828", "source": "https://msha.ke/liberocoffee/", "alt": "Eksterior dan teras Libero Coffee Grogol, dengan fasad kaca dan tempat duduk luar", "credit": "Photo: Libero Indonesia, official brand page"}),
   15:Object.freeze({name:'Lokale Coffee • Kemanggisan',url:'https://lokale.coffee/wp-content/uploads/2026/11/lokale-Kemanggisan.jpg',alt:'Outlet lokale coffee cabang Kemanggisan sebagaimana ditampilkan di direktori resmi',credit:'Foto outlet: lokale coffee, situs resmi',source:'https://lokale.coffee/outlet/'}),
   20:Object.freeze({"name": "Kopi Nako Palmerah", "url": "https://kanmagroup.id/media/thumb/outlet-images/WTZfnLFsh3WE8TdNeKreA4_size_500_webp.webp", "alt": "Eksterior Kopi Nako Palmerah dari direktori outlet resmi Kanma Group", "credit": "Foto eksterior: Kanma Group / Kopi Nako", "source": "https://kanmagroup.id/brands/kopi-nako/outlets"}),
   37:Object.freeze({"name": "Kopitagram • Tomang", "url": "https://kopitagram.com/wp-content/uploads/2021/07/pic-tomang.jpg", "alt": "Eksterior Kopitagram Tomang di Jalan Kasturi No. 22", "credit": "Foto eksterior: Kopitagram, situs resmi", "source": "https://kopitagram.com/"}),
@@ -92,6 +98,7 @@ const venuePhotos=Object.freeze({
     license:'https://creativecommons.org/licenses/by-sa/3.0/',licenseLabel:'CC BY-SA 3.0',context:true})
 });
 const venuePhotoLinks=Object.freeze({
+  21:Object.freeze({name:"Fore Coffee Kemanggisan",url:"https://eatout.id/tempat/fore-coffee-kemanggisan-slipi-palmerah",label:"Branch listing — address needs confirmation"}),
   12:Object.freeze({name:'Kemala Coffee',url:'https://eatout.id/tempat/kemala-slipi-palmerah',label:'Galeri Kemala Palmerah di EatOut'}),
   15:Object.freeze({name:'Lokale Coffee • Kemanggisan',url:'https://lokale.coffee/outlet/',label:'Foto cabang pada direktori resmi lokale'}),
   16:Object.freeze({name:'K3MART • Palmerah',url:'https://hypelist.com/public/hypelist/grub-and-chug-55fb12a1?item=b3c820eb-f059-4b94-8dc0-e5e40407e4ee',label:'Foto dan listing K3MART Palmerah di Hypelist'}),
@@ -309,7 +316,7 @@ function venuePhoto(place){
   const media=mediaFor(place,venuePhotos);
   if(media){
     const figure=node('figure','venue-photo'),img=node('img','venue-cover');
-    img.alt=media.alt;img.decoding='async';
+    img.alt=media.alt;img.decoding='async';img.referrerPolicy='no-referrer';
     img.addEventListener('error',()=>figure.replaceWith(unavailable()),{once:true});
     img.src=photoUrl(media);
     const caption=node('figcaption','source-note',media.credit+(media.context?' · Not the library interior.':' · Historical photo, not live availability.'));
@@ -321,6 +328,7 @@ function venuePhoto(place){
   sources.append(node('h3','score-title','Venue photos'));
   const links=node('div','external-links'),gallery=mediaFor(place,venuePhotoLinks);
   if(gallery)links.append(safeLink(gallery.url,gallery.label+' ↗','photo-source-link'));
+  if(place.id===21&&place.name==='Fore Coffee Kemanggisan'){links.append(safeLink('https://fore.coffee/store/','Official outlet directory ↗','photo-source-link'));sources.append(node('p','source-note','Address differs between the research listing and official directory. Confirm the branch before assigning a photo.'));}
   links.append(safeLink(place.profile_url||place.maps_url,'View photos on Google Maps ↗','photo-source-link'));
   sources.append(links);
   const brand=mediaFor(place,brandLogos);

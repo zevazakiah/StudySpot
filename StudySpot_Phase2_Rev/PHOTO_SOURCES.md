@@ -102,3 +102,22 @@ The public gallery links now cover **59 of 60** venue records, and all **60 of 6
 **Licensing caveat:** Attribution alone does not convey permission to copy, adapt, or hotlink arbitrary third-party images. The public website should comply with the terms of each linked image host; image request failures fall back to local illustrations. A truly photo-filled all-60 thumbnail grid requires permissions or a licensed photo/API integration, not just source URLs.
 
 List thumbnails now show brand identifiers only; the six venue photos are confined to place details. Lokale uses the original 400 × 400 image from the same official outlet photo rather than its 160 × 160 thumbnail. Brand marks and their source pages are documented separately in BRAND_LOGOS.md.
+
+## 1 January 2027 — additional photos and all-venue handoff
+
+12 inline images (11 actual venue photographs plus the labeled BINUS campus exterior); 60 of 60 records now have a third-party or official branch reference and Maps link. Fore Kemanggisan has a listing rather than a confirmed gallery (the official and research addresses still differ). The 6 new photos are remotely referenced from the original brand or architect hosts, not copied into the repo.
+
+| ID | Venue | Original photo | Source / branch verification |
+|---|---|---|---|
+| 5 | Kopi Kenangan • Rawa Belong | [Image](https://cdn.kopikenangan.com/public/52be89db-0ff1-e6a8-e7aa-4116e0956fff) | [Kopi Kenangan, official outlet directory](https://kenanganglobal.com/id/outlets/jakarta-barat) — Eksterior Kopi Kenangan Rawa Belong, direktori gerai resmi. |
+| 6 | Serasan Coffee Community | [Image](https://www.oiarchitect.id/assets/img/works/serasan/05.jpg) | [Oi Architect, project portfolio](https://www.oiarchitect.id/works/serasan) — Area duduk dan rak kopi Serasan Coffee Community, portofolio arsitek. |
+| 10 | DoRei Donuts & Jumbo Pizza • Palmerah | [Image](https://cdn.snappbiz.com/dw9ARG0W9HBJpM2QTuThA0in4jg5lJPt/branches/outlet-kemanggisan-clean-landscape-6a34e46b0a5c3.jpg) | [DoRei, official outlet directory](https://dorei.co.id/outlets) — Eksterior DoRei Palmerah pada direktori resmi. |
+| 35 | Kopi Kenangan • Tanjung Duren Raya | [Image](https://cdn.kopikenangan.com/ID/release/pub/b/m/97fce751-a3ad-4535-b5a1-d05c67cc7cf9) | [Kopi Kenangan, official outlet directory](https://kenanganglobal.com/id/outlets/jakarta-barat) — Eksterior Kopi Kenangan Tanjung Duren Raya. |
+| 38 | Kopi Kenangan • Ruko Bendungan Hilir | [Image](https://cdn.kopikenangan.com/public/66a49e27-5bc5-3cdb-f42b-0a68fb9473d2) | [Kopi Kenangan, official outlet directory](https://kenanganglobal.com/id/outlets/jakarta-pusat) — Eksterior gerai Kopi Kenangan Ruko Bendungan Hilir. |
+| 42 | Libero Coffee, Kitchen & Gelato • Grogol | [Image](https://images.msha.ke/46e211ee-6440-4273-8bef-b18cdd8dd1a8?auto=format%2Ccompress&cs=tinysrgb&q=30&w=828) | [Libero Indonesia, official brand page](https://msha.ke/liberocoffee/) — Eksterior dan teras Libero Coffee Grogol, dengan fasad kaca dan tempat duduk luar. |
+
+The Libero page has multiple branches; the Grogol building is matched to its distinct glass facade and seating in [Detik coverage](https://food.detik.com/info-kuliner/d-6144936/5-kafe-kekinian-modern-yang-cocok-buat-tempat-ngopi-di-sore-hari). Serasan interior is from the project architect, not a generated image. All new images were fetched and visually checked. No license is implied by a public photo credit. Remaining galleries are linked only. The consolidated editable list is [MEDIA_SOURCES.csv](MEDIA_SOURCES.csv).
+
+### Updating the rest yourself
+
+Open MEDIA_SOURCES.csv in Excel or Google Sheets. Filter Photo status to "External source only" (or "Campus context only" for Anggrek), then open Gallery / listing source or Google Maps and choose a branch-specific photo you have permission to display. Add your WebP under `web/venue-photos/` and add the exact ID/name, file, alt text, source and credit to `venuePhotos` in `web/app.js`. For logos, filter Logo status to "Needs logo" or "Candidate, not installed"; add a verified brand mark and source to `brandLogos` in the same file. Run `python scripts/sync_preview.py`, bump the asset/cache versions in the HTML and both service workers, and check the photo is displayed in details. Update the CSV when adding assets.

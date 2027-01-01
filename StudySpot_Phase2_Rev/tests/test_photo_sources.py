@@ -24,8 +24,8 @@ def test_branch_photo_links_are_exact_and_never_cross_assigned():
     links = content.split("const venuePhotoLinks=Object.freeze({", 1)[1].split("function mediaFor(", 1)[0]
     photo_ids = {int(v) for v in re.findall(r"^\s*(\d+):Object\.freeze\(", photos, re.MULTILINE)}
     link_ids = {int(v) for v in re.findall(r"^\s*(\d+):Object\.freeze\(", links, re.MULTILINE)}
-    assert photo_ids == {1, 15, 19, 20, 37, 56}
-    assert link_ids == set(venues) - {21}
+    assert photo_ids == {1, 5, 6, 10, 15, 19, 20, 35, 37, 38, 42, 56}
+    assert link_ids == set(venues)
     for segment, ids in ((photos, photo_ids), (links, link_ids)):
         for ident in ids:
             block = re.search(rf"^\s*{ident}:Object\.freeze\(\{{(.*?)\}}\)", segment, re.MULTILINE | re.DOTALL)
@@ -52,3 +52,20 @@ def test_brand_logos_match_catalog_and_photos_stay_in_detail():
     assert "mediaFor(place,brandLogos)" in card
     assert "venuePhotos" not in card and "photoUrl(" not in card
     assert "brand-fallback" in card and "fallback,{once:true}" in card
+
+
+def test_media_source_handoff_covers_every_catalog_branch():
+    import csv
+    venues = {str(v["id"]): v["name"] for v in json.loads((ROOT / "data" / "places.json").read_text(encoding="utf-8"))}
+    with (ROOT / "MEDIA_SOURCES.csv").open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == len(venues)
+    assert {row["ID"]: row["Venue"] for row in rows} == venues
+    for row in rows:
+        assert row["Gallery / listing source"].startswith("https://")
+        assert row["Google Maps"].startswith("https://")
+        if row["Photo status"] in {"Inline photo", "Campus context only"}:
+            assert row["Photo original / project file"]
+            assert row["Photo credit / source page"]
+        else:
+            assert not row["Photo original / project file"]
